@@ -100,6 +100,11 @@
     "index": true
   },
   {
+    "url": "/lab/local-group/",
+    "path": "lab/local-group/index.html",
+    "index": true
+  },
+  {
     "url": "/bond-calculator-code.html",
     "path": "bond-calculator-code.html",
     "index": true
