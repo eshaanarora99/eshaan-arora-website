@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect 4 AI | Eshaan Arora</title><meta name="description" content="The classic game, with three AI opponents to play against and compare."><meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://eshaanarora.com/work/connect-4-ai/"><meta property="og:url" content="https://eshaanarora.com/work/connect-4-ai/"><meta property="og:title" content="Connect 4 AI | Eshaan Arora"><meta property="og:description" content="The classic game, with three AI opponents to play against and compare."><meta property="og:type" content="website"><meta property="og:image" content="https://eshaanarora.com/assets/social-card.png"><meta name="twitter:card" content="summary_large_image">
+<title>Connect 4 AI | Eshaan Arora</title><meta name="description" content="A browser-based Connect 4 game backed by three machine learning models you can play against directly."><meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://eshaanarora.com/work/connect-4-ai/"><meta property="og:url" content="https://eshaanarora.com/work/connect-4-ai/"><meta property="og:title" content="Connect 4 AI | Eshaan Arora"><meta property="og:description" content="A browser-based Connect 4 game backed by three machine learning models you can play against directly."><meta property="og:type" content="website"><meta property="og:image" content="https://eshaanarora.com/assets/social-card.png"><meta name="twitter:card" content="summary_large_image">
 <script src="/js/theme-init.js"></script><link rel="stylesheet" href="/css/styles.css"><script src="/js/main.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Connect 4 AI", "url": "https://eshaanarora.com/work/connect-4-ai/"}</script>
 </head>
@@ -10,14 +10,12 @@
 <a class="logo" href="/">Eshaan Arora<span class="logo-dot" aria-hidden="true">.</span></a>
 <nav class="site-nav" aria-label="Primary"><a href="/">Home</a><a href="/about/">About</a><a href="/work/" aria-current="page">Work</a><a href="/writing/">Writing</a><a href="/lab/">Lab</a></nav>
 <div class="header-actions"><a class="resume-link" href="/documents/eshaan-arora-resume.pdf">Résumé <span aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span data-theme-label>Light</span></button></div>
-</div></header><main id="main" tabindex="-1"><section class="page-intro container"><p class="eyebrow">AI · Interactive systems</p><h1>Connect 4 AI</h1><p class="lede">The classic game, with three AI opponents to play against and compare.</p></section><div class="container case-layout"><aside class="case-meta"><p class="eyebrow">Project details</p><p class="status">Play now</p><p>JavaScript · Machine learning · Web development</p><nav aria-label="Case study sections"><a href="#section-0">A familiar game, different opponents</a><a href="#section-1">What I built</a><a href="#section-2">Three ways to play</a><a href="#section-3">How it works</a><a href="#section-4">Design trade-offs</a><a href="#section-5">What I’d explore next</a><a href="#section-6">Try it yourself</a></nav><a class="text-link" href="/work/">← All work</a></aside><article class="prose case-body"><h2 id="section-0">A familiar game, different opponents</h2>
-<p>Connect 4 has simple rules and plenty of room for strategy. One move can block a threat, set a trap, or open a path to victory. That makes it an appealing setting for exploring how different approaches to machine learning show up in a game you can actually play.</p>
-<p>I built this project to bring those ideas into the browser. Choose an opponent, decide who goes first, and try to connect four before the AI does.</p>
+</div></header><main id="main" tabindex="-1"><section class="page-intro container"><p class="eyebrow">AI · Interactive systems</p><h1>Connect 4 AI</h1><p class="lede">A browser-based Connect 4 game backed by three machine learning models you can play against directly.</p></section><div class="container case-layout"><aside class="case-meta"><p class="eyebrow">Project details</p><p class="status">Play now</p><p>JavaScript · Machine learning · Web development</p><nav aria-label="Case study sections"><a href="#section-0">Overview</a><a href="#section-1">What I built</a><a href="#section-2">The three opponents</a><a href="#section-3">How a turn works</a><a href="#section-4">Trade-offs and fallback behavior</a><a href="#section-5">Possible next steps</a><a href="#section-6">Links</a></nav><a class="text-link" href="/work/">← All work</a></aside><article class="prose case-body"><h2 id="section-0">Overview</h2>
+<p>Connect 4 has simple rules, which makes it a good sandbox for testing how different machine learning architectures play the same game. I built this web app so anyone can pick an opponent, choose who goes first, and play a full match in the browser.</p>
 <p><a href="/connect4/">Play Connect 4 →</a></p>
 <h2 id="section-1">What I built</h2>
-<p>The game combines an interactive board with AI opponents served from a separate backend. I built the browser experience around clear turn-by-turn feedback: choosing the first move, dropping pieces, seeing the result, and starting another match.</p>
-<p>Wins, losses, and draws are saved in your browser, both for each opponent and across all modes. You can reset a board or resign at any point.</p>
-<h2 id="section-2">Three ways to play</h2>
+<p>The frontend is a lightweight HTML, CSS, and JavaScript board that handles game rules, turn tracking, and win detection locally, while the AI opponents run on a separate backend API. Your win, loss, and draw record is saved in local browser storage both per opponent and overall, and you can reset or resign at any point.</p>
+<h2 id="section-2">The three opponents</h2>
 <table>
 <thead>
 <tr>
@@ -40,19 +38,18 @@
 </tr>
 </tbody>
 </table>
-<p>The models give the project three different approaches to move selection. CNNs are commonly used to recognize spatial patterns, transformers model relationships across an input, and policy-gradient methods learn how to choose actions. Here, the shared board and rules provide a way to explore those approaches through play.</p>
-<h2 id="section-3">How it works</h2>
-<p>The browser handles the rules: pieces fall to the lowest available space, and four connected pieces win horizontally, vertically, or diagonally. After your move, it sends the current board to the selected opponent and places the returned move.</p>
+<p>Each mode connects to a different model family on the backend: a CNN geared toward spatial board patterns, a transformer that attends across board positions, and a policy-gradient model trained to select actions directly.</p>
+<h2 id="section-3">How a turn works</h2>
+<p>The board is stored as a six-by-seven grid. When you click a column, the browser drops your piece into the lowest open slot, checks for four in a row, and sends the updated board state to the selected backend endpoint to get the opponent's move.</p>
 <p><img alt="A move travels from the browser board to the AI service and back" src="/assets/connect4-flow.svg" /></p>
-<p>The board is represented as a six-by-seven grid. Keeping the game interface separate from model inference lets the website stay lightweight while the backend handles the opponent's decisions.</p>
-<h2 id="section-4">Design trade-offs</h2>
-<p>A game is a practical test of an AI interface. The player needs to know when to act, when the opponent is thinking, and when a match is over. Responsiveness and clear feedback matter alongside the model's choices.</p>
-<p>Hosting inference separately also makes the game dependent on a network connection. If the AI service is unavailable, the game uses random legal moves so a match can continue. Those moves are a fallback, not the selected model's decisions.</p>
-<h2 id="section-5">What I’d explore next</h2>
-<p>A useful next step would be a controlled comparison of the opponents: alternating the first player, using consistent match conditions, and separating model moves from fallback moves. Clearer connection feedback and faster responses would also improve the playing experience.</p>
-<h2 id="section-6">Try it yourself</h2>
+<p>Keeping inference on a separate backend keeps the site static and fast to load while still running full models behind the scenes.</p>
+<h2 id="section-4">Trade-offs and fallback behavior</h2>
+<p>Because move inference runs remotely, the game depends on the backend API being reachable. If the service is temporarily offline or returns an error, the frontend falls back to a random legal move so a match doesn't freeze. Those fallback moves aren't coming from the selected model.</p>
+<h2 id="section-5">Possible next steps</h2>
+<p>If I revisit this project, I'd like to run a structured head-to-head benchmark across the three opponents (alternating who moves first and excluding fallback moves), surface connection/fallback status more clearly in the UI, and reduce move latency.</p>
+<h2 id="section-6">Links</h2>
 <ul>
 <li><a href="/connect4/">Choose an opponent and play</a></li>
-<li><a href="/connect4/training-methodology/">How to play and what the modes mean</a></li>
-<li><a href="https://github.com/eshaanarora99/eshaan-arora-website/blob/main/connect4/assets/connect4.js">Explore the game code on GitHub</a></li>
+<li><a href="/connect4/training-methodology/">How to play and mode overview</a></li>
+<li><a href="https://github.com/eshaanarora99/eshaan-arora-website/blob/main/connect4/assets/connect4.js">Frontend game code on GitHub</a></li>
 </ul></article></div></main><footer class="footer"><div class="container footer-inner"><p>© <span data-year>2026</span> Eshaan Arora</p><nav aria-label="Contact and social links"><a href="mailto:eshaan.arora@utexas.edu">Email</a><a href="https://github.com/eshaanarora99">GitHub</a><a href="https://www.linkedin.com/in/e-arora/">LinkedIn</a><a href="https://earora.substack.com">Substack</a></nav><a href="#main">Back to top ↑</a></div></footer></body></html>
