@@ -1,21 +1,17 @@
 ---
-{"title":"Connect 4 AI","slug":"connect-4-ai","category":"AI · Interactive systems","description":"The classic game, with three AI opponents to play against and compare.","tools":["JavaScript","Machine learning","Web development"],"image":"/assets/connect4-board.svg","image_alt":"Illustration of a six-row, seven-column Connect 4 board","featured":true,"status":"Play now"}
+{"title":"Connect 4 AI","slug":"connect-4-ai","category":"AI · Interactive systems","description":"A browser-based Connect 4 game backed by three machine learning models you can play against directly.","tools":["JavaScript","Machine learning","Web development"],"image":"/assets/connect4-board.svg","image_alt":"Illustration of a six-row, seven-column Connect 4 board","featured":true,"status":"Play now"}
 ---
-## A familiar game, different opponents
+## Overview
 
-Connect 4 has simple rules and plenty of room for strategy. One move can block a threat, set a trap, or open a path to victory. That makes it an appealing setting for exploring how different approaches to machine learning show up in a game you can actually play.
-
-I built this project to bring those ideas into the browser. Choose an opponent, decide who goes first, and try to connect four before the AI does.
+Connect 4 has simple rules, which makes it a good sandbox for testing how different machine learning architectures play the same game. I built this web app so anyone can pick an opponent, choose who goes first, and play a full match in the browser.
 
 [Play Connect 4 →](/connect4/)
 
 ## What I built
 
-The game combines an interactive board with AI opponents served from a separate backend. I built the browser experience around clear turn-by-turn feedback: choosing the first move, dropping pieces, seeing the result, and starting another match.
+The frontend is a lightweight HTML, CSS, and JavaScript board that handles game rules, turn tracking, and win detection locally, while the AI opponents run on a separate backend API. Your win, loss, and draw record is saved in local browser storage both per opponent and overall, and you can reset or resign at any point.
 
-Wins, losses, and draws are saved in your browser, both for each opponent and across all modes. You can reset a board or resign at any point.
-
-## Three ways to play
+## The three opponents
 
 | Mode | Opponent |
 | --- | --- |
@@ -23,28 +19,26 @@ Wins, losses, and draws are saved in your browser, both for each opponent and ac
 | [Challenge](/connect4/play-cnn/) | Convolutional neural network (CNN) |
 | [Insane](/connect4/play-policy-gradient/) | Policy gradient |
 
-The models give the project three different approaches to move selection. CNNs are commonly used to recognize spatial patterns, transformers model relationships across an input, and policy-gradient methods learn how to choose actions. Here, the shared board and rules provide a way to explore those approaches through play.
+Each mode connects to a different model family on the backend: a CNN geared toward spatial board patterns, a transformer that attends across board positions, and a policy-gradient model trained to select actions directly.
 
-## How it works
+## How a turn works
 
-The browser handles the rules: pieces fall to the lowest available space, and four connected pieces win horizontally, vertically, or diagonally. After your move, it sends the current board to the selected opponent and places the returned move.
+The board is stored as a six-by-seven grid. When you click a column, the browser drops your piece into the lowest open slot, checks for four in a row, and sends the updated board state to the selected backend endpoint to get the opponent's move.
 
 ![A move travels from the browser board to the AI service and back](/assets/connect4-flow.svg)
 
-The board is represented as a six-by-seven grid. Keeping the game interface separate from model inference lets the website stay lightweight while the backend handles the opponent's decisions.
+Keeping inference on a separate backend keeps the site static and fast to load while still running full models behind the scenes.
 
-## Design trade-offs
+## Trade-offs and fallback behavior
 
-A game is a practical test of an AI interface. The player needs to know when to act, when the opponent is thinking, and when a match is over. Responsiveness and clear feedback matter alongside the model's choices.
+Because move inference runs remotely, the game depends on the backend API being reachable. If the service is temporarily offline or returns an error, the frontend falls back to a random legal move so a match doesn't freeze. Those fallback moves aren't coming from the selected model.
 
-Hosting inference separately also makes the game dependent on a network connection. If the AI service is unavailable, the game uses random legal moves so a match can continue. Those moves are a fallback, not the selected model's decisions.
+## Possible next steps
 
-## What I’d explore next
+If I revisit this project, I'd like to run a structured head-to-head benchmark across the three opponents (alternating who moves first and excluding fallback moves), surface connection/fallback status more clearly in the UI, and reduce move latency.
 
-A useful next step would be a controlled comparison of the opponents: alternating the first player, using consistent match conditions, and separating model moves from fallback moves. Clearer connection feedback and faster responses would also improve the playing experience.
-
-## Try it yourself
+## Links
 
 - [Choose an opponent and play](/connect4/)
-- [How to play and what the modes mean](/connect4/training-methodology/)
-- [Explore the game code on GitHub](https://github.com/eshaanarora99/eshaan-arora-website/blob/main/connect4/assets/connect4.js)
+- [How to play and mode overview](/connect4/training-methodology/)
+- [Frontend game code on GitHub](https://github.com/eshaanarora99/eshaan-arora-website/blob/main/connect4/assets/connect4.js)

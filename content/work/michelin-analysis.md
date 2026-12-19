@@ -1,28 +1,26 @@
 ---
-{"title":"Michelin Star Potential","slug":"michelin-analysis","category":"Text analytics · Research","description":"What can thousands of restaurant reviews tell us about a Michelin-worthy dining experience?","tools":["LDA","Sentiment analysis","Text similarity"],"featured":true,"image":"/assets/michelin-presentation.png","image_alt":"Title slide of the team’s Michelin restaurant analysis presentation","status":"Team research"}
+{"title":"Michelin Star Potential","slug":"michelin-analysis","category":"Text analytics · Research","description":"Team text-analytics project comparing 78,838 customer reviews across Michelin, non-Michelin, and Austin restaurants.","tools":["LDA","Sentiment analysis","Text similarity"],"featured":true,"image":"/assets/michelin-presentation.png","image_alt":"Title slide of the team’s Michelin restaurant analysis presentation","status":"Team research"}
 ---
-## Looking for the secret sauce
+## Overview
 
-Our team asked what the language of restaurant reviews could reveal about Michelin-recognized restaurants—and which Austin restaurants shared those characteristics. The project became **“The Secret Sauce to Stardom,”** a text analysis of **78,838 user-generated reviews** across Michelin, non-Michelin, and Austin restaurants.
+For an unstructured data analytics group project at UT Austin, our team analyzed **78,838 user-generated restaurant reviews** to see how diner language differs between Michelin-recognized restaurants and non-Michelin restaurants, and which Austin restaurants showed similar review patterns. We titled the presentation **"The Secret Sauce to Stardom."**
 
-## My contribution
+## Team
 
-I worked on this team project with Samuel Chen, Shaunak Divine, Ashley Hattendorf, Maggie Kleman, and Grayson Merritt. Together, we used customer reviews to explore the qualities people describe when they write about a dining experience.
+I worked on this project with Samuel Chen, Shaunak Divine, Ashley Hattendorf, Maggie Kleman, and Grayson Merritt.
 
 ## Methods
 
-We combined topic modeling with Latent Dirichlet Allocation (LDA), sentiment analysis, text similarity, and recurring two- and three-word phrases. Each offered a different view: the themes customers discuss, how they describe an experience, and which language appears across restaurant groups.
+We used Latent Dirichlet Allocation (LDA) topic modeling, sentiment analysis, text similarity scoring, and recurring two- and three-word phrase (n-gram) analysis to compare themes and phrasing across Michelin, non-Michelin, and Austin restaurant reviews.
 
-## What the reviews revealed
+## Key observations
 
-The presentation highlights phrases such as “tasting menu” and “wine pairing” in Michelin restaurant reviews, compared with “happy hour” and “no wait” in non-Michelin reviews. It also examines references to chef personality, service, and the overall experience.
+Michelin restaurant reviews frequently included phrases like "tasting menu" and "wine pairing," along with references to service and chef personality. Non-Michelin reviews more often emphasized phrases like "happy hour" and "no wait." Using those comparisons, we surfaced a shortlist of Austin restaurants with similar review profiles and noted open questions, such as how diner reviews shift after a restaurant earns a star.
 
-These comparisons informed a set of potential Austin candidates and questions for further research, including how review language might change after a restaurant receives a star.
+## Limitations
 
-## Limits of the analysis
+Public diner reviews capture customer perception, not Michelin inspectors' actual judging criteria. Price point, cuisine type, location, and review-platform demographics all influence how people write reviews, so this work is best read as an exploratory text comparison rather than a prediction of future awards.
 
-Customer reviews reflect diners' experiences, not Michelin inspectors' criteria. Price, cuisine, geography, and review-platform habits can shape the language we observe. The project is an exploratory comparison, rather than a guarantee of future awards.
-
-## Read the presentation
+## Presentation
 
 [The Secret Sauce to Stardom — team presentation (PDF)](/documents/Unstructured-Group-Project.pdf).
