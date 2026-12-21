@@ -1,0 +1,667 @@
+[
+  {
+    "id": "gram-verb-irregular-stems",
+    "category": "verb_conjugations",
+    "title": "Irregular Verb Stems (Present, Preterite & Future)",
+    "cefr": "B1",
+    "summary": "High-frequency irregular stems (tener, poder, saber, poner, hacer, venir) that often rust first during spontaneous speech.",
+    "explanation": "In Spanish, high-frequency verbs cluster into predictable irregular stem families across preterite (tuv-, pud-, sup-, pus-, hic-, vin-) and future/conditional (tendr-, podr-, sabr-, pondr-, har-, vendr-). Notice that irregular preterite stems take unaccented endings (-e, -iste, -o, -imos, -ieron).",
+    "examples": [
+      {
+        "es": "No pude asistir ayer, pero vendré mañana sin falta.",
+        "en": "I could not attend yesterday, but I will come tomorrow without fail."
+      },
+      {
+        "es": "Ella supo la noticia en cuanto puso las noticias.",
+        "en": "She found out the news as soon as she turned on the news."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Yo sabo la respuesta.",
+        "correctedEs": "Yo sé la respuesta.",
+        "reasonEn": "Saber has an irregular first-person singular present form (sé), not *sabo."
+      },
+      {
+        "incorrectEs": "Ayer poní el informe en la mesa.",
+        "correctedEs": "Ayer puse el informe en la mesa.",
+        "reasonEn": "Poner uses the strong preterite stem pus- (puse), never *poní."
+      }
+    ],
+    "communicativePromptEs": "Cuenta brevemente un plan que no pudiste cumplir la semana pasada y qué harás para compensarlo.",
+    "communicativePromptEn": "Briefly describe a plan you could not complete last week and what you will do to make up for it.",
+    "exercises": [
+      {
+        "id": "gex-conj-1",
+        "conceptId": "gram-verb-irregular-stems",
+        "cefr": "B1",
+        "kind": "cloze",
+        "promptEs": "Ayer yo ___ (poner) todos los datos en una hoja de cálculo antes de la reunión.",
+        "instructionEn": "Conjugate \"poner\" in the first-person singular preterite.",
+        "expectedAnswer": "puse",
+        "acceptedAnswers": [
+          "puse"
+        ],
+        "hintEn": "Strong preterite stem: pus- + -e (no accent).",
+        "explanationEn": "Poner is a u-stem irregular preterite: puse, pusiste, puso, pusimos, pusieron."
+      },
+      {
+        "id": "gex-conj-2",
+        "conceptId": "gram-verb-irregular-stems",
+        "cefr": "B1",
+        "kind": "transformation",
+        "promptEs": "No podemos terminar hoy. → (Reescribe en futuro simple)",
+        "instructionEn": "Rewrite the verb \"podemos\" in the simple future (nosotros).",
+        "expectedAnswer": "No podremos terminar hoy.",
+        "acceptedAnswers": [
+          "no podremos terminar hoy",
+          "podremos"
+        ],
+        "hintEn": "Future stem of poder drops the \"e\": podr-.",
+        "explanationEn": "Poder uses the future/conditional stem podr- → podremos."
+      }
+    ]
+  },
+  {
+    "id": "gram-subjunctive-triggers",
+    "category": "indicative_subjunctive",
+    "title": "Indicative vs. Subjunctive (Evaluation, Doubt & Future Clauses)",
+    "cefr": "B2",
+    "summary": "Choosing indicative for asserted facts vs. subjunctive for influence, doubt, valuation, and unfulfilled future time clauses.",
+    "explanation": "Use the indicative when the speaker asserts a proposition as real or established (Creo que el modelo funciona). Use the subjunctive when the main clause expresses influence, desire, evaluation, doubt, or denial (Es clave que el modelo funcione; No creo que llegue a tiempo), and in temporal clauses referring to an unrealized future (cuando llegues, en cuanto termine).",
+    "examples": [
+      {
+        "es": "Creo que los datos son confiables, pero no creo que basten para concluir causalidad.",
+        "en": "I think the data are reliable, but I do not think they are enough to conclude causality."
+      },
+      {
+        "es": "Cuando tengas el borrador listo, revísalo con el equipo.",
+        "en": "When you have the draft ready, review it with the team."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Espero que tienes tiempo mañana.",
+        "correctedEs": "Espero que tengas tiempo mañana.",
+        "reasonEn": "Esperar que expresses desire/expectation about another subject, requiring present subjunctive (tengas)."
+      },
+      {
+        "incorrectEs": "Es importante que vas a la reunión.",
+        "correctedEs": "Es importante que vayas a la reunión.",
+        "reasonEn": "Impersonal value judgments (es importante que) trigger the subjunctive (vayas)."
+      }
+    ],
+    "communicativePromptEs": "Recomienda dos medidas que crees imprescindibles para mejorar el transporte en tu ciudad usando subjuntivo.",
+    "communicativePromptEn": "Recommend two measures you think are essential to improve transit in your city using the subjunctive.",
+    "exercises": [
+      {
+        "id": "gex-subj-1",
+        "conceptId": "gram-subjunctive-triggers",
+        "cefr": "B2",
+        "kind": "cloze",
+        "promptEs": "Es imprescindible que el análisis ___ (incluir) el tamaño de la muestra.",
+        "instructionEn": "Supply the present subjunctive of \"incluir\".",
+        "expectedAnswer": "incluya",
+        "acceptedAnswers": [
+          "incluya"
+        ],
+        "hintEn": "Verbs in -uir insert a \"y\": incluyo → incluya.",
+        "explanationEn": "\"Es imprescindible que\" triggers the present subjunctive: incluya."
+      },
+      {
+        "id": "gex-subj-2",
+        "conceptId": "gram-subjunctive-triggers",
+        "cefr": "B2",
+        "kind": "error_fix",
+        "promptEs": "Corrige: Dudo que el banco baja las tasas este trimestre.",
+        "instructionEn": "Rewrite the clause with the correct mood for \"bajar\".",
+        "expectedAnswer": "Dudo que el banco baje las tasas este trimestre.",
+        "acceptedAnswers": [
+          "dudo que el banco baje las tasas este trimestre",
+          "baje"
+        ],
+        "hintEn": "Dudar que expresses doubt → present subjunctive.",
+        "explanationEn": "Doubt triggers subjunctive: bajar → baje."
+      }
+    ]
+  },
+  {
+    "id": "gram-preterite-imperfect",
+    "category": "preterite_imperfect",
+    "title": "Preterite vs. Imperfect Aspect in Narrative",
+    "cefr": "B1",
+    "summary": "Framing background states and habitual actions (imperfect) against bounded events and aspectual shifts (preterite).",
+    "explanation": "The preterite presents an event as bounded/completed (foreground action), while the imperfect presents an ongoing background state, habit, or description without focusing on its endpoints. Certain verbs shift nuance markedly: sabía (knew) vs. supo (found out); quería (wanted) vs. quiso (tried) / no quiso (refused); conocía (was acquainted with) vs. conoció (met for the first time).",
+    "examples": [
+      {
+        "es": "Mientras analizábamos los gráficos, surgió un error en el servidor.",
+        "en": "While we were analyzing the charts, an error popped up on the server."
+      },
+      {
+        "es": "Antes vivía cerca del centro, pero en 2024 me mudé a otro barrio.",
+        "en": "Before I used to live near downtown, but in 2024 I moved to another neighborhood."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Ayer cuando llegaba a casa, cocinaba la cena inmediatamente.",
+        "correctedEs": "Ayer cuando llegué a casa, cociné la cena inmediatamente.",
+        "reasonEn": "Sequential completed events require the preterite (llegué, cociné)."
+      }
+    ],
+    "communicativePromptEs": "Describe un imprevisto que ocurrió mientras viajabas o trabajabas en un proyecto importante.",
+    "communicativePromptEn": "Describe an unexpected event that happened while you were traveling or working on an important project.",
+    "exercises": [
+      {
+        "id": "gex-past-1",
+        "conceptId": "gram-preterite-imperfect",
+        "cefr": "B1",
+        "kind": "cloze",
+        "promptEs": "El tráfico ___ (estar) muy pesado cuando ___ (empezar) a llover.",
+        "instructionEn": "Provide the imperfect for the background state and preterite for the onset event (separated by comma).",
+        "expectedAnswer": "estaba, empezó",
+        "acceptedAnswers": [
+          "estaba, empezo",
+          "estaba, empezó",
+          "estaba empezo",
+          "estaba empezó"
+        ],
+        "hintEn": "Background condition = imperfect; sudden onset = preterite.",
+        "explanationEn": "Estaba describes the ongoing condition; empezó marks the bounded onset."
+      },
+      {
+        "id": "gex-past-2",
+        "conceptId": "gram-preterite-imperfect",
+        "cefr": "B2",
+        "kind": "transformation",
+        "promptEs": "En ese momento ella ___ (saber = found out) que el vuelo había sido cancelado.",
+        "instructionEn": "Choose the aspectual form of \"saber\" meaning \"found out\".",
+        "expectedAnswer": "supo",
+        "acceptedAnswers": [
+          "supo"
+        ],
+        "hintEn": "Preterite of saber conveys the moment of realization/finding out.",
+        "explanationEn": "Supo (preterite) means \"found out\", whereas sabía (imperfect) means \"already knew\"."
+      }
+    ]
+  },
+  {
+    "id": "gram-ser-estar",
+    "category": "ser_estar",
+    "title": "Ser vs. Estar (Location of Events, Resultant States & Adjective Shifts)",
+    "cefr": "B1",
+    "summary": "Mastering intermediate ser/estar boundaries: event locations (ser), physical locations (estar), passive resultants, and meaning-shifting adjectives.",
+    "explanation": "Beyond basic identity vs. temporary state, intermediate learners commonly slip on three rules: (1) Physical location of objects/people uses estar (El museo está en el centro), but location of scheduled events uses ser (La conferencia es en el auditorio). (2) Estar + past participle describes a resultant state (La puerta está cerrada). (3) Adjectives change meaning: ser listo (clever) vs. estar listo (ready); ser aburrido (boring) vs. estar aburrido (bored).",
+    "examples": [
+      {
+        "es": "La presentación es en la sala norte, que está en el cuarto piso.",
+        "en": "The presentation is (takes place) in the north room, which is (located) on the fourth floor."
+      },
+      {
+        "es": "El informe ya está listo para enviarse.",
+        "en": "The report is ready to be sent."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "La reunión está en el hotel Reforma.",
+        "correctedEs": "La reunión es en el hotel Reforma.",
+        "reasonEn": "Events take place with ser (es), even though buildings are located with estar."
+      },
+      {
+        "incorrectEs": "Hoy soy muy cansado después del vuelo.",
+        "correctedEs": "Hoy estoy muy cansado después del vuelo.",
+        "reasonEn": "Physical/mental states like cansado take estar, not ser."
+      }
+    ],
+    "communicativePromptEs": "Explica dónde es un evento que te interesa este mes y cómo está organizado el lugar.",
+    "communicativePromptEn": "Explain where an event you care about takes place this month and how the venue is set up.",
+    "exercises": [
+      {
+        "id": "gex-ser-1",
+        "conceptId": "gram-ser-estar",
+        "cefr": "B1",
+        "kind": "cloze",
+        "promptEs": "El seminario de astronomía ___ mañana en el planetario.",
+        "instructionEn": "Fill in the correct present form of ser or estar for an event location.",
+        "expectedAnswer": "es",
+        "acceptedAnswers": [
+          "es"
+        ],
+        "hintEn": "Events (\"take place\") always use ser.",
+        "explanationEn": "Seminario is an event, so its venue takes ser: es."
+      },
+      {
+        "id": "gex-ser-2",
+        "conceptId": "gram-ser-estar",
+        "cefr": "B2",
+        "kind": "error_fix",
+        "promptEs": "Corrige: Después de diez horas de viaje, todos somos agotados.",
+        "instructionEn": "Fix the copula error in the sentence.",
+        "expectedAnswer": "Después de diez horas de viaje, todos estamos agotados.",
+        "acceptedAnswers": [
+          "después de diez horas de viaje, todos estamos agotados",
+          "estamos agotados",
+          "estamos"
+        ],
+        "hintEn": "Exhaustion is a resultant state → estar.",
+        "explanationEn": "Agotados describes a temporary physical state resulting from travel, requiring estamos."
+      }
+    ]
+  },
+  {
+    "id": "gram-por-para",
+    "category": "por_para",
+    "title": "Por vs. Para (Cause, Exchange, Duration vs. Purpose, Deadline, Standard)",
+    "cefr": "B1",
+    "summary": "Distinguishing por (cause, exchange, means, duration, movement through) from para (goal, recipient, deadline, benchmark comparison).",
+    "explanation": "Think of por as looking backward or laterally (cause/motive, exchange/price, channel/means, duration, motion through) and para as pointing forward toward an endpoint (purpose/goal + infinitive, destination, recipient, deadline, or comparison standard: Para ser su primer intento, salió muy bien).",
+    "examples": [
+      {
+        "es": "Gracias por revisar el código antes del viernes.",
+        "en": "Thanks for reviewing the code before Friday."
+      },
+      {
+        "es": "El informe debe estar listo para el lunes; trabajamos por tres horas ayer.",
+        "en": "The report must be ready by Monday; we worked for three hours yesterday."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Gracias para tu ayuda con la traducción.",
+        "correctedEs": "Gracias por tu ayuda con la traducción.",
+        "reasonEn": "Gratitude cites the cause/reason, which always takes por."
+      },
+      {
+        "incorrectEs": "Necesito este análisis por mañana a las nueve.",
+        "correctedEs": "Necesito este análisis para mañana a las nueve.",
+        "reasonEn": "Deadlines take para, not por."
+      }
+    ],
+    "communicativePromptEs": "Explica por qué estudias español y para qué metas concretas quieres usarlo este año.",
+    "communicativePromptEn": "Explain why you study Spanish (cause) and for what concrete goals you want to use it this year.",
+    "exercises": [
+      {
+        "id": "gex-pp-1",
+        "conceptId": "gram-por-para",
+        "cefr": "B1",
+        "kind": "cloze",
+        "promptEs": "Muchas gracias ___ compartir tus apuntes de economía.",
+        "instructionEn": "Fill in por or para.",
+        "expectedAnswer": "por",
+        "acceptedAnswers": [
+          "por"
+        ],
+        "hintEn": "Gratitude expresses motive/exchange.",
+        "explanationEn": "Gracias is always followed by por."
+      },
+      {
+        "id": "gex-pp-2",
+        "conceptId": "gram-por-para",
+        "cefr": "B2",
+        "kind": "cloze",
+        "promptEs": "___ ser una ciudad tan grande, el transporte público resulta bastante puntual.",
+        "instructionEn": "Fill in por or para for a comparison standard (\"for such a big city\").",
+        "expectedAnswer": "Para",
+        "acceptedAnswers": [
+          "para"
+        ],
+        "hintEn": "Evaluating against an expected standard uses para.",
+        "explanationEn": "Para + infinitive/noun expresses a benchmark standard (\"considering it is...\")."
+      }
+    ]
+  },
+  {
+    "id": "gram-object-pronouns",
+    "category": "object_pronouns",
+    "title": "Direct, Indirect & Double Object Pronouns (se lo / placement)",
+    "cefr": "B1",
+    "summary": "Combining indirect + direct pronouns (le/les → se before lo/la/los/las) and placing them before conjugated verbs or attached to infinitives/gerunds.",
+    "explanation": "When both indirect and direct object pronouns appear together, indirect precedes direct (me lo, te la, nos los). If both are third-person, le/les changes to se to avoid cacophony (Se lo envié ayer). With periphrastic verbs (voy a explicar, estoy revisando), pronouns may go either before the auxiliary (Te lo voy a explicar) or attached to the infinitive/gerund (Voy a explicártelo).",
+    "examples": [
+      {
+        "es": "Ya tengo el resumen financiero; se lo mando en cinco minutos.",
+        "en": "I already have the financial summary; I will send it to him/her/them in five minutes."
+      },
+      {
+        "es": "No pude explicárselo con calma durante la llamada.",
+        "en": "I could not explain it to them calmly during the call."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Le lo dije ayer por la tarde.",
+        "correctedEs": "Se lo dije ayer por la tarde.",
+        "reasonEn": "Third-person indirect le/les always becomes se before lo/la/los/las."
+      }
+    ],
+    "communicativePromptEs": "Responde como si un colega te pidiera un archivo que ya le enviaste ayer, usando pronombres dobles.",
+    "communicativePromptEn": "Reply as if a colleague asked for a file you already sent them yesterday, using double object pronouns.",
+    "exercises": [
+      {
+        "id": "gex-obj-1",
+        "conceptId": "gram-object-pronouns",
+        "cefr": "B1",
+        "kind": "transformation",
+        "promptEs": "Envié el contrato a Marta. → (Reemplaza ambos objetos con pronombres)",
+        "instructionEn": "Rewrite replacing \"el contrato\" and \"a Marta\" with double object pronouns.",
+        "expectedAnswer": "Se lo envié.",
+        "acceptedAnswers": [
+          "se lo envié",
+          "se lo envie"
+        ],
+        "hintEn": "le + lo → se lo.",
+        "explanationEn": "Indirect a Marta (le → se) + direct el contrato (lo) → Se lo envié."
+      }
+    ]
+  },
+  {
+    "id": "gram-reflexive-se",
+    "category": "reflexive_constructions",
+    "title": "Reflexive, Pronominal & Accidental \"Se\" Constructions",
+    "cefr": "B2",
+    "summary": "Distinguishing true reflexives, meaning-changing pronominal verbs (ponerse, volverse, acordarse), and unplanned/accidental se (se me olvidó).",
+    "explanation": "Spanish uses \"se\" far beyond literal reflexivity: (1) Pronominal verbs shift meaning (acordar = agree vs. acordarse de = remember; ir = go vs. irse = leave). (2) Verbs of change (ponerse nervioso, volverse rentable, hacerse tarde). (3) Accidental \"se\" (se + indirect object + 3rd-person verb agreeing with the thing): Se me olvidaron las llaves (lit. the keys forgot themselves on me).",
+    "examples": [
+      {
+        "es": "Se me olvidó cargar el teléfono antes de salir.",
+        "en": "I accidentally forgot to charge my phone before leaving."
+      },
+      {
+        "es": "Con el tiempo, la tecnología se volvió mucho más accesible.",
+        "en": "Over time, the technology became much more accessible."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Me olvidó los documentos en casa.",
+        "correctedEs": "Se me olvidaron los documentos en casa.",
+        "reasonEn": "Accidental se requires \"se\" + indirect pronoun + verb agreeing with the plural subject (los documentos → olvidaron)."
+      }
+    ],
+    "communicativePromptEs": "Cuenta una pequeña distracción reciente usando \"se me olvidó\" o \"se me cayó\".",
+    "communicativePromptEn": "Share a minor recent slip using accidental \"se\" (e.g., forgetting or dropping something).",
+    "exercises": [
+      {
+        "id": "gex-ref-1",
+        "conceptId": "gram-reflexive-se",
+        "cefr": "B2",
+        "kind": "cloze",
+        "promptEs": "___ (olvidar, a mí) las llaves del coche en la oficina.",
+        "instructionEn": "Complete with the accidental \"se\" construction agreeing with \"las llaves\".",
+        "expectedAnswer": "Se me olvidaron",
+        "acceptedAnswers": [
+          "se me olvidaron"
+        ],
+        "hintEn": "se + me + plural preterite (olvidaron).",
+        "explanationEn": "The grammatical subject is las llaves (plural), so the verb is olvidaron: Se me olvidaron."
+      }
+    ]
+  },
+  {
+    "id": "gram-conditionals",
+    "category": "conditional_sentences",
+    "title": "Conditional Sentences (Si Clauses — Types 1, 2 & 3)",
+    "cefr": "B2",
+    "summary": "Building counterfactual and hypothetical reasoning accurately: si + imperfect subjunctive → conditional; si + pluperfect subjunctive → conditional perfect.",
+    "explanation": "Spanish si-clauses follow tight sequence rules: (1) Likely/real: Si baja la inflación, el banco reducirá las tasas. (2) Present/future counterfactual: Si tuviera más tiempo, leería más novelas en español (imperfect subjunctive in the si-clause, conditional in the main clause—never conditional after \"si\"). (3) Past counterfactual: Si hubiéramos invertido antes, habríamos ganado más.",
+    "examples": [
+      {
+        "es": "Si la ciudad construyera más cerca del metro, disminuiría la congestión.",
+        "en": "If the city built more near the subway, congestion would decrease."
+      },
+      {
+        "es": "Si hubiera sabido del retraso, habría tomado el tren anterior.",
+        "en": "If I had known about the delay, I would have taken the earlier train."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Si tendría más tiempo, practicaría todos los días.",
+        "correctedEs": "Si tuviera más tiempo, practicaría todos los días.",
+        "reasonEn": "Standard Spanish does not use the conditional inside a counterfactual si-clause; use imperfect subjunctive (tuviera/tuviese)."
+      }
+    ],
+    "communicativePromptEs": "Plantea un escenario contrafactual sobre economía, tecnología o viajes usando \"Si tuviera / Si hubiera...\".",
+    "communicativePromptEn": "Pose a counterfactual scenario about economics, tech, or travel using a Type 2 or Type 3 si-clause.",
+    "exercises": [
+      {
+        "id": "gex-cond-1",
+        "conceptId": "gram-conditionals",
+        "cefr": "B2",
+        "kind": "cloze",
+        "promptEs": "Si el telescopio ___ (tener) un espejo más grande, captaría galaxias aún más tenues.",
+        "instructionEn": "Supply the imperfect subjunctive of \"tener\" for a Type 2 conditional.",
+        "expectedAnswer": "tuviera",
+        "acceptedAnswers": [
+          "tuviera",
+          "tuviese"
+        ],
+        "hintEn": "Both -ra and -se imperfect subjunctive forms are valid.",
+        "explanationEn": "Type 2 counterfactual si-clauses require imperfect subjunctive: tuviera (or tuviese)."
+      }
+    ]
+  },
+  {
+    "id": "gram-compound-tenses",
+    "category": "compound_tenses",
+    "title": "Compound Tenses (Pluperfect, Future Perfect & Conditional Perfect)",
+    "cefr": "B2",
+    "summary": "Sequencing prior past events (había + participio), expressing past conjecture (habrá + participio), and unreal past outcomes (habría + participio).",
+    "explanation": "Compound tenses pair haber with an invariable past participle (remember irregulars: hecho, dicho, puesto, visto, escrito, vuelto, abierto, roto). Note the epistemic use of future perfect in everyday Spanish: ¿Dónde está Luis? —Ya habrá salido (He must have already left).",
+    "examples": [
+      {
+        "es": "Cuando llegué al aeropuerto, el vuelo ya había despegado.",
+        "en": "When I arrived at the airport, the flight had already taken off."
+      },
+      {
+        "es": "Para diciembre, ya habremos completado la migración de datos.",
+        "en": "By December, we will have completed the data migration."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Ya había escribido el resumen antes de la clase.",
+        "correctedEs": "Ya había escrito el resumen antes de la clase.",
+        "reasonEn": "Escribir has an irregular past participle: escrito."
+      }
+    ],
+    "communicativePromptEs": "Usa el pluscuamperfecto (había + participio) para describir algo que ya habías hecho antes de cambiar de plan.",
+    "communicativePromptEn": "Use the pluperfect to describe something you had already done before plans changed.",
+    "exercises": [
+      {
+        "id": "gex-comp-1",
+        "conceptId": "gram-compound-tenses",
+        "cefr": "B2",
+        "kind": "cloze",
+        "promptEs": "Antes de la reunión, yo ya había ___ (escribir) las conclusiones principales.",
+        "instructionEn": "Supply the irregular past participle of \"escribir\".",
+        "expectedAnswer": "escrito",
+        "acceptedAnswers": [
+          "escrito"
+        ],
+        "hintEn": "Irregular participle: escribir → escrito.",
+        "explanationEn": "The past participle of escribir is escrito (invariable with haber)."
+      }
+    ]
+  },
+  {
+    "id": "gram-prepositions-regimes",
+    "category": "prepositions",
+    "title": "Verb + Preposition Regimes & Personal \"a\"",
+    "cefr": "B2",
+    "summary": "Mastering fixed verb-preposition pairs (consistir en, depender de, soñar con, fijarse en, contar con) and the personal \"a\".",
+    "explanation": "Many Spanish verbs govern a fixed preposition that does not map literally from English: depender de (depend on), consistir en (consist of), soñar con (dream of/about), contar con (rely on / have), fijarse en (notice), pensar en (think about). Also remember the personal \"a\" before specific human direct objects (Conocí a la directora) except generally after tener.",
+    "examples": [
+      {
+        "es": "El éxito del experimento depende de la calidad de la muestra.",
+        "en": "The success of the experiment depends on the quality of the sample."
+      },
+      {
+        "es": "Contamos con datos suficientes para estimar la tendencia.",
+        "en": "We have / rely on sufficient data to estimate the trend."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "El resultado depende en varios factores.",
+        "correctedEs": "El resultado depende de varios factores.",
+        "reasonEn": "Depender always takes \"de\", not \"en\" (English calque from \"depend on\")."
+      }
+    ],
+    "communicativePromptEs": "Escribe dos oraciones sobre un proyecto personal usando \"depender de\" y \"contar con\".",
+    "communicativePromptEn": "Write two sentences about a personal project using \"depender de\" and \"contar con\".",
+    "exercises": [
+      {
+        "id": "gex-prep-1",
+        "conceptId": "gram-prepositions-regimes",
+        "cefr": "B2",
+        "kind": "cloze",
+        "promptEs": "La estabilidad del puente depende ___ un mantenimiento constante.",
+        "instructionEn": "Supply the required preposition after \"depender\".",
+        "expectedAnswer": "de",
+        "acceptedAnswers": [
+          "de"
+        ],
+        "hintEn": "depender + de.",
+        "explanationEn": "Depender governs the preposition \"de\"."
+      }
+    ]
+  },
+  {
+    "id": "gram-agreement-exceptions",
+    "category": "agreement",
+    "title": "Gender & Number Agreement (Greek -ma Nouns & Stressed a-)",
+    "cefr": "A2",
+    "summary": "Avoiding classic agreement traps: masculine Greek-origin -ma nouns (el problema, el sistema, el tema) and feminine nouns with stressed initial a- (el agua fría).",
+    "explanation": "Nouns derived from Greek ending in -ma are typically masculine (el problema, el sistema, el programa, el tema, el clima), so their adjectives are masculine (un problema complejo). Conversely, feminine singular nouns beginning with stressed /a/ (agua, área, águila, arma) take the singular article \"el/un\" for phonetic flow, while remaining feminine for adjectives and plurals: el agua fría, las aguas frías, el área metropolitana.",
+    "examples": [
+      {
+        "es": "Este sistema operativo resuelve un problema técnico muy concreto.",
+        "en": "This operating system solves a very specific technical problem."
+      },
+      {
+        "es": "El agua fría y el área urbana renovada atrajeron visitantes.",
+        "en": "The cold water and the renovated urban area attracted visitors."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Tenemos una problema grande con los datos.",
+        "correctedEs": "Tenemos un problema grande con los datos.",
+        "reasonEn": "Problema is masculine despite ending in -a → un problema."
+      },
+      {
+        "incorrectEs": "El área metropolitano creció rápido.",
+        "correctedEs": "El área metropolitana creció rápido.",
+        "reasonEn": "Área is feminine; only the singular article becomes \"el\", while the adjective stays feminine (metropolitana)."
+      }
+    ],
+    "communicativePromptEs": "Describe un problema urbano o técnico usando al menos dos sustantivos en -ma o \"el área + adjetivo femenino\".",
+    "communicativePromptEn": "Describe an urban or technical problem using at least two -ma nouns or \"el área + feminine adjective\".",
+    "exercises": [
+      {
+        "id": "gex-agr-1",
+        "conceptId": "gram-agreement-exceptions",
+        "cefr": "A2",
+        "kind": "error_fix",
+        "promptEs": "Corrige: Analizamos la sistema económica del área metropolitano.",
+        "instructionEn": "Fix both gender agreement errors.",
+        "expectedAnswer": "Analizamos el sistema económico del área metropolitana.",
+        "acceptedAnswers": [
+          "analizamos el sistema economico del area metropolitana",
+          "analizamos el sistema económico del área metropolitana"
+        ],
+        "hintEn": "sistema = masculine; área = feminine.",
+        "explanationEn": "Sistema is masculine (el sistema económico) and área is feminine (área metropolitana)."
+      }
+    ]
+  },
+  {
+    "id": "gram-relative-clauses",
+    "category": "relative_clauses",
+    "title": "Relative Clauses (que, quien, el cual, lo que, cuyo)",
+    "cefr": "C1",
+    "summary": "Connecting complex ideas cleanly with lo que (abstract antecedent), prepositional relatives (en el que / en el cual), and cuyo (whose).",
+    "explanation": "Moving from B1 to B2/C1 hinges on fluid subordination. Use \"lo que\" to refer to an entire clause or abstract idea (Lo que me preocupa es el sesgo). After multi-syllable or compound prepositions, prefer el/la/los/las que or el/la cual (el estudio mediante el cual probamos la hipótesis). Use \"cuyo/a/os/as\" (agreeing with the possessed noun, not the possessor) for formal \"whose\" (una empresa cuyos márgenes mejoraron).",
+    "examples": [
+      {
+        "es": "Lo que diferencia este algoritmo es su bajo consumo de memoria.",
+        "en": "What differentiates this algorithm is its low memory footprint."
+      },
+      {
+        "es": "Visitamos un barrio cuya densidad permite caminar a todas partes.",
+        "en": "We visited a neighborhood whose density lets you walk everywhere."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Es un informe que sus conclusiones sorprendieron a todos.",
+        "correctedEs": "Es un informe cuyas conclusiones sorprendieron a todos.",
+        "reasonEn": "Avoid \"que su\" (quesuismo); use cuyo/cuya/cuyos/cuyas agreeing with conclusiones (cuyas)."
+      }
+    ],
+    "communicativePromptEs": "Explica algo que te sorprendió recientemente sobre tecnología o ciencia usando \"lo que\" y \"cuyo/a\".",
+    "communicativePromptEn": "Explain something that surprised you recently about tech or science using \"lo que\" and \"cuyo/a\".",
+    "exercises": [
+      {
+        "id": "gex-rel-1",
+        "conceptId": "gram-relative-clauses",
+        "cefr": "C1",
+        "kind": "cloze",
+        "promptEs": "Es un planeta ___ atmósfera contiene trazas de metano.",
+        "instructionEn": "Supply the possessive relative pronoun agreeing with \"atmósfera\".",
+        "expectedAnswer": "cuya",
+        "acceptedAnswers": [
+          "cuya"
+        ],
+        "hintEn": "Atmósfera is feminine singular → cuya.",
+        "explanationEn": "Cuyo agrees in gender and number with the possessed noun (la atmósfera → cuya)."
+      }
+    ]
+  },
+  {
+    "id": "gram-idiomatic-periphrasis",
+    "category": "idiomatic_constructions",
+    "title": "Verbal Periphrases & Discourse Connectors (llevar + gerundio, acabar de, dejar de)",
+    "cefr": "B2",
+    "summary": "Expressing duration, recent completion, cessation, and logical contrast idiomatically without English word-for-word translation.",
+    "explanation": "Natural B2/C1 Spanish relies on verbal periphrases: llevar + time + gerundio (Llevo tres años trabajando en analítica = I have been working for 3 years), acabar de + infinitivo (Acabo de terminar = I just finished), dejar de + infinitivo (Dejé de usar esa app = I stopped using), volver a + infinitivo (Volví a estudiar = I studied again).",
+    "examples": [
+      {
+        "es": "Llevo seis meses retomando el español con sesiones cortas.",
+        "en": "I have spent six months picking Spanish back up with short sessions."
+      },
+      {
+        "es": "Acabo de leer un artículo fascinante sobre inflación subyacente.",
+        "en": "I just read a fascinating article about core inflation."
+      }
+    ],
+    "counterexamples": [
+      {
+        "incorrectEs": "Estoy trabajando aquí para tres años.",
+        "correctedEs": "Llevo tres años trabajando aquí.",
+        "reasonEn": "Use llevar + time + gerundio (or hacer + time + que + present) for ongoing duration up to now."
+      }
+    ],
+    "communicativePromptEs": "Describe un hábito que retomaste recientemente usando \"llevar + gerundio\" o \"volver a + infinitivo\".",
+    "communicativePromptEn": "Describe a habit you picked up again recently using \"llevar + gerundio\" or \"volver a + infinitivo\".",
+    "exercises": [
+      {
+        "id": "gex-idio-1",
+        "conceptId": "gram-idiomatic-periphrasis",
+        "cefr": "B2",
+        "kind": "transformation",
+        "promptEs": "Empecé a estudiar astronomía hace dos años y sigo haciéndolo. → (Reescribe con \"llevar\")",
+        "instructionEn": "Express this ongoing duration using \"Llevo dos años...\".",
+        "expectedAnswer": "Llevo dos años estudiando astronomía.",
+        "acceptedAnswers": [
+          "llevo dos años estudiando astronomía",
+          "llevo dos anos estudiando astronomia"
+        ],
+        "hintEn": "Llevo + [time] + gerundio (estudiando).",
+        "explanationEn": "Llevar + duration + gerund expresses an action started in the past and continuing now."
+      }
+    ]
+  }
+]

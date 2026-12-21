@@ -1,0 +1,808 @@
+[
+  {
+    "id": "pas-astronomy-jwst",
+    "title": "Luz antigua y la expansión del universo",
+    "subtitle": "Cómo la observación infrarroja refina las mediciones cosmológicas",
+    "cefr": "B2",
+    "lengthBand": "medium",
+    "topics": [
+      "astronomy",
+      "math_statistics"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original instructional Spanish passage authored for Retoma; reflects general textbook astrophysics concepts without claiming unpublished measurements.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "Cuando observamos una galaxia distante, en realidad examinamos luz emitida hace miles de millones de años.",
+        "en": "When we observe a distant galaxy, we are actually examining light emitted billions of years ago."
+      },
+      {
+        "id": "s2",
+        "es": "A medida que el universo se expande, esas ondas se estiran y se desplazan hacia el espectro infrarrojo.",
+        "en": "As the universe expands, those waves stretch and shift toward the infrared spectrum."
+      },
+      {
+        "id": "s3",
+        "es": "Por esta razón, los telescopios espaciales situados en una órbita lejana y fría resultan imprescindibles para detectar galaxias primitivas.",
+        "en": "For this reason, space telescopes placed in a distant, cold orbit are essential for detecting early galaxies."
+      },
+      {
+        "id": "s4",
+        "es": "Sin embargo, medir la velocidad exacta de expansión sigue generando debate porque distintos métodos producen estimaciones ligeramente diferentes.",
+        "en": "However, measuring the exact expansion rate continues to generate debate because different methods produce slightly different estimates."
+      },
+      {
+        "id": "s5",
+        "es": "Reducir esa incertidumbre exige calibrar con extremo cuidado los instrumentos y comprobar si algún sesgo sistemático afecta las observaciones.",
+        "en": "Reducing that uncertainty requires calibrating instruments with extreme care and checking whether any systematic bias affects the observations."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "espectro",
+        "lemma": "espectro",
+        "lexemeId": "lex-espectro",
+        "gender": "m",
+        "english": "spectrum"
+      },
+      {
+        "surface": "órbita",
+        "lemma": "órbita",
+        "lexemeId": "lex-orbita",
+        "gender": "f",
+        "english": "orbit"
+      },
+      {
+        "surface": "imprescindibles",
+        "lemma": "imprescindible",
+        "lexemeId": "lex-imprescindible",
+        "gender": "n/a",
+        "english": "essential, indispensable"
+      },
+      {
+        "surface": "incertidumbre",
+        "lemma": "incertidumbre",
+        "lexemeId": "lex-incertidumbre",
+        "gender": "f",
+        "english": "uncertainty"
+      },
+      {
+        "surface": "sesgo",
+        "lemma": "sesgo",
+        "lexemeId": "lex-sesgo",
+        "gender": "m",
+        "english": "bias"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-astro-1",
+        "kind": "open",
+        "questionEs": "¿Por qué es necesario observar en el infrarrojo para estudiar galaxias muy lejanas?",
+        "expectedAnswerEs": "Porque la expansión del universo estira la luz y la desplaza hacia el espectro infrarrojo.",
+        "acceptedKeywords": [
+          "expande",
+          "expansion",
+          "estiran",
+          "infrarrojo",
+          "luz"
+        ],
+        "explanationEn": "Cosmological redshift stretches light waves into the infrared band as the universe expands."
+      },
+      {
+        "id": "pq-astro-2",
+        "kind": "choice",
+        "questionEs": "Según el texto, ¿qué se necesita para reducir la incertidumbre en las mediciones?",
+        "optionsEs": [
+          "Construir telescopios únicamente en la superficie terrestre.",
+          "Calibrar cuidadosamente los instrumentos y descartar sesgos sistemáticos.",
+          "Ignorar las diferencias entre métodos de observación."
+        ],
+        "expectedAnswerEs": "Calibrar cuidadosamente los instrumentos y descartar sesgos sistemáticos.",
+        "acceptedKeywords": [
+          "calibrar",
+          "sesgo"
+        ],
+        "explanationEn": "The final sentence highlights careful calibration and checking for systematic bias."
+      }
+    ],
+    "summaryPromptEs": "Resume en 2 o 3 oraciones cómo la expansión cósmica influye en el diseño de telescopios y en el debate actual.",
+    "summaryPromptEn": "Summarize in 2–3 sentences how cosmic expansion shapes telescope design and the current measurement debate.",
+    "keySummaryTerms": [
+      "luz",
+      "infrarrojo",
+      "órbita",
+      "incertidumbre",
+      "sesgo",
+      "expansión"
+    ],
+    "wordCount": 90
+  },
+  {
+    "id": "pas-econ-inflation",
+    "title": "Inflación subyacente y decisiones de política monetaria",
+    "subtitle": "Por qué los bancos centrales miran más allá del titular mensual",
+    "cefr": "B2",
+    "lengthBand": "medium",
+    "topics": [
+      "economics",
+      "business_strategy"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original educational passage explaining standard macroeconomic concepts; not financial advice or current market data.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "Cuando se publica el índice mensual de precios, los mercados suelen reaccionar de inmediato al dato general.",
+        "en": "When the monthly price index is published, markets usually react immediately to the headline figure."
+      },
+      {
+        "id": "s2",
+        "es": "No obstante, los bancos centrales prestan mayor atención a la inflación subyacente, que excluye alimentos y energía por su alta volatilidad.",
+        "en": "Nevertheless, central banks pay closer attention to core inflation, which excludes food and energy due to their high volatility."
+      },
+      {
+        "id": "s3",
+        "es": "El dilema que enfrentan es claro: mantener tasas altas demasiado tiempo puede frenar la inversión y el empleo.",
+        "en": "The dilemma they face is clear: keeping rates high for too long can slow down investment and employment."
+      },
+      {
+        "id": "s4",
+        "es": "Por el contrario, recortar las tasas antes de consolidar la estabilidad podría conllevar un nuevo repunte de precios.",
+        "en": "Conversely, cutting rates before consolidating stability could entail a renewed surge in prices."
+      },
+      {
+        "id": "s5",
+        "es": "En esa coyuntura, las empresas revisan la rentabilidad de cada proyecto y protegen su liquidez.",
+        "en": "In that climate, companies review the profitability of each project and protect their liquidity."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "No obstante",
+        "lemma": "no obstante",
+        "lexemeId": "lex-no-obstante",
+        "gender": "n/a",
+        "english": "nevertheless"
+      },
+      {
+        "surface": "frenar",
+        "lemma": "frenar",
+        "lexemeId": "lex-frenar",
+        "gender": "n/a",
+        "english": "to slow down, curb"
+      },
+      {
+        "surface": "consolidar",
+        "lemma": "consolidar",
+        "lexemeId": "lex-consolidar",
+        "gender": "n/a",
+        "english": "to consolidate"
+      },
+      {
+        "surface": "conllevar",
+        "lemma": "conllevar",
+        "lexemeId": "lex-conllevar",
+        "gender": "n/a",
+        "english": "to entail"
+      },
+      {
+        "surface": "coyuntura",
+        "lemma": "coyuntura",
+        "lexemeId": "lex-coyuntura",
+        "gender": "f",
+        "english": "current economic climate"
+      },
+      {
+        "surface": "rentabilidad",
+        "lemma": "rentabilidad",
+        "lexemeId": "lex-rentabilidad",
+        "gender": "f",
+        "english": "profitability"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-econ-1",
+        "kind": "open",
+        "questionEs": "¿Qué excluye la inflación subyacente y por qué?",
+        "expectedAnswerEs": "Excluye alimentos y energía debido a su alta volatilidad.",
+        "acceptedKeywords": [
+          "alimentos",
+          "energia",
+          "volatilidad"
+        ],
+        "explanationEn": "Core inflation strips out volatile food and energy prices to reveal persistent trends."
+      },
+      {
+        "id": "pq-econ-2",
+        "kind": "choice",
+        "questionEs": "¿Cuál es el riesgo de bajar las tasas demasiado pronto?",
+        "optionsEs": [
+          "Un posible nuevo repunte de los precios.",
+          "Una caída inmediata en la volatilidad alimentaria.",
+          "La desaparición del crédito corporativo."
+        ],
+        "expectedAnswerEs": "Un posible nuevo repunte de los precios.",
+        "acceptedKeywords": [
+          "repunte",
+          "precios"
+        ],
+        "explanationEn": "Sentence 4 warns that premature rate cuts could trigger a renewed price rebound."
+      }
+    ],
+    "summaryPromptEs": "Explica brevemente el equilibrio que buscan los bancos centrales entre frenar la inflación y proteger la inversión.",
+    "summaryPromptEn": "Briefly explain the balance central banks seek between curbing inflation and protecting investment.",
+    "keySummaryTerms": [
+      "subyacente",
+      "tasas",
+      "frenar",
+      "rentabilidad",
+      "inversión",
+      "precios"
+    ],
+    "wordCount": 89
+  },
+  {
+    "id": "pas-urban-housing",
+    "title": "Densidad urbana y acceso a la vivienda",
+    "subtitle": "El vínculo entre uso de suelo, transporte y tiempo de traslado",
+    "cefr": "B1",
+    "lengthBand": "short",
+    "topics": [
+      "urban_housing",
+      "economics"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original instructional Spanish passage for B1–B2 learners.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "En muchas ciudades modernas, la escasez de vivienda cerca de los centros de empleo ha elevado el alquiler durante la última década.",
+        "en": "In many modern cities, the shortage of housing near employment centers has pushed rent higher over the past decade."
+      },
+      {
+        "id": "s2",
+        "es": "Cuando las normas prohíben construir edificios de mediana altura, las familias se ven obligadas a buscar hogar en la periferia.",
+        "en": "When regulations prohibit mid-rise buildings, families are forced to look for homes on the outskirts."
+      },
+      {
+        "id": "s3",
+        "es": "Aunque el alquiler allí suele ser menor, desplazarse cada día al trabajo exige más tiempo y mayor gasto en automóvil.",
+        "en": "Although rent there is usually lower, commuting to work every day requires more time and greater car expenses."
+      },
+      {
+        "id": "s4",
+        "es": "Diversos urbanistas plantean que combinar vivienda más densa con buena infraestructura de transporte mejora la vida cotidiana.",
+        "en": "Various urban planners propose that combining denser housing with good transit infrastructure improves everyday life."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "escasez",
+        "lemma": "escasez",
+        "lexemeId": "lex-escasez",
+        "gender": "f",
+        "english": "shortage, scarcity"
+      },
+      {
+        "surface": "vivienda",
+        "lemma": "vivienda",
+        "lexemeId": "lex-vivienda",
+        "gender": "f",
+        "english": "housing"
+      },
+      {
+        "surface": "alquiler",
+        "lemma": "alquiler",
+        "lexemeId": "lex-alquiler",
+        "gender": "m",
+        "english": "rent"
+      },
+      {
+        "surface": "desplazarse",
+        "lemma": "desplazarse",
+        "lexemeId": "lex-desplazarse",
+        "gender": "n/a",
+        "english": "to commute"
+      },
+      {
+        "surface": "infraestructura",
+        "lemma": "infraestructura",
+        "lexemeId": "lex-infraestructura",
+        "gender": "f",
+        "english": "infrastructure"
+      },
+      {
+        "surface": "cotidiana",
+        "lemma": "cotidiano",
+        "lexemeId": "lex-cotidiano",
+        "gender": "n/a",
+        "english": "everyday"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-urb-1",
+        "kind": "open",
+        "questionEs": "¿Qué consecuencia tiene vivir en la periferia aunque el alquiler sea más bajo?",
+        "expectedAnswerEs": "Aumenta el tiempo necesario para desplazarse al trabajo y el gasto en automóvil.",
+        "acceptedKeywords": [
+          "tiempo",
+          "desplazarse",
+          "automovil",
+          "gasto"
+        ],
+        "explanationEn": "Lower rent on the outskirts is offset by longer commutes and higher vehicle costs."
+      }
+    ],
+    "summaryPromptEs": "Resume en dos oraciones la relación entre densidad urbana, alquiler y transporte.",
+    "summaryPromptEn": "Summarize in two sentences the link between urban density, rent, and transportation.",
+    "keySummaryTerms": [
+      "vivienda",
+      "alquiler",
+      "desplazarse",
+      "infraestructura",
+      "densidad"
+    ],
+    "wordCount": 79
+  },
+  {
+    "id": "pas-ai-inference",
+    "title": "Modelos locales y el costo de la inferencia",
+    "subtitle": "Eficiencia técnica y privacidad en herramientas educativas",
+    "cefr": "B2",
+    "lengthBand": "medium",
+    "topics": [
+      "technology_ai",
+      "business_strategy"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original instructional Spanish passage written for Retoma.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "Durante los últimos años, la conversación sobre inteligencia artificial se concentró en entrenar modelos cada vez más grandes.",
+        "en": "Over recent years, the conversation about artificial intelligence focused on training ever larger models."
+      },
+      {
+        "id": "s2",
+        "es": "Sin embargo, para muchas aplicaciones cotidianas, el verdadero cuello de botella es el costo de inferencia y la latencia.",
+        "en": "However, for many everyday applications, the real bottleneck is inference cost and latency."
+      },
+      {
+        "id": "s3",
+        "es": "Ejecutar algoritmos deterministas y modelos compactos en el dispositivo del usuario ofrece una ventaja evidente: funciona sin conexión y protege la privacidad.",
+        "en": "Running deterministic algorithms and compact models on the user’s device offers an obvious advantage: it works offline and protects privacy."
+      },
+      {
+        "id": "s4",
+        "es": "En el ámbito educativo, esta arquitectura permite conservar el historial completo del estudiante localmente sin depender de suscripciones costosas.",
+        "en": "In the educational domain, this architecture makes it possible to keep the learner’s complete history locally without depending on expensive subscriptions."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "Sin embargo",
+        "lemma": "sin embargo",
+        "lexemeId": "lex-sin-embargo",
+        "gender": "n/a",
+        "english": "however"
+      },
+      {
+        "surface": "inferencia",
+        "lemma": "inferencia",
+        "lexemeId": "lex-inferencia",
+        "gender": "f",
+        "english": "inference"
+      },
+      {
+        "surface": "ventaja",
+        "lemma": "ventaja",
+        "lexemeId": "lex-ventaja",
+        "gender": "f",
+        "english": "advantage"
+      },
+      {
+        "surface": "cotidianas",
+        "lemma": "cotidiano",
+        "lexemeId": "lex-cotidiano",
+        "gender": "n/a",
+        "english": "everyday"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-ai-1",
+        "kind": "open",
+        "questionEs": "¿Qué ventajas menciona el texto al ejecutar funciones directamente en el dispositivo del usuario?",
+        "expectedAnswerEs": "Funciona sin conexión, protege la privacidad y evita depender de suscripciones costosas.",
+        "acceptedKeywords": [
+          "conexion",
+          "privacidad",
+          "local",
+          "costo",
+          "suscripciones"
+        ],
+        "explanationEn": "Sentences 3 and 4 emphasize offline operation, privacy, and avoiding recurring subscription costs."
+      }
+    ],
+    "summaryPromptEs": "Explica por qué las aplicaciones locales pueden ser preferibles a depender siempre de la nube.",
+    "summaryPromptEn": "Explain why local-first applications can be preferable to always depending on the cloud.",
+    "keySummaryTerms": [
+      "inferencia",
+      "privacidad",
+      "local",
+      "ventaja",
+      "conexión"
+    ],
+    "wordCount": 78
+  },
+  {
+    "id": "pas-travel-oaxaca",
+    "title": "Un fin de semana imprevisto en Oaxaca",
+    "subtitle": "Planes cambiados, mercados locales y conversación sin prisa",
+    "cefr": "B1",
+    "lengthBand": "short",
+    "topics": [
+      "travel_daily"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original everyday travel narrative authored in broadly understood Latin American Spanish.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "Cuando llegamos al aeropuerto, nos dimos cuenta de que nuestro vuelo de conexión se había retrasado por tormentas.",
+        "en": "When we arrived at the airport, we realized that our connecting flight had been delayed due to storms."
+      },
+      {
+        "id": "s2",
+        "es": "En lugar de esperar seis horas en la terminal, decidimos aprovechar el imprevisto y quedarnos una noche más en la ciudad.",
+        "en": "Instead of waiting six hours in the terminal, we decided to make the most of the snag and stay one more night in the city."
+      },
+      {
+        "id": "s3",
+        "es": "Encontramos un alojamiento pequeño cerca del centro y cenamos tlayudas en un puesto familiar.",
+        "en": "We found a small place to stay near downtown and ate tlayudas at a family-run stand."
+      },
+      {
+        "id": "s4",
+        "es": "A pesar de haber empezado con estrés, aquella noche resultó ser el mejor recuerdo del viaje.",
+        "en": "Despite having started with stress, that night turned out to be the best memory of the trip."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "nos dimos cuenta",
+        "lemma": "darse cuenta",
+        "lexemeId": "lex-darse-cuenta",
+        "gender": "n/a",
+        "english": "to realize"
+      },
+      {
+        "surface": "aprovechar",
+        "lemma": "aprovechar",
+        "lexemeId": "lex-aprovechar",
+        "gender": "n/a",
+        "english": "to make the most of"
+      },
+      {
+        "surface": "imprevisto",
+        "lemma": "imprevisto",
+        "lexemeId": "lex-imprevisto",
+        "gender": "m",
+        "english": "unexpected snag"
+      },
+      {
+        "surface": "alojamiento",
+        "lemma": "alojamiento",
+        "lexemeId": "lex-alojamiento",
+        "gender": "m",
+        "english": "lodging"
+      },
+      {
+        "surface": "A pesar de",
+        "lemma": "a pesar de",
+        "lexemeId": "lex-a-pesar-de",
+        "gender": "n/a",
+        "english": "despite"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-trav-1",
+        "kind": "open",
+        "questionEs": "¿Qué decidieron hacer los viajeros frente al retraso del vuelo?",
+        "expectedAnswerEs": "Decidieron quedarse una noche más en la ciudad y buscar alojamiento cerca del centro.",
+        "acceptedKeywords": [
+          "noche",
+          "ciudad",
+          "alojamiento",
+          "centro"
+        ],
+        "explanationEn": "Instead of waiting six hours at the airport, they stayed an extra night downtown."
+      }
+    ],
+    "summaryPromptEs": "Cuenta en dos oraciones cómo cambiaron sus planes y por qué terminó siendo una buena experiencia.",
+    "summaryPromptEn": "Tell in two sentences how their plans changed and why it turned out to be a good experience.",
+    "keySummaryTerms": [
+      "retraso",
+      "imprevisto",
+      "alojamiento",
+      "aprovechar",
+      "recuerdo"
+    ],
+    "wordCount": 69
+  },
+  {
+    "id": "pas-stats-simpson",
+    "title": "La paradoja de Simpson y los matices de los datos agregados",
+    "subtitle": "Por qué los promedios globales pueden invertir la tendencia real",
+    "cefr": "C1",
+    "lengthBand": "medium",
+    "topics": [
+      "math_statistics",
+      "business_strategy"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original instructional passage illustrating Simpson’s paradox in applied analytics.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "En el análisis de negocios, una conclusión aparentemente obvia puede invertirse al segmentar los datos por subgrupos.",
+        "en": "In business analytics, an apparently obvious conclusion can reverse when segmenting data by subgroups."
+      },
+      {
+        "id": "s2",
+        "es": "Este fenómeno, conocido como la paradoja de Simpson, ocurre cuando una variable de confusión subyace a la composición de la muestra.",
+        "en": "This phenomenon, known as Simpson’s paradox, occurs when a confounding variable underlies the sample composition."
+      },
+      {
+        "id": "s3",
+        "es": "Por ejemplo, una estrategia comercial puede mostrar mayor conversión en cada región por separado y, sin embargo, parecer inferior en el total agregado.",
+        "en": "For example, a sales strategy can show higher conversion in each region separately and yet appear lower in the aggregate total."
+      },
+      {
+        "id": "s4",
+        "es": "Captar este matiz es imprescindible antes de presentar recomendaciones ejecutivas basadas únicamente en promedios.",
+        "en": "Grasping this nuance is essential before presenting executive recommendations based solely on averages."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "subyace",
+        "lemma": "subyacer",
+        "lexemeId": "lex-subyacer",
+        "gender": "n/a",
+        "english": "underlies"
+      },
+      {
+        "surface": "muestra",
+        "lemma": "muestra",
+        "lexemeId": "lex-muestra",
+        "gender": "f",
+        "english": "sample"
+      },
+      {
+        "surface": "matiz",
+        "lemma": "matiz",
+        "lexemeId": "lex-matiz",
+        "gender": "m",
+        "english": "nuance"
+      },
+      {
+        "surface": "imprescindible",
+        "lemma": "imprescindible",
+        "lexemeId": "lex-imprescindible",
+        "gender": "n/a",
+        "english": "essential"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-stat-1",
+        "kind": "open",
+        "questionEs": "¿Cuándo aparece la paradoja de Simpson según el pasaje?",
+        "expectedAnswerEs": "Cuando una variable de confusión subyace a la composición de la muestra y revierte la tendencia agregada.",
+        "acceptedKeywords": [
+          "confusion",
+          "muestra",
+          "subgrupos",
+          "segmentar",
+          "invierte"
+        ],
+        "explanationEn": "A confounding variable in subgroup weights reverses the direction of the aggregate comparison."
+      }
+    ],
+    "summaryPromptEs": "Explica con tus propias palabras por qué mirar solo un promedio agregado puede inducir a error.",
+    "summaryPromptEn": "Explain in your own words why looking only at an aggregate average can be misleading.",
+    "keySummaryTerms": [
+      "subgrupos",
+      "muestra",
+      "matiz",
+      "promedio",
+      "confusión"
+    ],
+    "wordCount": 75
+  },
+  {
+    "id": "pas-auto-hybrids",
+    "title": "Vehículos híbridos y la autonomía en carretera",
+    "subtitle": "Ingeniería práctica frente a los límites de carga rápida",
+    "cefr": "B1",
+    "lengthBand": "short",
+    "topics": [
+      "automobiles",
+      "technology_ai"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original Spanish passage authored for Retoma.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "Aunque los autos totalmente eléctricos avanzan con rapidez, muchos conductores todavía prefieren los modelos híbridos para viajes largos.",
+        "en": "Although fully electric cars are advancing quickly, many drivers still prefer hybrid models for long trips."
+      },
+      {
+        "id": "s2",
+        "es": "Su atractivo radica en combinar eficiencia urbana con una autonomía amplia sin depender de estaciones de carga rápida en rutas rurales.",
+        "en": "Their appeal lies in combining urban efficiency with broad range without relying on fast-charging stations on rural routes."
+      },
+      {
+        "id": "s3",
+        "es": "Además, el frenado regenerativo aprovecha la energía al frenar en el tráfico diario y reduce el desgaste de los frenos.",
+        "en": "In addition, regenerative braking harnesses energy when braking in daily traffic and reduces brake wear."
+      },
+      {
+        "id": "s4",
+        "es": "No obstante, mantener dos sistemas de propulsión también exige cuidado preventivo para evitar cualquier avería costosa.",
+        "en": "Nevertheless, maintaining two propulsion systems also requires preventive care to avoid any costly breakdown."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "autonomía",
+        "lemma": "autonomía",
+        "lexemeId": "lex-autonomia",
+        "gender": "f",
+        "english": "range"
+      },
+      {
+        "surface": "frenar",
+        "lemma": "frenar",
+        "lexemeId": "lex-frenar",
+        "gender": "n/a",
+        "english": "to brake"
+      },
+      {
+        "surface": "avería",
+        "lemma": "avería",
+        "lexemeId": "lex-averia",
+        "gender": "f",
+        "english": "breakdown"
+      },
+      {
+        "surface": "No obstante",
+        "lemma": "no obstante",
+        "lexemeId": "lex-no-obstante",
+        "gender": "n/a",
+        "english": "nevertheless"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-auto-1",
+        "kind": "open",
+        "questionEs": "¿Qué ventaja y qué desventaja menciona el texto sobre los autos híbridos?",
+        "expectedAnswerEs": "Ventaja: mayor autonomía y eficiencia con frenado regenerativo. Desventaja: mantener dos sistemas exige cuidado para evitar averías.",
+        "acceptedKeywords": [
+          "autonomia",
+          "frenado",
+          "dos sistemas",
+          "averia",
+          "mantenimiento"
+        ],
+        "explanationEn": "Hybrids offer long range and regenerative efficiency but carry dual-system maintenance complexity."
+      }
+    ],
+    "summaryPromptEs": "Resume por qué algunos conductores eligen híbridos y qué compromiso técnico implica esa decisión.",
+    "summaryPromptEn": "Summarize why some drivers choose hybrids and what engineering trade-off that choice entails.",
+    "keySummaryTerms": [
+      "híbridos",
+      "autonomía",
+      "frenar",
+      "avería",
+      "carga"
+    ],
+    "wordCount": 75
+  },
+  {
+    "id": "pas-scifi-station",
+    "title": "Crónica de una estación orbital en silencio",
+    "subtitle": "Relato breve de ciencia ficción sobre memoria y señal",
+    "cefr": "B1",
+    "lengthBand": "short",
+    "topics": [
+      "scifi_fantasy",
+      "astronomy"
+    ],
+    "provenance": "curated_original",
+    "provenanceNote": "Original short fiction piece written for Retoma.",
+    "sentences": [
+      {
+        "id": "s1",
+        "es": "Durante catorce meses, la estación Mirador mantuvo su trayectoria alrededor de una luna helada sin recibir respuesta de la Tierra.",
+        "en": "For fourteen months, Mirador Station kept its trajectory around an icy moon without receiving a reply from Earth."
+      },
+      {
+        "id": "s2",
+        "es": "Elena revisaba los registros de radio cada mañana, convencida de que el silencio se debía a una avería en la antena externa.",
+        "en": "Elena checked the radio logs every morning, convinced that the silence was due to a fault in the external antenna."
+      },
+      {
+        "id": "s3",
+        "es": "Una tarde, al cruzar el umbral del laboratorio, notó un patrón rítmico dentro del ruido de fondo.",
+        "en": "One afternoon, as she crossed the threshold of the laboratory, she noticed a rhythmic pattern inside the background noise."
+      },
+      {
+        "id": "s4",
+        "es": "El mensaje no anunciaba un rescate inmediato, pero confirmaba que el desenlace de la misión seguía abierto.",
+        "en": "The message did not announce an immediate rescue, yet it confirmed that the mission’s outcome remained open."
+      }
+    ],
+    "glossary": [
+      {
+        "surface": "trayectoria",
+        "lemma": "trayectoria",
+        "lexemeId": "lex-trayectoria",
+        "gender": "f",
+        "english": "trajectory"
+      },
+      {
+        "surface": "avería",
+        "lemma": "avería",
+        "lexemeId": "lex-averia",
+        "gender": "f",
+        "english": "fault, breakdown"
+      },
+      {
+        "surface": "umbral",
+        "lemma": "umbral",
+        "lexemeId": "lex-umbral",
+        "gender": "m",
+        "english": "threshold"
+      },
+      {
+        "surface": "desenlace",
+        "lemma": "desenlace",
+        "lexemeId": "lex-desenlace",
+        "gender": "m",
+        "english": "outcome"
+      }
+    ],
+    "questions": [
+      {
+        "id": "pq-sci-1",
+        "kind": "open",
+        "questionEs": "¿A qué atribuía Elena el silencio de radio antes de detectar el patrón?",
+        "expectedAnswerEs": "A una avería en la antena externa.",
+        "acceptedKeywords": [
+          "averia",
+          "antena"
+        ],
+        "explanationEn": "In sentence 2, Elena believed an external antenna fault caused the radio silence."
+      }
+    ],
+    "summaryPromptEs": "Resume la situación de Elena en la estación y qué cambia al final del fragmento.",
+    "summaryPromptEn": "Summarize Elena’s situation on the station and what changes at the end of the excerpt.",
+    "keySummaryTerms": [
+      "estación",
+      "silencio",
+      "antena",
+      "patrón",
+      "desenlace"
+    ],
+    "wordCount": 76
+  }
+]

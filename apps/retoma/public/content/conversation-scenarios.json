@@ -1,0 +1,314 @@
+[
+  {
+    "id": "scen-open-ai",
+    "mode": "open_ended",
+    "title": "IA y el futuro del trabajo analítico",
+    "cefr": "B2",
+    "topics": [
+      "technology_ai",
+      "business_strategy"
+    ],
+    "settingEs": "Conversación abierta con una colega de ciencia de datos sobre cómo cambian los flujos de trabajo analítico.",
+    "settingEn": "Open-ended discussion with a data-science colleague on how analytical workflows are evolving.",
+    "rolePartner": "Valeria (analista principal en Ciudad de México)",
+    "roleLearner": "Colega con formación en analítica de negocios",
+    "openingEs": "¡Hola! Estaba pensando en cuánto ha cambiado nuestro trabajo con los modelos nuevos. En tu día a día, ¿en qué tareas confías en la IA y en cuáles prefieres mantener control total?",
+    "openingEnHint": "She asks which tasks you trust AI with and where you prefer full human control.",
+    "suggestedOpeners": [
+      "En general, la uso para explorar ideas rápidas, pero siempre valido los números por mi cuenta.",
+      "Me resulta útil para redactar borradores, aunque no confío ciegamente en sus conclusiones estadísticas."
+    ],
+    "turns": [
+      {
+        "partnerEs": "Tiene mucho sentido. A mí me preocupa que algunos equipos acepten resultados sin revisar los supuestos ni el tamaño de la muestra. ¿Cómo manejas tú ese riesgo?",
+        "partnerEnHint": "She worries teams accept outputs without checking assumptions or sample size, and asks how you manage that risk.",
+        "focusGoalEn": "Explain a concrete verification habit using connectors like \"por eso\" or \"antes de\".",
+        "suggestedExpressions": [
+          "Antes de compartir un resultado...",
+          "Siempre verifico los supuestos...",
+          "Lo que más me preocupa es..."
+        ]
+      },
+      {
+        "partnerEs": "Buen enfoque. Y mirando hacia los próximos tres años, ¿qué habilidad humana crees que se volverá más valiosa en estrategia y analítica?",
+        "partnerEnHint": "She asks which human skill will become most valuable over the next three years.",
+        "focusGoalEn": "Speculate about the future using future tense or subjunctive (\"creo que se volverá...\", \"es imprescindible que...\").",
+        "suggestedExpressions": [
+          "Creo que será imprescindible...",
+          "Lo más valioso será saber plantear buenas preguntas..."
+        ]
+      },
+      {
+        "partnerEs": "Coincido bastante. Formular bien el problema sigue siendo la parte más difícil. ¿Te gustaría agregar algún ejemplo concreto de un proyecto reciente?",
+        "partnerEnHint": "She agrees problem framing is hardest and invites a concrete example.",
+        "focusGoalEn": "Narrate a brief concrete example using preterite + imperfect.",
+        "suggestedExpressions": [
+          "Hace poco trabajé en un análisis donde...",
+          "Mientras revisábamos los datos, notamos que..."
+        ]
+      }
+    ],
+    "closingEs": "Me encantó intercambiar ideas contigo. Quedaron varios puntos excelentes para seguir pensando."
+  },
+  {
+    "id": "scen-roleplay-lease",
+    "mode": "role_play",
+    "title": "Negociar un contrato de alquiler",
+    "cefr": "B1",
+    "topics": [
+      "urban_housing",
+      "travel_daily"
+    ],
+    "settingEs": "Estás visitando un departamento en un barrio céntrico y negocias condiciones del contrato con el propietario.",
+    "settingEn": "You are viewing an apartment in a central neighborhood and negotiating lease terms with the landlord.",
+    "rolePartner": "Sr. Morales (propietario)",
+    "roleLearner": "Inquilino interesado en un contrato anual",
+    "openingEs": "Buenas tardes, gracias por venir a ver el departamento. Como ves, está muy bien iluminado y a dos cuadras del metro. ¿Qué te pareció y qué preguntas tienes sobre el contrato?",
+    "openingEnHint": "He welcomes you and asks your impression and questions about the lease.",
+    "suggestedOpeners": [
+      "Me gustó mucho la ubicación. ¿El alquiler mensual incluye el mantenimiento y el agua?",
+      "El departamento está muy bien, pero quería preguntar si el precio es negociable por un contrato de doce meses."
+    ],
+    "turns": [
+      {
+        "partnerEs": "El mantenimiento está incluido, pero la luz y el internet corren por cuenta del inquilino. Además pedimos un mes de depósito. ¿Cuándo pensarías mudarte?",
+        "partnerEnHint": "Maintenance is included, utilities/internet are separate, one month deposit; asks when you plan to move in.",
+        "focusGoalEn": "State your move-in timeline and negotiate a small practical detail (repairs, deposit, or furniture).",
+        "suggestedExpressions": [
+          "Pensaba mudarme el primero del próximo mes...",
+          "¿Sería posible revisar la cerradura antes de firmar?"
+        ]
+      },
+      {
+        "partnerEs": "Claro, podemos dejar eso por escrito en el contrato para tu tranquilidad. Si firmas por un año completo, puedo congelar el precio sin aumento el primer año. ¿Te parece razonable?",
+        "partnerEnHint": "He agrees to put it in writing and freeze rent for the first year; asks if that sounds reasonable.",
+        "focusGoalEn": "Respond politely, confirm understanding, or propose a clear next step.",
+        "suggestedExpressions": [
+          "Me parece un acuerdo justo...",
+          "Antes de firmar, me gustaría leer el borrador con calma."
+        ]
+      }
+    ],
+    "closingEs": "Perfecto, esta misma tarde te envío el borrador por correo para que lo revises."
+  },
+  {
+    "id": "scen-prof-finance",
+    "mode": "professional",
+    "title": "Presentar un análisis financiero a dirección",
+    "cefr": "B2",
+    "topics": [
+      "economics",
+      "business_strategy",
+      "math_statistics"
+    ],
+    "settingEs": "Reunión ejecutiva trimestral donde explicas una caída en márgenes y propones acciones.",
+    "settingEn": "Quarterly executive meeting where you explain a margin dip and propose actions.",
+    "rolePartner": "Directora de Finanzas (CFO)",
+    "roleLearner": "Gerente de Analítica y Estrategia",
+    "openingEs": "Gracias por preparar el resumen del trimestre. Veo que las ventas crecieron un ocho por ciento, pero la rentabilidad bajó. ¿Qué factores explican esa diferencia?",
+    "openingEnHint": "The CFO asks why profitability dipped even though sales grew 8%.",
+    "suggestedOpeners": [
+      "El crecimiento vino principalmente de descuentos promocionales, mientras que los costos logísticos subieron.",
+      "Al segmentar por canal, vimos que un solo mercado concentró la mayor parte del sobrecosto."
+    ],
+    "turns": [
+      {
+        "partnerEs": "Interesante. Si ajustamos los precios en ese segmento, ¿no corremos el riesgo de perder clientes frente a la competencia?",
+        "partnerEnHint": "She asks whether raising prices risks losing customers to competitors.",
+        "focusGoalEn": "Use a conditional or hedged analytical recommendation.",
+        "suggestedExpressions": [
+          "Si aplicáramos un ajuste gradual...",
+          "Depende de la elasticidad de la demanda en ese segmento..."
+        ]
+      },
+      {
+        "partnerEs": "De acuerdo. ¿Qué experimento controlado propones para validar esa hipótesis durante el próximo mes?",
+        "partnerEnHint": "She asks what controlled experiment you propose to validate the hypothesis next month.",
+        "focusGoalEn": "Outline a clear test design (sample, metric, timeframe).",
+        "suggestedExpressions": [
+          "Propongo realizar una prueba piloto con una muestra representativa...",
+          "Mediríamos retención y margen neto durante cuatro semanas."
+        ]
+      }
+    ],
+    "closingEs": "Excelente presentación. Envíame el plan de la prueba piloto mañana para aprobarlo."
+  },
+  {
+    "id": "scen-debate-housing",
+    "mode": "debate",
+    "title": "Debate: Densidad urbana vs. preservación barrial",
+    "cefr": "C1",
+    "topics": [
+      "urban_housing",
+      "history_politics"
+    ],
+    "settingEs": "Foro ciudadano sobre permitir edificios residenciales cerca de estaciones de tránsito.",
+    "settingEn": "Civic forum debating denser residential zoning near transit stations.",
+    "rolePartner": "Moderador / vecino escéptico",
+    "roleLearner": "Participante defendiendo una postura matizada",
+    "openingEs": "Muchos vecinos temen que permitir edificios de seis pisos cerca del tren sature los servicios y cambie el carácter del barrio. ¿Por qué crees que la densidad vale la pena, o qué límites pondrías?",
+    "openingEnHint": "He voices neighborhood skepticism about 6-story buildings near transit and asks for your stance and limits.",
+    "suggestedOpeners": [
+      "Entiendo esa preocupación; sin embargo, restringir la oferta encarece la vivienda y empuja a la gente a manejar distancias enormes.",
+      "Creo que conviene permitir mayor densidad cerca del transporte, siempre y cuando se invierta también en agua, parques y escuelas."
+    ],
+    "turns": [
+      {
+        "partnerEs": "Pero quienes ya viven aquí argumentan que la infraestructura actual apenas alcanza. ¿Cómo evitarías que el crecimiento desborde el barrio?",
+        "partnerEnHint": "He pushes back on infrastructure capacity and asks how to avoid overloading the neighborhood.",
+        "focusGoalEn": "Respond with nuance using concession connectors (\"aunque\", \"a pesar de que\", \"no obstante\").",
+        "suggestedExpressions": [
+          "Aunque la infraestructura necesita mejoras, la densidad también genera recaudación...",
+          "Es fundamental que el municipio planifique..."
+        ]
+      },
+      {
+        "partnerEs": "Es un argumento sólido. Para cerrar tu intervención, ¿qué compromiso propondrías entre ambos grupos?",
+        "partnerEnHint": "He asks for a closing compromise proposal.",
+        "focusGoalEn": "Deliver a concise, persuasive synthesis.",
+        "suggestedExpressions": [
+          "En resumen, propongo un acuerdo gradual que priorice...",
+          "Lo ideal sería combinar vivienda asequible con espacios públicos..."
+        ]
+      }
+    ],
+    "closingEs": "Gracias por una intervención tan clara y respetuosa. Aportaste matices muy útiles al debate."
+  },
+  {
+    "id": "scen-story-trip",
+    "mode": "storytelling",
+    "title": "Relatar un imprevisto memorable",
+    "cefr": "B1",
+    "topics": [
+      "travel_daily",
+      "scifi_fantasy"
+    ],
+    "settingEs": "Un amigo te pide que cuentes una anécdota donde un plan cambió por completo.",
+    "settingEn": "A friend asks you to recount a story where a plan changed completely.",
+    "rolePartner": "Mateo (amigo cercano)",
+    "roleLearner": "Narrador",
+    "openingEs": "¡Qué gusto verte! Me acordé de cuando me dijiste que casi pierdes una conexión importante en un viaje. ¿Cómo empezó todo ese día?",
+    "openingEnHint": "Mateo asks you to set the scene for a travel mishap or unexpected detour.",
+    "suggestedOpeners": [
+      "Todo empezó muy temprano por la mañana; llovía muchísimo y el tráfico estaba detenido.",
+      "Al principio creía que llegaría con tiempo de sobra, pero en el camino surgió un imprevisto."
+    ],
+    "turns": [
+      {
+        "partnerEs": "¡No puede ser! ¿Y qué hiciste en ese momento cuando te diste cuenta del problema?",
+        "partnerEnHint": "He reacts with surprise and asks what you did the moment you realized the problem.",
+        "focusGoalEn": "Use preterite verbs to narrate decisive actions.",
+        "suggestedExpressions": [
+          "En ese momento decidí...",
+          "Llamé enseguida y busqué otra alternativa..."
+        ]
+      },
+      {
+        "partnerEs": "Al menos supiste reaccionar rápido. ¿Cuál fue el desenlace de la historia?",
+        "partnerEnHint": "He asks how the story ended.",
+        "focusGoalEn": "Wrap up the story and reflect on what you learned.",
+        "suggestedExpressions": [
+          "Al final todo salió mejor de lo esperado...",
+          "Desde entonces siempre dejo un margen extra."
+        ]
+      }
+    ],
+    "closingEs": "¡Buenísima historia! Es increíble cómo los peores imprevistos a veces terminan siendo los mejores recuerdos."
+  },
+  {
+    "id": "scen-travel-bogota",
+    "mode": "travel",
+    "title": "Resolver un cambio de vuelo en Bogotá",
+    "cefr": "B1",
+    "topics": [
+      "travel_daily"
+    ],
+    "settingEs": "Mostrador de aerolínea en el aeropuerto El Dorado tras perder una conexión por demora.",
+    "settingEn": "Airline counter at El Dorado Airport after missing a connection due to a delay.",
+    "rolePartner": "Agente de aerolínea en Bogotá",
+    "roleLearner": "Pasajero gestionando reubicación y equipaje",
+    "openingEs": "Buenas noches, bienvenido al mostrador de conexiones. Veo que su vuelo anterior llegó con demora. ¿Cuál es su destino final y lleva equipaje documentado?",
+    "openingEnHint": "The agent asks for your final destination and whether you checked luggage.",
+    "suggestedOpeners": [
+      "Buenas noches, voy hacia Medellín y sí, llevo una maleta documentada.",
+      "Mi destino final es Cartagena; quisiera saber si hay otro vuelo esta noche o mañana temprano."
+    ],
+    "turns": [
+      {
+        "partnerEs": "El último vuelo de hoy ya salió, pero puedo reubicarlo mañana a las siete de la mañana sin cargo adicional. ¿Necesita alojamiento por esta noche?",
+        "partnerEnHint": "Today’s last flight departed; she can rebook you tomorrow at 7 AM free of charge and asks if you need lodging.",
+        "focusGoalEn": "Confirm the rebooking, ask about hotel/transport voucher and baggage transfer.",
+        "suggestedExpressions": [
+          "Sí, por favor, ¿la aerolínea cubre el alojamiento y el traslado?",
+          "¿Mi maleta pasará automáticamente al vuelo de mañana?"
+        ]
+      }
+    ],
+    "closingEs": "Listo, aquí tiene su nuevo pase de abordar y el vale de hotel. Su equipaje ya quedó asignado al vuelo de las siete."
+  },
+  {
+    "id": "scen-academic-exoplanets",
+    "mode": "academic",
+    "title": "Seminario sobre atmósferas de exoplanetas",
+    "cefr": "C1",
+    "topics": [
+      "astronomy",
+      "math_statistics"
+    ],
+    "settingEs": "Charla de divulgación científica donde explicas cómo la espectroscopía analiza planetas distantes.",
+    "settingEn": "Science discussion explaining how spectroscopy analyzes distant exoplanets.",
+    "rolePartner": "Dr. Paredes (investigador en física)",
+    "roleLearner": "Participante informado de seminario",
+    "openingEs": "Muchos oyentes se preguntan cómo podemos saber de qué está hecha la atmósfera de un planeta a cientos de años luz sin visitarlo. ¿Cómo lo explicarías en términos claros?",
+    "openingEnHint": "He asks you to explain clearly how astronomers infer exoplanet atmospheric composition from afar.",
+    "suggestedOpeners": [
+      "Cuando el planeta pasa frente a su estrella, parte de la luz atraviesa su atmósfera y cada gas absorbe longitudes de onda específicas.",
+      "Analizando el espectro luminoso podemos identificar la firma química de moléculas como agua o dióxido de carbono."
+    ],
+    "turns": [
+      {
+        "partnerEs": "Muy claro. Y desde el punto de vista estadístico, ¿por qué conviene ser cauteloso antes de anunciar una posible biofirma?",
+        "partnerEnHint": "He asks why statistical caution is needed before announcing a possible biosignature.",
+        "focusGoalEn": "Discuss signal-to-noise ratio, false positives, or uncertainty in formal Spanish.",
+        "suggestedExpressions": [
+          "Porque la señal es muy débil y el margen de incertidumbre es alto...",
+          "Antes de concluir algo extraordinario, debemos descartar procesos geológicos..."
+        ]
+      }
+    ],
+    "closingEs": "Una explicación rigurosa y accesible. Ese equilibrio entre entusiasmo y cautela estadística es clave en astrofísica."
+  },
+  {
+    "id": "scen-everyday-cafe",
+    "mode": "everyday",
+    "title": "Charla relajada en un café sobre autos y libros",
+    "cefr": "B1",
+    "topics": [
+      "automobiles",
+      "scifi_fantasy",
+      "travel_daily"
+    ],
+    "settingEs": "Encuentro casual de sábado por la mañana con un amigo en una cafetería.",
+    "settingEn": "Casual Saturday morning coffee chat with a friend.",
+    "rolePartner": "Sofía (amiga)",
+    "roleLearner": "Tú",
+    "openingEs": "¡Qué rico café! Oye, la semana pasada me contaste que estabas comparando autos híbridos y leyendo una novela de ciencia ficción. ¿Cómo vas con eso?",
+    "openingEnHint": "Sofía casually asks how your hybrid car research and sci-fi novel are going.",
+    "suggestedOpeners": [
+      "Ahí voy: probé un híbrido el fin de semana y me gustó mucho la autonomía, aunque todavía comparo precios.",
+      "La novela me atrapó bastante porque mezcla física real con una trama muy humana."
+    ],
+    "turns": [
+      {
+        "partnerEs": "¡Qué bien! A veces cuesta desconectarse del trabajo y disfrutar un libro sin mirar el teléfono. ¿Tienes algún plan tranquilo para el resto del fin de semana?",
+        "partnerEnHint": "She remarks how nice it is to unplug and asks about your plans for the rest of the weekend.",
+        "focusGoalEn": "Share casual weekend plans naturally using ir a + infinitivo or future.",
+        "suggestedExpressions": [
+          "Voy a aprovechar la tarde para salir a caminar...",
+          "Mañana pienso cocinar algo tranquilo y practicar un rato de español."
+        ]
+      }
+    ],
+    "closingEs": "Suena como un fin de semana ideal. ¡Avísame cuando termines el libro para comentarlo!"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "counts": {
+    "vocabulary": 40,
+    "grammarConcepts": 13,
+    "grammarExercises": 18,
+    "passages": 8,
+    "diagnosticItems": 23,
+    "scenarios": 8,
+    "benchmarkCases": 30
+  },
+  "files": [
+    {
+      "filename": "vocabulary.json",
+      "bytes": 37150,
+      "sha256": "cb051cd2d7d348af"
+    },
+    {
+      "filename": "grammar.json",
+      "bytes": 34205,
+      "sha256": "49764fb9b3e015f3"
+    },
+    {
+      "filename": "passages.json",
+      "bytes": 29918,
+      "sha256": "02c129e4b57794b2"
+    },
+    {
+      "filename": "diagnostic-items.json",
+      "bytes": 18020,
+      "sha256": "57a16347fab4192e"
+    },
+    {
+      "filename": "conversation-scenarios.json",
+      "bytes": 17713,
+      "sha256": "79596fdfa1327a65"
+    },
+    {
+      "filename": "benchmark-spanish.json",
+      "bytes": 12741,
+      "sha256": "0b4d24a23a7e760b"
+    }
+  ]
+}

@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "lex-aprovechar",
+    "lemma": "aprovechar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "travel_daily",
+      "business_strategy"
+    ],
+    "english": "to take advantage of; to make the most of",
+    "inflectedForms": [
+      "aprovecho",
+      "aprovechó",
+      "aprovechando",
+      "aproveche"
+    ],
+    "exampleEs": "Quiero aprovechar la mañana para caminar por el centro antes de que haga calor.",
+    "exampleEn": "I want to make the most of the morning to walk downtown before it gets hot.",
+    "clozePromptEs": "Debemos ___ la oportunidad mientras las tasas siguen bajas.",
+    "clozeAnswer": "aprovechar",
+    "acceptedAnswers": [
+      "aprovechar"
+    ],
+    "collocations": [
+      "aprovechar la oportunidad",
+      "aprovechar el tiempo",
+      "aprovecharse de"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "aprovechar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-plantear",
+    "lemma": "plantear",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "business_strategy",
+      "technology_ai",
+      "math_statistics"
+    ],
+    "english": "to raise (a question/issue); to propose or frame",
+    "inflectedForms": [
+      "plantea",
+      "planteó",
+      "planteando",
+      "plantee"
+    ],
+    "exampleEs": "El informe plantea una hipótesis clara sobre la caída del consumo.",
+    "exampleEn": "The report puts forward a clear hypothesis about the drop in consumption.",
+    "clozePromptEs": "Durante la reunión, ella decidió ___ una alternativa más económica.",
+    "clozeAnswer": "plantear",
+    "acceptedAnswers": [
+      "plantear",
+      "proponer"
+    ],
+    "collocations": [
+      "plantear un problema",
+      "plantear una hipótesis",
+      "plantearse si"
+    ],
+    "register": "formal",
+    "normalizedLemma": "plantear",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-desempenar",
+    "lemma": "desempeñar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "business_strategy",
+      "economics"
+    ],
+    "english": "to perform, fulfill (a role or function)",
+    "inflectedForms": [
+      "desempeña",
+      "desempeñó",
+      "desempeñan",
+      "desempeñe"
+    ],
+    "exampleEs": "Los bancos centrales desempeñan un papel decisivo en la estabilidad de precios.",
+    "exampleEn": "Central banks play a decisive role in price stability.",
+    "clozePromptEs": "La vivienda accesible ___ un papel clave en el dinamismo urbano.",
+    "clozeAnswer": "desempeña",
+    "acceptedAnswers": [
+      "desempeña",
+      "juega"
+    ],
+    "collocations": [
+      "desempeñar un papel",
+      "desempeñar un cargo",
+      "desempeñar funciones"
+    ],
+    "register": "formal",
+    "normalizedLemma": "desempenar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-incertidumbre",
+    "lemma": "incertidumbre",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "economics",
+      "math_statistics",
+      "astronomy"
+    ],
+    "english": "uncertainty",
+    "inflectedForms": [
+      "la incertidumbre",
+      "las incertidumbres"
+    ],
+    "exampleEs": "El modelo cuantifica la incertidumbre mediante intervalos de confianza del noventa y cinco por ciento.",
+    "exampleEn": "The model quantifies uncertainty using ninety-five percent confidence intervals.",
+    "clozePromptEs": "Ante tanta ___ económica, muchas empresas pospusieron sus inversiones.",
+    "clozeAnswer": "incertidumbre",
+    "acceptedAnswers": [
+      "incertidumbre"
+    ],
+    "collocations": [
+      "reducir la incertidumbre",
+      "margen de incertidumbre",
+      "generar incertidumbre"
+    ],
+    "register": "formal",
+    "normalizedLemma": "incertidumbre",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-sesgo",
+    "lemma": "sesgo",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "C1",
+    "topics": [
+      "math_statistics",
+      "technology_ai"
+    ],
+    "english": "bias, skew",
+    "inflectedForms": [
+      "el sesgo",
+      "los sesgos"
+    ],
+    "exampleEs": "Si la muestra excluye a los usuarios inactivos, el análisis sufrirá un sesgo de selección.",
+    "exampleEn": "If the sample excludes inactive users, the analysis will suffer from selection bias.",
+    "clozePromptEs": "Conviene revisar los datos para evitar cualquier ___ de confirmación.",
+    "clozeAnswer": "sesgo",
+    "acceptedAnswers": [
+      "sesgo"
+    ],
+    "collocations": [
+      "sesgo de selección",
+      "sesgo de confirmación",
+      "corregir un sesgo"
+    ],
+    "register": "technical",
+    "normalizedLemma": "sesgo",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-rentabilidad",
+    "lemma": "rentabilidad",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "economics",
+      "business_strategy"
+    ],
+    "english": "profitability, return (on investment)",
+    "inflectedForms": [
+      "la rentabilidad",
+      "rentabilidades"
+    ],
+    "exampleEs": "A largo plazo, la rentabilidad ajustada al riesgo importa más que el crecimiento acelerado.",
+    "exampleEn": "Over the long term, risk-adjusted return matters more than rapid growth.",
+    "clozePromptEs": "Los analistas cuestionaron la ___ del proyecto si suben los costos energéticos.",
+    "clozeAnswer": "rentabilidad",
+    "acceptedAnswers": [
+      "rentabilidad"
+    ],
+    "collocations": [
+      "rentabilidad ajustada al riesgo",
+      "mejorar la rentabilidad",
+      "tasa de rentabilidad"
+    ],
+    "register": "technical",
+    "normalizedLemma": "rentabilidad",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-vivienda",
+    "lemma": "vivienda",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B1",
+    "topics": [
+      "urban_housing",
+      "economics"
+    ],
+    "english": "housing, dwelling",
+    "inflectedForms": [
+      "la vivienda",
+      "las viviendas"
+    ],
+    "exampleEs": "La escasez de vivienda cerca del transporte público encarece los alquileres.",
+    "exampleEn": "The shortage of housing near public transit drives up rents.",
+    "clozePromptEs": "El municipio aprobó un plan para construir ___ más asequible.",
+    "clozeAnswer": "vivienda",
+    "acceptedAnswers": [
+      "vivienda",
+      "viviendas"
+    ],
+    "collocations": [
+      "vivienda asequible",
+      "acceso a la vivienda",
+      "crisis de vivienda"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "vivienda",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-alquiler",
+    "lemma": "alquiler",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "B1",
+    "topics": [
+      "urban_housing",
+      "travel_daily"
+    ],
+    "english": "rent, rental",
+    "inflectedForms": [
+      "el alquiler",
+      "los alquileres"
+    ],
+    "exampleEs": "Antes de firmar el contrato de alquiler, revisamos las cláusulas de mantenimiento.",
+    "exampleEn": "Before signing the lease agreement, we reviewed the maintenance clauses.",
+    "clozePromptEs": "El ___ mensual incluye agua, pero no electricidad ni internet.",
+    "clozeAnswer": "alquiler",
+    "acceptedAnswers": [
+      "alquiler",
+      "arriendo",
+      "renta"
+    ],
+    "collocations": [
+      "contrato de alquiler",
+      "subir el alquiler",
+      "pagar el alquiler"
+    ],
+    "register": "neutral",
+    "regionalNotes": "Mexico commonly uses \"renta\"; Colombia and Chile frequently use \"arriendo\"; \"alquiler\" is understood everywhere.",
+    "normalizedLemma": "alquiler",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-desplazarse",
+    "lemma": "desplazarse",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "urban_housing",
+      "travel_daily",
+      "automobiles"
+    ],
+    "english": "to commute, move around, travel from place to place",
+    "inflectedForms": [
+      "me desplazo",
+      "se desplaza",
+      "desplazándose"
+    ],
+    "exampleEs": "Quienes viven en la periferia tardan más de una hora en desplazarse al centro.",
+    "exampleEn": "Those living on the outskirts take more than an hour to commute downtown.",
+    "clozePromptEs": "En una ciudad compacta es más fácil ___ a pie o en bicicleta.",
+    "clozeAnswer": "desplazarse",
+    "acceptedAnswers": [
+      "desplazarse",
+      "moverse"
+    ],
+    "collocations": [
+      "desplazarse al trabajo",
+      "desplazarse en metro",
+      "tiempo de desplazamiento"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "desplazarse",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-orbita",
+    "lemma": "órbita",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "astronomy",
+      "scifi_fantasy"
+    ],
+    "english": "orbit",
+    "inflectedForms": [
+      "la órbita",
+      "las órbitas"
+    ],
+    "exampleEs": "El telescopio permanece en una órbita estable alrededor del punto L2.",
+    "exampleEn": "The telescope remains in a stable orbit around the L2 point.",
+    "clozePromptEs": "La sonda corrigió su trayectoria para entrar en ___ alrededor de Marte.",
+    "clozeAnswer": "órbita",
+    "acceptedAnswers": [
+      "órbita",
+      "orbita"
+    ],
+    "collocations": [
+      "entrar en órbita",
+      "órbita baja",
+      "órbita elíptica"
+    ],
+    "register": "technical",
+    "normalizedLemma": "orbita",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-espectro",
+    "lemma": "espectro",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "C1",
+    "topics": [
+      "astronomy",
+      "history_politics"
+    ],
+    "english": "spectrum (light or political/conceptual)",
+    "inflectedForms": [
+      "el espectro",
+      "los espectros"
+    ],
+    "exampleEs": "Al analizar el espectro de luz, los astrónomos detectan vapor de agua en exoplanetas.",
+    "exampleEn": "By analyzing the light spectrum, astronomers detect water vapor on exoplanets.",
+    "clozePromptEs": "El instrumento observa en el ___ infrarrojo para atravesar el polvo cósmico.",
+    "clozeAnswer": "espectro",
+    "acceptedAnswers": [
+      "espectro"
+    ],
+    "collocations": [
+      "espectro electromagnético",
+      "espectro infrarrojo",
+      "amplio espectro"
+    ],
+    "register": "technical",
+    "normalizedLemma": "espectro",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-infraestructura",
+    "lemma": "infraestructura",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "urban_housing",
+      "technology_ai",
+      "economics"
+    ],
+    "english": "infrastructure",
+    "inflectedForms": [
+      "la infraestructura",
+      "las infraestructuras"
+    ],
+    "exampleEs": "Sin una infraestructura eléctrica moderna, los centros de datos enfrentan cuellos de botella.",
+    "exampleEn": "Without modern electrical infrastructure, data centers face bottlenecks.",
+    "clozePromptEs": "Invertir en ___ ferroviaria reduce las emisiones del transporte regional.",
+    "clozeAnswer": "infraestructura",
+    "acceptedAnswers": [
+      "infraestructura"
+    ],
+    "collocations": [
+      "infraestructura crítica",
+      "infraestructura pública",
+      "modernizar la infraestructura"
+    ],
+    "register": "formal",
+    "normalizedLemma": "infraestructura",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-imprescindible",
+    "lemma": "imprescindible",
+    "partOfSpeech": "adjective",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "business_strategy",
+      "travel_daily"
+    ],
+    "english": "essential, indispensable",
+    "inflectedForms": [
+      "imprescindible",
+      "imprescindibles"
+    ],
+    "exampleEs": "Validar los supuestos del modelo es imprescindible antes de tomar decisiones de capital.",
+    "exampleEn": "Validating the model assumptions is essential before making capital decisions.",
+    "clozePromptEs": "Para viajar en temporada alta resulta ___ reservar con anticipación.",
+    "clozeAnswer": "imprescindible",
+    "acceptedAnswers": [
+      "imprescindible",
+      "indispensable",
+      "esencial"
+    ],
+    "collocations": [
+      "ser imprescindible",
+      "requisito imprescindible",
+      "resultar imprescindible"
+    ],
+    "register": "formal",
+    "normalizedLemma": "imprescindible",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-conllevar",
+    "lemma": "conllevar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "C1",
+    "topics": [
+      "business_strategy",
+      "economics",
+      "history_politics"
+    ],
+    "english": "to entail, involve, carry (consequences/risks)",
+    "inflectedForms": [
+      "conlleva",
+      "conllevan",
+      "conllevó",
+      "conlleve"
+    ],
+    "exampleEs": "Reducir tasas demasiado pronto podría conllevar un repunte inflacionario.",
+    "exampleEn": "Cutting rates too soon could entail a rebound in inflation.",
+    "clozePromptEs": "Adoptar una nueva arquitectura técnica siempre ___ costos de migración.",
+    "clozeAnswer": "conlleva",
+    "acceptedAnswers": [
+      "conlleva",
+      "implica"
+    ],
+    "collocations": [
+      "conllevar riesgos",
+      "conllevar costos",
+      "conllevar cambios"
+    ],
+    "register": "formal",
+    "normalizedLemma": "conllevar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-matiz",
+    "lemma": "matiz",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "C1",
+    "topics": [
+      "history_politics",
+      "business_strategy"
+    ],
+    "english": "nuance, shade of meaning",
+    "inflectedForms": [
+      "el matiz",
+      "los matices"
+    ],
+    "exampleEs": "El debate público suele simplificar un problema que en realidad tiene muchos matices.",
+    "exampleEn": "Public debate often simplifies a problem that actually has many nuances.",
+    "clozePromptEs": "Conviene explicar ese ___ para que nadie malinterprete la conclusión.",
+    "clozeAnswer": "matiz",
+    "acceptedAnswers": [
+      "matiz"
+    ],
+    "collocations": [
+      "con matices",
+      "sin matices",
+      "captar el matiz"
+    ],
+    "register": "formal",
+    "normalizedLemma": "matiz",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-desenlace",
+    "lemma": "desenlace",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "C1",
+    "topics": [
+      "scifi_fantasy",
+      "history_politics"
+    ],
+    "english": "outcome, resolution, denouement",
+    "inflectedForms": [
+      "el desenlace",
+      "los desenlaces"
+    ],
+    "exampleEs": "Nadie esperaba un desenlace tan sobrio al final de la novela.",
+    "exampleEn": "Nobody expected such a restrained ending to the novel.",
+    "clozePromptEs": "El ___ de la negociación dependerá de las concesiones fiscales.",
+    "clozeAnswer": "desenlace",
+    "acceptedAnswers": [
+      "desenlace",
+      "resultado"
+    ],
+    "collocations": [
+      "desenlace inesperado",
+      "el desenlace de la crisis",
+      "tener un buen desenlace"
+    ],
+    "register": "formal",
+    "normalizedLemma": "desenlace",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-coyuntura",
+    "lemma": "coyuntura",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "C1",
+    "topics": [
+      "economics",
+      "history_politics"
+    ],
+    "english": "juncture, current economic/political climate",
+    "inflectedForms": [
+      "la coyuntura",
+      "las coyunturas"
+    ],
+    "exampleEs": "En la coyuntura actual, las empresas priorizan la liquidez sobre la expansión.",
+    "exampleEn": "In the current climate, companies prioritize liquidity over expansion.",
+    "clozePromptEs": "La ___ internacional afectó las exportaciones industriales del trimestre.",
+    "clozeAnswer": "coyuntura",
+    "acceptedAnswers": [
+      "coyuntura",
+      "situación"
+    ],
+    "collocations": [
+      "coyuntura económica",
+      "coyuntura actual",
+      "aprovechar la coyuntura"
+    ],
+    "register": "formal",
+    "normalizedLemma": "coyuntura",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-autonomia",
+    "lemma": "autonomía",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "automobiles",
+      "technology_ai"
+    ],
+    "english": "range (of a vehicle/battery); autonomy",
+    "inflectedForms": [
+      "la autonomía"
+    ],
+    "exampleEs": "En invierno, la autonomía real de un auto eléctrico puede disminuir un veinte por ciento.",
+    "exampleEn": "In winter, the real-world range of an electric car can drop by twenty percent.",
+    "clozePromptEs": "Este modelo híbrido ofrece mayor ___ en viajes largos por carretera.",
+    "clozeAnswer": "autonomía",
+    "acceptedAnswers": [
+      "autonomía",
+      "autonomia"
+    ],
+    "collocations": [
+      "autonomía real",
+      "autonomía de batería",
+      "ganar autonomía"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "autonomia",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-averia",
+    "lemma": "avería",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "automobiles",
+      "travel_daily"
+    ],
+    "english": "breakdown, mechanical fault",
+    "inflectedForms": [
+      "la avería",
+      "las averías"
+    ],
+    "exampleEs": "El tren se detuvo media hora por una avería en el sistema de señalización.",
+    "exampleEn": "The train stopped for half an hour due to a fault in the signaling system.",
+    "clozePromptEs": "Llevamos el coche al taller para prevenir una ___ costosa.",
+    "clozeAnswer": "avería",
+    "acceptedAnswers": [
+      "avería",
+      "averia",
+      "falla"
+    ],
+    "collocations": [
+      "sufrir una avería",
+      "reparar una avería",
+      "avería mecánica"
+    ],
+    "register": "neutral",
+    "regionalNotes": "In much of Latin America, \"falla\" or \"desperfecto\" is equally common alongside \"avería\".",
+    "normalizedLemma": "averia",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-frenar",
+    "lemma": "frenar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "automobiles",
+      "economics"
+    ],
+    "english": "to brake; to slow down or curb (e.g., inflation)",
+    "inflectedForms": [
+      "frena",
+      "frenó",
+      "frenando",
+      "frene"
+    ],
+    "exampleEs": "El banco central subió las tasas para frenar el avance de los precios.",
+    "exampleEn": "The central bank raised rates to curb the rise in prices.",
+    "clozePromptEs": "Tuve que ___ bruscamente cuando el semáforo cambió a rojo.",
+    "clozeAnswer": "frenar",
+    "acceptedAnswers": [
+      "frenar"
+    ],
+    "collocations": [
+      "frenar la inflación",
+      "frenar en seco",
+      "frenar el crecimiento"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "frenar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-alojamiento",
+    "lemma": "alojamiento",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "B1",
+    "topics": [
+      "travel_daily",
+      "urban_housing"
+    ],
+    "english": "lodging, accommodation",
+    "inflectedForms": [
+      "el alojamiento",
+      "los alojamientos"
+    ],
+    "exampleEs": "Encontramos un alojamiento tranquilo a pocas cuadras del mercado central.",
+    "exampleEn": "We found quiet lodging a few blocks from the central market.",
+    "clozePromptEs": "El precio del viaje incluye vuelos y ___ durante cinco noches.",
+    "clozeAnswer": "alojamiento",
+    "acceptedAnswers": [
+      "alojamiento",
+      "hospedaje"
+    ],
+    "collocations": [
+      "buscar alojamiento",
+      "reservar alojamiento",
+      "alojamiento temporal"
+    ],
+    "register": "neutral",
+    "regionalNotes": "\"Hospedaje\" is also very common across Mexico, Central America, and the Andes.",
+    "normalizedLemma": "alojamiento",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-cotidiano",
+    "lemma": "cotidiano",
+    "partOfSpeech": "adjective",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "travel_daily",
+      "urban_housing"
+    ],
+    "english": "everyday, daily",
+    "inflectedForms": [
+      "cotidiano",
+      "cotidiana",
+      "cotidianos",
+      "cotidianas"
+    ],
+    "exampleEs": "Mantener un idioma vivo exige integrarlo en actividades cotidianas, no solo en exámenes.",
+    "exampleEn": "Keeping a language alive requires integrating it into everyday activities, not only exams.",
+    "clozePromptEs": "La conversación ___ ayuda a recuperar el ritmo natural del idioma.",
+    "clozeAnswer": "cotidiana",
+    "acceptedAnswers": [
+      "cotidiana"
+    ],
+    "collocations": [
+      "vida cotidiana",
+      "uso cotidiano",
+      "tareas cotidianas"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "cotidiano",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-pendiente",
+    "lemma": "pendiente",
+    "partOfSpeech": "adjective",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "business_strategy",
+      "travel_daily",
+      "math_statistics"
+    ],
+    "english": "pending; attentive (estar pendiente); slope (noun, f.)",
+    "inflectedForms": [
+      "pendiente",
+      "pendientes",
+      "la pendiente"
+    ],
+    "exampleEs": "Todavía tenemos pendiente revisar los supuestos de demanda para el tercer trimestre.",
+    "exampleEn": "We still have pending the review of demand assumptions for the third quarter.",
+    "clozePromptEs": "Quédate ___ del correo por si confirman el cambio de horario.",
+    "clozeAnswer": "pendiente",
+    "acceptedAnswers": [
+      "pendiente"
+    ],
+    "collocations": [
+      "estar pendiente de",
+      "tener pendiente",
+      "la pendiente de la curva"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "pendiente",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-subyacer",
+    "lemma": "subyacer",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "C1",
+    "topics": [
+      "math_statistics",
+      "economics",
+      "history_politics"
+    ],
+    "english": "to underlie",
+    "inflectedForms": [
+      "subyace",
+      "subyacen",
+      "subyacía"
+    ],
+    "exampleEs": "La pregunta clave es qué mecanismo causal subyace a la correlación observada.",
+    "exampleEn": "The key question is what causal mechanism underlies the observed correlation.",
+    "clozePromptEs": "Un conflicto demográfico ___ a la falta de vivienda en varias capitales.",
+    "clozeAnswer": "subyace",
+    "acceptedAnswers": [
+      "subyace"
+    ],
+    "collocations": [
+      "subyacer a un fenómeno",
+      "inflación subyacente",
+      "causas subyacentes"
+    ],
+    "register": "formal",
+    "normalizedLemma": "subyacer",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-inferencia",
+    "lemma": "inferencia",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "C1",
+    "topics": [
+      "technology_ai",
+      "math_statistics"
+    ],
+    "english": "inference",
+    "inflectedForms": [
+      "la inferencia",
+      "las inferencias"
+    ],
+    "exampleEs": "Optimizar el costo de inferencia permite ejecutar modelos directamente en dispositivos locales.",
+    "exampleEn": "Optimizing inference cost makes it possible to run models directly on local devices.",
+    "clozePromptEs": "La ___ estadística requiere distinguir entre ruido muestral y señal real.",
+    "clozeAnswer": "inferencia",
+    "acceptedAnswers": [
+      "inferencia"
+    ],
+    "collocations": [
+      "inferencia estadística",
+      "costo de inferencia",
+      "hacer una inferencia"
+    ],
+    "register": "technical",
+    "normalizedLemma": "inferencia",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-ventaja",
+    "lemma": "ventaja",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B1",
+    "topics": [
+      "business_strategy",
+      "economics"
+    ],
+    "english": "advantage",
+    "inflectedForms": [
+      "la ventaja",
+      "las ventajas"
+    ],
+    "exampleEs": "La principal ventaja de los datos locales es que no dependen de una conexión estable.",
+    "exampleEn": "The main advantage of local data is that it does not depend on a stable connection.",
+    "clozePromptEs": "Su red logística le dio una ___ competitiva difícil de replicar.",
+    "clozeAnswer": "ventaja",
+    "acceptedAnswers": [
+      "ventaja"
+    ],
+    "collocations": [
+      "ventaja competitiva",
+      "sacar ventaja",
+      "tener la ventaja de"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "ventaja",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-acuerdo",
+    "lemma": "acuerdo",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "B1",
+    "topics": [
+      "business_strategy",
+      "history_politics",
+      "travel_daily"
+    ],
+    "english": "agreement, deal",
+    "inflectedForms": [
+      "el acuerdo",
+      "los acuerdos"
+    ],
+    "exampleEs": "Tras dos horas de negociación, ambas partes llegaron a un acuerdo razonable.",
+    "exampleEn": "After two hours of negotiation, both sides reached a reasonable agreement.",
+    "clozePromptEs": "De ___ con los datos recientes, la demanda se estabilizó en marzo.",
+    "clozeAnswer": "acuerdo",
+    "acceptedAnswers": [
+      "acuerdo"
+    ],
+    "collocations": [
+      "llegar a un acuerdo",
+      "de acuerdo con",
+      "estar de acuerdo"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "acuerdo",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-darse-cuenta",
+    "lemma": "darse cuenta",
+    "partOfSpeech": "expression",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "travel_daily",
+      "scifi_fantasy"
+    ],
+    "english": "to realize",
+    "inflectedForms": [
+      "me doy cuenta",
+      "me di cuenta",
+      "se dio cuenta",
+      "nos dimos cuenta"
+    ],
+    "exampleEs": "Al escuchar el audio por segunda vez, me di cuenta de un detalle que había pasado por alto.",
+    "exampleEn": "Listening to the audio a second time, I noticed a detail I had overlooked.",
+    "clozePromptEs": "No ___ de que el tren salía desde otra plataforma hasta el último minuto.",
+    "clozeAnswer": "me di cuenta",
+    "acceptedAnswers": [
+      "me di cuenta",
+      "nos dimos cuenta",
+      "se dio cuenta"
+    ],
+    "collocations": [
+      "darse cuenta de que",
+      "sin darse cuenta"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "darse cuenta",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-sin-embargo",
+    "lemma": "sin embargo",
+    "partOfSpeech": "expression",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "business_strategy",
+      "history_politics",
+      "math_statistics"
+    ],
+    "english": "however, nevertheless",
+    "inflectedForms": [
+      "sin embargo"
+    ],
+    "exampleEs": "El modelo predice bien el promedio; sin embargo, falla en los valores extremos.",
+    "exampleEn": "The model predicts the average well; however, it fails on extreme values.",
+    "clozePromptEs": "La lectura parecía difícil al inicio; ___, la entendí casi por completo.",
+    "clozeAnswer": "sin embargo",
+    "acceptedAnswers": [
+      "sin embargo",
+      "no obstante"
+    ],
+    "collocations": [
+      "sin embargo, conviene notar"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "sin embargo",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-a-pesar-de",
+    "lemma": "a pesar de",
+    "partOfSpeech": "expression",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "travel_daily",
+      "economics"
+    ],
+    "english": "despite, in spite of",
+    "inflectedForms": [
+      "a pesar de",
+      "a pesar de que"
+    ],
+    "exampleEs": "A pesar de haber pasado meses sin practicar, recuperó el vocabulario con rapidez.",
+    "exampleEn": "Despite having gone months without practicing, he recovered the vocabulary quickly.",
+    "clozePromptEs": "___ la lluvia intensa, el vuelo despegó a tiempo.",
+    "clozeAnswer": "A pesar de",
+    "acceptedAnswers": [
+      "a pesar de",
+      "pese a"
+    ],
+    "collocations": [
+      "a pesar de todo",
+      "a pesar de que"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "a pesar de",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-no-obstante",
+    "lemma": "no obstante",
+    "partOfSpeech": "expression",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "economics",
+      "history_politics",
+      "math_statistics"
+    ],
+    "english": "nevertheless, nonetheless",
+    "inflectedForms": [
+      "no obstante"
+    ],
+    "exampleEs": "La inversión inicial es elevada; no obstante, el ahorro operativo compensa el gasto en tres años.",
+    "exampleEn": "The upfront investment is high; nonetheless, operating savings offset the expense in three years.",
+    "clozePromptEs": "Los resultados son prometedores; ___, todavía falta una muestra más amplia.",
+    "clozeAnswer": "no obstante",
+    "acceptedAnswers": [
+      "no obstante",
+      "sin embargo"
+    ],
+    "collocations": [
+      "no obstante lo anterior"
+    ],
+    "register": "formal",
+    "normalizedLemma": "no obstante",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-escasez",
+    "lemma": "escasez",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "economics",
+      "urban_housing"
+    ],
+    "english": "scarcity, shortage",
+    "inflectedForms": [
+      "la escasez"
+    ],
+    "exampleEs": "La escasez de suelo urbanizable explica buena parte del encarecimiento inmobiliario.",
+    "exampleEn": "The scarcity of developable land explains a large part of rising real estate prices.",
+    "clozePromptEs": "La ___ de semiconductores alteró las cadenas de suministro automotrices.",
+    "clozeAnswer": "escasez",
+    "acceptedAnswers": [
+      "escasez"
+    ],
+    "collocations": [
+      "escasez de recursos",
+      "escasez de vivienda",
+      "en tiempos de escasez"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "escasez",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-muestra",
+    "lemma": "muestra",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "math_statistics",
+      "astronomy"
+    ],
+    "english": "sample (statistical or physical); sign/display",
+    "inflectedForms": [
+      "la muestra",
+      "las muestras"
+    ],
+    "exampleEs": "Con una muestra tan pequeña no podemos afirmar que la diferencia sea significativa.",
+    "exampleEn": "With such a small sample we cannot claim that the difference is significant.",
+    "clozePromptEs": "El tamaño de la ___ determina el ancho del intervalo de confianza.",
+    "clozeAnswer": "muestra",
+    "acceptedAnswers": [
+      "muestra"
+    ],
+    "collocations": [
+      "tamaño de la muestra",
+      "muestra aleatoria",
+      "muestra representativa"
+    ],
+    "register": "technical",
+    "normalizedLemma": "muestra",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-trayectoria",
+    "lemma": "trayectoria",
+    "partOfSpeech": "noun",
+    "gender": "f",
+    "cefr": "B2",
+    "topics": [
+      "astronomy",
+      "business_strategy",
+      "scifi_fantasy"
+    ],
+    "english": "trajectory, path; career track",
+    "inflectedForms": [
+      "la trayectoria",
+      "las trayectorias"
+    ],
+    "exampleEs": "La gravedad de Júpiter alteró la trayectoria del cometa.",
+    "exampleEn": "Jupiter’s gravity altered the comet’s trajectory.",
+    "clozePromptEs": "Su ___ profesional combina finanzas cuantitativas y estrategia de producto.",
+    "clozeAnswer": "trayectoria",
+    "acceptedAnswers": [
+      "trayectoria"
+    ],
+    "collocations": [
+      "trayectoria orbital",
+      "trayectoria profesional",
+      "cambiar de trayectoria"
+    ],
+    "register": "formal",
+    "normalizedLemma": "trayectoria",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-destacar",
+    "lemma": "destacar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B1",
+    "topics": [
+      "business_strategy",
+      "history_politics"
+    ],
+    "english": "to highlight, emphasize; to stand out",
+    "inflectedForms": [
+      "destaca",
+      "destacó",
+      "destacan",
+      "destaque"
+    ],
+    "exampleEs": "Cabe destacar que los resultados mejoraron tras simplificar el proceso.",
+    "exampleEn": "It is worth highlighting that results improved after simplifying the process.",
+    "clozePromptEs": "El estudio ___ la importancia de la recuperación activa frente a la relectura.",
+    "clozeAnswer": "destaca",
+    "acceptedAnswers": [
+      "destaca",
+      "subraya",
+      "resalta"
+    ],
+    "collocations": [
+      "cabe destacar que",
+      "destacar por",
+      "destacarse en"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "destacar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-abordar",
+    "lemma": "abordar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "business_strategy",
+      "travel_daily",
+      "urban_housing"
+    ],
+    "english": "to address/tackle (an issue); to board (a plane/train)",
+    "inflectedForms": [
+      "aborda",
+      "abordó",
+      "abordando",
+      "aborde"
+    ],
+    "exampleEs": "Necesitamos abordar el problema de raíz en lugar de aplicar parches temporales.",
+    "exampleEn": "We need to tackle the problem at its root instead of applying temporary patches.",
+    "clozePromptEs": "El capítulo ___ los límites de la zonificación restrictiva.",
+    "clozeAnswer": "aborda",
+    "acceptedAnswers": [
+      "aborda",
+      "trata"
+    ],
+    "collocations": [
+      "abordar un tema",
+      "abordar el vuelo",
+      "abordar de frente"
+    ],
+    "register": "formal",
+    "normalizedLemma": "abordar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-consolidar",
+    "lemma": "consolidar",
+    "partOfSpeech": "verb",
+    "gender": "n/a",
+    "cefr": "B2",
+    "topics": [
+      "business_strategy",
+      "economics",
+      "travel_daily"
+    ],
+    "english": "to consolidate, solidify",
+    "inflectedForms": [
+      "consolida",
+      "consolidó",
+      "consolidando",
+      "consolide"
+    ],
+    "exampleEs": "Repasar a intervalos crecientes ayuda a consolidar la memoria a largo plazo.",
+    "exampleEn": "Reviewing at expanding intervals helps consolidate long-term memory.",
+    "clozePromptEs": "La empresa busca ___ su posición en el mercado latinoamericano.",
+    "clozeAnswer": "consolidar",
+    "acceptedAnswers": [
+      "consolidar"
+    ],
+    "collocations": [
+      "consolidar la memoria",
+      "consolidar el crecimiento",
+      "consolidarse como"
+    ],
+    "register": "formal",
+    "normalizedLemma": "consolidar",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-imprevisto",
+    "lemma": "imprevisto",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "B2",
+    "topics": [
+      "travel_daily",
+      "economics"
+    ],
+    "english": "unforeseen event, unexpected snag (also adj.)",
+    "inflectedForms": [
+      "un imprevisto",
+      "los imprevistos",
+      "imprevista"
+    ],
+    "exampleEs": "Siempre conviene reservar un margen en el presupuesto para gastos imprevistos.",
+    "exampleEn": "It is always wise to keep a buffer in the budget for unforeseen expenses.",
+    "clozePromptEs": "Surgió un ___ en el aeropuerto y perdimos la conexión.",
+    "clozeAnswer": "imprevisto",
+    "acceptedAnswers": [
+      "imprevisto",
+      "contratiempo"
+    ],
+    "collocations": [
+      "gastos imprevistos",
+      "surgir un imprevisto",
+      "de imprevisto"
+    ],
+    "register": "neutral",
+    "normalizedLemma": "imprevisto",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-umbral",
+    "lemma": "umbral",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "C1",
+    "topics": [
+      "math_statistics",
+      "technology_ai",
+      "astronomy"
+    ],
+    "english": "threshold",
+    "inflectedForms": [
+      "el umbral",
+      "los umbrales"
+    ],
+    "exampleEs": "Cuando la probabilidad cae por debajo del umbral, el sistema programa un repaso.",
+    "exampleEn": "When the probability falls below the threshold, the system schedules a review.",
+    "clozePromptEs": "Superar el ___ de comprensión del noventa y cinco por ciento facilita la lectura fluida.",
+    "clozeAnswer": "umbral",
+    "acceptedAnswers": [
+      "umbral"
+    ],
+    "collocations": [
+      "superar el umbral",
+      "por debajo del umbral",
+      "umbral crítico"
+    ],
+    "register": "technical",
+    "normalizedLemma": "umbral",
+    "source": "curriculum"
+  },
+  {
+    "id": "lex-entorno",
+    "lemma": "entorno",
+    "partOfSpeech": "noun",
+    "gender": "m",
+    "cefr": "B2",
+    "topics": [
+      "urban_housing",
+      "technology_ai",
+      "business_strategy"
+    ],
+    "english": "environment, surroundings, context",
+    "inflectedForms": [
+      "el entorno",
+      "los entornos"
+    ],
+    "exampleEs": "El diseño del entorno urbano influye directamente en el uso del automóvil.",
+    "exampleEn": "The design of the urban environment directly influences car usage.",
+    "clozePromptEs": "En un ___ de tasas altas, el financiamiento se vuelve más selectivo.",
+    "clozeAnswer": "entorno",
+    "acceptedAnswers": [
+      "entorno",
+      "contexto"
+    ],
+    "collocations": [
+      "entorno urbano",
+      "entorno competitivo",
+      "entorno económico"
+    ],
+    "register": "formal",
+    "normalizedLemma": "entorno",
+    "source": "curriculum"
+  }
+]

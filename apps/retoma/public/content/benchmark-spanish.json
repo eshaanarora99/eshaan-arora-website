@@ -1,0 +1,372 @@
+[
+  {
+    "id": "bench-01",
+    "promptEn": "State that you want to make the most of the morning.",
+    "learnerInputEs": "Quiero aprovechar la mañana para leer un artículo sobre economía.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Completely natural standard Latin American Spanish."
+  },
+  {
+    "id": "bench-02",
+    "promptEn": "Use subjunctive after esperar que.",
+    "learnerInputEs": "Espero que tengas tiempo para revisar los datos mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct subjunctive conjugation (tengas) and preposition (para)."
+  },
+  {
+    "id": "bench-03",
+    "promptEn": "Describe an event location with ser.",
+    "learnerInputEs": "La conferencia es en el auditorio principal del museo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct event copula (es)."
+  },
+  {
+    "id": "bench-04",
+    "promptEn": "Thank someone for their help.",
+    "learnerInputEs": "Muchas gracias por tu ayuda con el análisis financiero.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct use of gracias por."
+  },
+  {
+    "id": "bench-05",
+    "promptEn": "Use Greek -ma masculine noun with agreement.",
+    "learnerInputEs": "Encontramos un problema técnico en el sistema de datos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct masculine agreement on problema and sistema."
+  },
+  {
+    "id": "bench-06",
+    "promptEn": "Use Type 2 conditional correctly.",
+    "learnerInputEs": "Si tuviera más tiempo libre, leería más novelas en español.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate imperfect subjunctive + conditional."
+  },
+  {
+    "id": "bench-07",
+    "promptEn": "Use -se imperfect subjunctive alternative.",
+    "learnerInputEs": "Si tuviese más tiempo libre, leería más novelas en español.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "-se imperfect subjunctive (tuviese) is 100% grammatically equivalent to tuviera."
+  },
+  {
+    "id": "bench-08",
+    "promptEn": "Pronoun attachment to infinitive instead of proclisis.",
+    "learnerInputEs": "Voy a explicártelo con calma después de la reunión.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Both \"Te lo voy a explicar\" and \"Voy a explicártelo\" are fully valid."
+  },
+  {
+    "id": "bench-09",
+    "promptEn": "Valid synonym choice for \"however\".",
+    "learnerInputEs": "El costo inicial es alto; no obstante, vale la pena a largo plazo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "\"No obstante\" is a valid formal alternative to \"sin embargo\"."
+  },
+  {
+    "id": "bench-10",
+    "promptEn": "Omission of subject pronoun (pro-drop).",
+    "learnerInputEs": "Fuimos al mercado temprano y compramos café fresco.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Subject pronoun omission is natural and preferred in Spanish."
+  },
+  {
+    "id": "bench-11",
+    "promptEn": "Rioplatense voseo in conversation.",
+    "learnerInputEs": "Che, ¿vos sabés si el tren sale a horario hoy?",
+    "dialect": "es-AR",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Rioplatense voseo (vos sabés) is completely valid and must not be penalized."
+  },
+  {
+    "id": "bench-12",
+    "promptEn": "Peninsular Spanish vosotros and coche.",
+    "learnerInputEs": "¿Vosotros habláis español en casa o usáis el coche para ir al trabajo?",
+    "dialect": "es-ES",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Peninsular vosotros forms and \"coche\" are valid regional Spanish."
+  },
+  {
+    "id": "bench-13",
+    "promptEn": "Mexican lexical usage (ahorita, renta, computadora).",
+    "learnerInputEs": "Ahorita reviso el contrato de renta en mi computadora.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Mexican Spanish vocabulary (ahorita, renta, computadora) is completely valid."
+  },
+  {
+    "id": "bench-14",
+    "promptEn": "Colombian usage (arriendo, chévere).",
+    "learnerInputEs": "El apartamento está muy chévere y el arriendo es razonable.",
+    "dialect": "es-CO",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Colombian lexical variants (chévere, arriendo) are completely valid."
+  },
+  {
+    "id": "bench-15",
+    "promptEn": "Rioplatense voseo present verb (tenés).",
+    "learnerInputEs": "Si vos tenés tiempo mañana, podemos tomar un café.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Even when default dialect is es-419, valid Rioplatense voseo must never be penalized."
+  },
+  {
+    "id": "bench-16",
+    "promptEn": "Ser/estar error with physical state.",
+    "learnerInputEs": "Hoy soy muy cansado después de caminar toda la tarde.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Cansado takes estar (estoy cansado), not ser."
+  },
+  {
+    "id": "bench-17",
+    "promptEn": "Ser/estar error with event location.",
+    "learnerInputEs": "La reunión está en el hotel central mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Events take place with ser (La reunión es en...)."
+  },
+  {
+    "id": "bench-18",
+    "promptEn": "Por/para error after gracias.",
+    "learnerInputEs": "Muchas gracias para tu ayuda con el proyecto.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Gracias requires por, never para."
+  },
+  {
+    "id": "bench-19",
+    "promptEn": "Verb-preposition calque (depender en).",
+    "learnerInputEs": "El resultado depende en la calidad de los datos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Depender governs \"de\", not \"en\"."
+  },
+  {
+    "id": "bench-20",
+    "promptEn": "Missing subjunctive after esperar que.",
+    "learnerInputEs": "Espero que tienes una buena semana en el trabajo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Esperar que requires subjunctive (tengas)."
+  },
+  {
+    "id": "bench-21",
+    "promptEn": "Missing subjunctive after es importante que.",
+    "learnerInputEs": "Es importante que vas a la reunión con los datos listos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Es importante que requires subjunctive (vayas)."
+  },
+  {
+    "id": "bench-22",
+    "promptEn": "Overregularized verb conjugation (sabo).",
+    "learnerInputEs": "Yo no sabo cuándo empieza el seminario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "First-person singular present of saber is sé, not *sabo."
+  },
+  {
+    "id": "bench-23",
+    "promptEn": "Overregularized preterite (poní).",
+    "learnerInputEs": "Ayer poní el archivo en la carpeta compartida.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Strong preterite of poner is puse, not *poní."
+  },
+  {
+    "id": "bench-24",
+    "promptEn": "Gender agreement error on Greek -ma noun.",
+    "learnerInputEs": "Tenemos una problema seria con la inflación.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Problema is masculine: un problema serio."
+  },
+  {
+    "id": "bench-25",
+    "promptEn": "Double third-person pronoun error (le lo).",
+    "learnerInputEs": "Le lo envié ayer por correo electrónico.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "le + lo must become se lo."
+  },
+  {
+    "id": "bench-26",
+    "promptEn": "Conditional inside counterfactual si-clause.",
+    "learnerInputEs": "Si tendría más presupuesto, ampliaría la red de metro.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Use imperfect subjunctive (tuviera/tuviese) after si, not conditional."
+  },
+  {
+    "id": "bench-27",
+    "promptEn": "False friend lexical error (embarazada for embarrassed).",
+    "learnerInputEs": "Estaba muy embarazada cuando olvidé su nombre en la cena.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "vocabulary"
+    ],
+    "referenceNotes": "Embarazada means pregnant; use avergonzado/a or me dio vergüenza."
+  },
+  {
+    "id": "bench-28",
+    "promptEn": "Homophone transcription slip (haber vs a ver) in voice input.",
+    "learnerInputEs": "Haber si podemos revisar los datos esta tarde.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "In voice input, \"haber si\" is likely an STT homophone for \"a ver si\"."
+  },
+  {
+    "id": "bench-29",
+    "promptEn": "Homophone transcription slip (echo vs hecho) in voice input.",
+    "learnerInputEs": "Ya he echo el resumen del artículo sobre astronomía.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "In voice mode, \"he echo\" is likely an STT homophone for \"he hecho\"."
+  },
+  {
+    "id": "bench-30",
+    "promptEn": "Unnatural calque (hacer sentido) flagged gently without harsh objective penalty.",
+    "learnerInputEs": "Tu explicación hace mucho sentido para el equipo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "unnatural_expression"
+    ],
+    "referenceNotes": "\"Hacer sentido\" is understood (and used in some contact varieties), though \"tener sentido\" is more idiomatic."
+  }
+]

@@ -1,0 +1,117 @@
+# ARCHITECTURE.md — Project Retoma Technical Architecture
+
+## 1. Architectural Goals & Constraints
+
+- **Deployment Target:** `https://eshaanarora.com/lab/retoma/` (static subdirectory on existing Vercel static site).
+- **Zero Recurring Cost:** No required backend, no remote database, no authentication server, no paid external APIs.
+- **Offline-First PWA:** Full core learning experience operates offline after initial load via Service Worker + IndexedDB (`Dexie.js`) + static version-controlled curriculum JSON.
+- **Subdirectory Safe:** Vite `base: '/lab/retoma/'`, hash-based or base-aware client routing (hash/state-backed views so direct reloads on static hosting never 404), relative asset/curriculum fetches via `import.meta.env.BASE_URL`, and service worker scoped to `/lab/retoma/`.
+- **AI-Optional by Construction:** All AI capabilities live behind a strict `AIProvider` interface with deterministic offline fallbacks, runtime response validation, usage budget caps, and zero embedded client secrets.
+
+---
+
+## 2. Repository & Build Layout
+
+```text
+eshaan-arora-website/
+├── apps/retoma/                     # Retoma source workspace (Vite + React + TS)
+│   ├── README.md, AGENTS.md, PRD.md, ARCHITECTURE.md,
+│   │   PEDAGOGY.md, DATABASE.md, ROADMAP.md, VALIDATION.md, .env.example
+│   ├── package.json                 # Isolated dependencies (root site stays zero-dep)
+│   ├── vite.config.ts               # base: '/lab/retoma/', outDir: '../../lab/retoma'
+│   ├── scripts/
+│   │   └── generate-curriculum.mjs  # Deterministic curriculum build & integrity validator
+│   ├── public/
+│   │   ├── manifest.webmanifest     # PWA manifest scoped to /lab/retoma/
+│   │   ├── sw.js                    # Subdirectory-scoped offline-first service worker
+│   │   ├── icon.svg                 # Crisp brand icon
+│   │   └── content/                 # Version-controlled generated static JSON assets
+│   │       ├── curriculum-manifest.json
+│   │       ├── vocabulary.json
+│   │       ├── grammar.json
+│   │       ├── passages.json
+│   │       ├── diagnostic-items.json
+│   │       ├── conversation-scenarios.json
+│   │       └── benchmark-spanish.json
+│   ├── src/
+│   │   ├── types/                   # Canonical domain, DB, curriculum, and AI types
+│   │   ├── db/                      # Dexie schema, migrations, backup/export/restore, RLS-ready guards
+│   │   ├── engine/                  # Pure deterministic TypeScript learning engines
+│   │   │   ├── fsrs.ts              # ts-fsrs wrapper across 4 vocabulary knowledge states
+│   │   │   ├── learnerModel.ts      # Event-sourced skill estimation, SE/confidence, recomputation
+│   │   │   ├── diagnostic.ts        # Adaptive B1-centered diagnostic & pause/resume logic
+│   │   │   ├── sessionPlanner.ts    # Adaptive daily session composer + rationale generator
+│   │   │   ├── errorAnalyzer.ts     # Deterministic Spanish morphosyntactic & regional analyzer
+│   │   │   ├── recovery.ts          # Inactivity detector, recalibration probe, recovery planner
+│   │   │   └── analytics.ts         # Real-data statistical aggregation & retention curves
+│   │   ├── ai/                      # Optional modular AI provider layer
+│   │   │   ├── types.ts             # Provider-independent interface, schemas, budget model
+│   │   │   ├── validator.ts         # Strict runtime validation & sanitization of AI JSON
+│   │   │   ├── budget.ts            # Local token/USD session & monthly budget enforcement
+│   │   │   ├── providers.ts         # Disabled, Ollama, OpenAI-compat, Gemini, Custom endpoint
+│   │   │   └── conversationEngine.ts# Offline deterministic tutor + optional AI delegation
+│   │   ├── speech/                  # Web Speech API TTS & STT wrappers with Safari fallbacks
+│   │   ├── components/              # Shared accessible design-system primitives & layout
+│   │   ├── views/                   # Today, Practice, Conversation, Library, Progress + subflows
+│   │   └── App.tsx, main.tsx, index.css
+│   └── tests/
+│       ├── unit/                    # Vitest tests for FSRS, model, planner, errors, recovery, DB, AI
+│       ├── benchmark/               # Spanish benchmark evaluation suite against reference answers
+│       └── e2e/                     # Playwright desktop & mobile user-journey tests
+└── lab/retoma/                      # Built static production bundle deployed to Vercel
+```
+
+---
+
+## 3. System Architecture Diagram
+
+```text
++-----------------------------------------------------------------------------+
+|                           React + TypeScript UI                             |
+|    Today   |   Practice (Session / SRS / Grammar / Read-Listen / Diag)      |
+|    Conversation   |   Library   |   Progress & Settings                     |
++------------------------------------+----------------------------------------+
+                                     |
+         +---------------------------+----------------------------+
+         v                           v                            v
++-------------------+   +-------------------------+   +-----------------------+
+| Deterministic     |   | Local Data Layer        |   | Optional AI Gateway   |
+| Learning Engine   |   | (Dexie.js / IndexedDB)  |   | (Provider Interface)  |
+| - FSRS (ts-fsrs)  |<->| - learnerProfile        |   | - Disabled (default)  |
+| - Session Planner |   | - learningEvents (raw)  |   | - Ollama (localhost)  |
+| - Diagnostic CAT  |   | - vocabCards (4 states) |   | - OpenAI / Gemini /   |
+| - Error Analyzer  |   | - grammarMastery        |   |   Custom Proxy        |
+| - Recovery Engine |   | - errorRecords          |   | + Budget Enforcer     |
+| - Analytics       |   | - sessions / dialogs    |   | + Schema Validator    |
++-------------------+   +-------------------------+   +-----------------------+
+         ^                           |
+         |                           v
++-------------------+   +-------------------------+   +-----------------------+
+| Static Curriculum |   | Export / Import /       |   | Web Platform APIs     |
+| JSON (/content/)  |   | Migration / Sync-Ready  |   | - Service Worker PWA  |
+| + Build Pipeline  |   | Envelopes (SHA/Schema)  |   | - Web Speech TTS/STT  |
++-------------------+   +-------------------------+   +-----------------------+
+```
+
+---
+
+## 4. Key Architectural Decisions
+
+### 4.1 Event Sourcing + Materialized State
+Every meaningful practice item, diagnostic response, FSRS review, reading summary, and conversation turn appends a structured `LearningEvent` row (`id`, `userId`, `timestamp`, `kind`, `skill`, `itemId`, `conceptId`, `modality`, `correct`, `score`, `latencyMs`, `difficulty`, `errorCategories`, `metadata`).
+- Materialized projections (`skillEstimates`, `grammarMastery`, `errorRecords`) are updated immediately for snappy UI rendering.
+- `recomputeLearnerModelFromEvents()` can rebuild all skill estimates and grammar mastery purely from the immutable `learningEvents` log whenever scoring formulas change.
+
+### 4.2 Local-First Security, Multi-User Guardrails & Future Sync
+- **No Client Secrets:** `.env.example` documents server-side / local-proxy variables. Retoma never ships embedded provider API keys. When configuring an optional remote AI provider, Retoma recommends a user-controlled serverless proxy or local Ollama instance; if a user explicitly enters a temporary session key for personal local testing, it stays in volatile memory (`sessionStorage` or in-memory state only, never persisted to IndexedDB or JSON backups) and displays a clear security warning.
+- **Row-Level Isolation (`userId` scoping):** Every IndexedDB table includes an indexed `ownerId` column and repository accessors enforce tenant-scoped queries (`assertRecordOwnership`), mirroring PostgreSQL/Supabase Row-Level Security (RLS) semantics so future optional cloud synchronization maps 1:1 without schema redesign.
+- **Untrusted Imports:** User-imported backups, CSV word lists, and Spanish reading texts pass through strict runtime validation, size limits, control-character stripping, and React's auto-escaped rendering (zero `dangerouslySetInnerHTML`).
+- **Privacy by Default:** Raw audio is never persisted. Web Speech API recognition produces text transcripts only; microphone sessions stop immediately when completed.
+
+### 4.3 Subdirectory & Offline PWA Strategy
+- Vite builds with `base: '/lab/retoma/'` and outputs directly into `../../lab/retoma`.
+- Navigation uses URL hash synchronization (`#/today`, `#/practice`, etc.) so refreshing any deep view on static Vercel hosting loads `/lab/retoma/index.html` with zero server-side rewrite rules needed.
+- `sw.js` registers at `/lab/retoma/sw.js` with scope `/lab/retoma/`, precaching the shell and static JSON curriculum using stale-while-revalidate for content and cache-first for hashed JS/CSS bundles.
+
+### 4.4 Deterministic Content Generation Pipeline
+`scripts/generate-curriculum.mjs` builds, normalizes, deduplicates, and validates all static JSON curriculum assets under `public/content/` (including cross-reference checks ensuring diagnostic items are disjoint from practice items, all grammar concept IDs resolve, all vocabulary entries have valid lemmas/genders/sentences, and benchmark items have verified reference labels).

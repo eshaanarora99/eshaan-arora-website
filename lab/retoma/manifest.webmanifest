@@ -1,0 +1,20 @@
+{
+  "name": "Retoma — Adaptive Spanish Learning",
+  "short_name": "Retoma",
+  "description": "Local-first, offline-capable adaptive Spanish platform for returning intermediate learners (B1 to C1).",
+  "start_url": "/lab/retoma/",
+  "scope": "/lab/retoma/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0F766E",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

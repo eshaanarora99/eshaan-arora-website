@@ -1,0 +1,459 @@
+[
+  {
+    "id": "diag-read-a2",
+    "isAssessmentOnly": true,
+    "skill": "reading",
+    "receptiveOrProductive": "receptive",
+    "cefr": "A2",
+    "difficulty": -1,
+    "promptEs": "«La biblioteca cierra a las ocho de la noche entre semana, pero los sábados abre solo hasta las dos de la tarde.» ¿Hasta qué hora puedes estudiar allí un sábado?",
+    "instructionEn": "Read the short notice and select the correct closing time on Saturday.",
+    "options": [
+      "Hasta las ocho de la noche",
+      "Hasta las dos de la tarde",
+      "Está cerrada los sábados"
+    ],
+    "expectedAnswer": "Hasta las dos de la tarde",
+    "acceptedAnswers": [
+      "hasta las dos de la tarde",
+      "dos de la tarde",
+      "2 pm",
+      "14:00"
+    ],
+    "explanationEn": "The text states \"los sábados abre solo hasta las dos de la tarde\"."
+  },
+  {
+    "id": "diag-read-b1",
+    "isAssessmentOnly": true,
+    "skill": "reading",
+    "receptiveOrProductive": "receptive",
+    "cefr": "B1",
+    "difficulty": 0,
+    "promptEs": "«Aunque el tren regional tarda veinte minutos más que el avión, muchos viajeros lo eligen porque sale del centro y evita el traslado al aeropuerto.» ¿Cuál es la principal razón para elegir el tren?",
+    "instructionEn": "Identify the main advantage of the regional train described in the passage.",
+    "options": [
+      "Es veinte minutos más rápido que el avión.",
+      "Parte del centro y ahorra el traslado al aeropuerto.",
+      "Ofrece boletos gratuitos los fines de semana."
+    ],
+    "expectedAnswer": "Parte del centro y ahorra el traslado al aeropuerto.",
+    "acceptedAnswers": [
+      "parte del centro y ahorra el traslado al aeropuerto"
+    ],
+    "explanationEn": "Despite taking 20 minutes longer, departing downtown avoids the airport commute."
+  },
+  {
+    "id": "diag-read-b2",
+    "isAssessmentOnly": true,
+    "skill": "reading",
+    "receptiveOrProductive": "receptive",
+    "cefr": "B2",
+    "difficulty": 0.9,
+    "promptEs": "«El informe no descarta un repunte moderado del crédito, siempre y cuando los hogares logren amortiguar el impacto del encarecimiento energético.» ¿Qué condición exige el informe para el repunte del crédito?",
+    "instructionEn": "Identify the conditional caveat stated by \"siempre y cuando\".",
+    "options": [
+      "Que desaparezca el consumo energético por completo.",
+      "Que los hogares puedan absorber el aumento en los costos de energía.",
+      "Que los bancos eliminen las tasas de interés."
+    ],
+    "expectedAnswer": "Que los hogares puedan absorber el aumento en los costos de energía.",
+    "acceptedAnswers": [
+      "que los hogares puedan absorber el aumento en los costos de energía"
+    ],
+    "explanationEn": "\"Siempre y cuando\" introduces the condition that households absorb higher energy costs."
+  },
+  {
+    "id": "diag-read-c1",
+    "isAssessmentOnly": true,
+    "skill": "reading",
+    "receptiveOrProductive": "receptive",
+    "cefr": "C1",
+    "difficulty": 1.7,
+    "promptEs": "«Lejos de zanjar la controversia, la reforma fiscal acentuó la brecha entre quienes abogan por incentivos a la oferta y quienes priorizan la recaudación progresiva.» ¿Qué efecto tuvo la reforma fiscal?",
+    "instructionEn": "Interpret the rhetorical framing (\"Lejos de zanjar...\").",
+    "options": [
+      "Resolvió definitivamente el debate fiscal.",
+      "Profundizó el desacuerdo entre dos posturas económicas.",
+      "Eliminó por completo la recaudación progresiva."
+    ],
+    "expectedAnswer": "Profundizó el desacuerdo entre dos posturas económicas.",
+    "acceptedAnswers": [
+      "profundizó el desacuerdo entre dos posturas económicas"
+    ],
+    "explanationEn": "\"Lejos de zanjar\" means \"far from settling\"; it widened (\"acentuó\") the divide."
+  },
+  {
+    "id": "diag-list-a2",
+    "isAssessmentOnly": true,
+    "skill": "listening",
+    "receptiveOrProductive": "receptive",
+    "cefr": "A2",
+    "difficulty": -0.9,
+    "audioTextEs": "Hola, te llamo para avisarte que la cena del jueves ya no será a las siete, sino a las ocho y media en el restaurante de la esquina.",
+    "promptEs": "Escucha el mensaje de voz (o usa la transcripción de respaldo si tu navegador no tiene voz) y elige la nueva hora de la cena.",
+    "instructionEn": "Listen carefully and identify the updated dinner time.",
+    "options": [
+      "A las siete",
+      "A las ocho y media",
+      "El viernes a las ocho"
+    ],
+    "expectedAnswer": "A las ocho y media",
+    "acceptedAnswers": [
+      "a las ocho y media",
+      "8:30"
+    ],
+    "explanationEn": "The speaker changes the time from 7:00 to 8:30 (\"sino a las ocho y media\")."
+  },
+  {
+    "id": "diag-list-b1",
+    "isAssessmentOnly": true,
+    "skill": "listening",
+    "receptiveOrProductive": "receptive",
+    "cefr": "B1",
+    "difficulty": 0,
+    "audioTextEs": "El vuelo cuatrocientos doce con destino a Lima presenta una demora de cuarenta minutos por tráfico aéreo. Les pedimos permanecer atentos a la pantalla de la puerta catorce.",
+    "promptEs": "Escucha el anuncio del aeropuerto. ¿Por qué se retrasó el vuelo y cuánto tiempo?",
+    "instructionEn": "Identify both the reason and duration of the flight delay.",
+    "options": [
+      "Cuarenta minutos por tráfico aéreo.",
+      "Catorce minutos por mal clima.",
+      "Cuatro horas por una reparación técnica."
+    ],
+    "expectedAnswer": "Cuarenta minutos por tráfico aéreo.",
+    "acceptedAnswers": [
+      "cuarenta minutos por tráfico aéreo"
+    ],
+    "explanationEn": "The announcement cites a 40-minute delay due to air traffic (\"tráfico aéreo\")."
+  },
+  {
+    "id": "diag-list-b2",
+    "isAssessmentOnly": true,
+    "skill": "listening",
+    "receptiveOrProductive": "receptive",
+    "cefr": "B2",
+    "difficulty": 0.9,
+    "audioTextEs": "Aunque los ingresos trimestrales superaron las expectativas, la dirección advirtió que el margen operativo podría estrecharse si persiste el aumento en los costos logísticos.",
+    "promptEs": "Escucha el extracto financiero. ¿Qué preocupación señaló la dirección?",
+    "instructionEn": "Identify the cautionary nuance despite strong quarterly revenue.",
+    "options": [
+      "Los ingresos cayeron muy por debajo de lo esperado.",
+      "El margen operativo podría reducirse por mayores costos logísticos.",
+      "La empresa cerrará sus operaciones logísticas."
+    ],
+    "expectedAnswer": "El margen operativo podría reducirse por mayores costos logísticos.",
+    "acceptedAnswers": [
+      "el margen operativo podría reducirse por mayores costos logísticos"
+    ],
+    "explanationEn": "\"Estrecharse\" means to narrow/shrink; logistics costs threaten operating margins."
+  },
+  {
+    "id": "diag-list-c1",
+    "isAssessmentOnly": true,
+    "skill": "listening",
+    "receptiveOrProductive": "receptive",
+    "cefr": "C1",
+    "difficulty": 1.6,
+    "audioTextEs": "No basta con recopilar grandes volúmenes de información; sin una hipótesis falsable, la correlación espuria suele disfrazarse de hallazgo decisivo.",
+    "promptEs": "Escucha el comentario metodológico. ¿Cuál es la advertencia principal del hablante?",
+    "instructionEn": "Identify the methodological critique.",
+    "options": [
+      "Recopilar pocos datos siempre produce mejores resultados.",
+      "Sin una hipótesis falsable, las correlaciones espurias pueden parecer hallazgos sólidos.",
+      "Toda correlación estadística demuestra causalidad directa."
+    ],
+    "expectedAnswer": "Sin una hipótesis falsable, las correlaciones espurias pueden parecer hallazgos sólidos.",
+    "acceptedAnswers": [
+      "sin una hipótesis falsable, las correlaciones espurias pueden parecer hallazgos sólidos"
+    ],
+    "explanationEn": "The speaker warns that without a falsifiable hypothesis, spurious correlations masquerade as decisive findings."
+  },
+  {
+    "id": "diag-vrec-a2",
+    "isAssessmentOnly": true,
+    "skill": "vocab_recognition",
+    "receptiveOrProductive": "receptive",
+    "cefr": "A2",
+    "difficulty": -1,
+    "promptEs": "En «Necesito devolver este libro antes del viernes», ¿qué significa «devolver»?",
+    "instructionEn": "Select the accurate meaning in context.",
+    "options": [
+      "To return (give back)",
+      "To develop",
+      "To wrap up"
+    ],
+    "expectedAnswer": "To return (give back)",
+    "acceptedAnswers": [
+      "to return (give back)"
+    ],
+    "explanationEn": "Devolver means to give/send something back (false friend with \"develop\")."
+  },
+  {
+    "id": "diag-vrec-b1",
+    "isAssessmentOnly": true,
+    "skill": "vocab_recognition",
+    "receptiveOrProductive": "receptive",
+    "cefr": "B1",
+    "difficulty": 0,
+    "promptEs": "En «Todavía no logramos resolver el inconveniente», ¿qué significa «lograr»?",
+    "instructionEn": "Select the meaning of \"lograr\".",
+    "options": [
+      "To manage to / achieve",
+      "To complain about",
+      "To postpone"
+    ],
+    "expectedAnswer": "To manage to / achieve",
+    "acceptedAnswers": [
+      "to manage to / achieve"
+    ],
+    "explanationEn": "Lograr means to achieve, succeed in, or manage to do something."
+  },
+  {
+    "id": "diag-vrec-b2",
+    "isAssessmentOnly": true,
+    "skill": "vocab_recognition",
+    "receptiveOrProductive": "receptive",
+    "cefr": "B2",
+    "difficulty": 0.9,
+    "promptEs": "En «La propuesta carece de respaldo presupuestario», ¿qué significa «carecer de»?",
+    "instructionEn": "Select the meaning of \"carecer de\".",
+    "options": [
+      "To lack / be devoid of",
+      "To depend heavily on",
+      "To exceed"
+    ],
+    "expectedAnswer": "To lack / be devoid of",
+    "acceptedAnswers": [
+      "to lack / be devoid of"
+    ],
+    "explanationEn": "Carecer de means to lack."
+  },
+  {
+    "id": "diag-vrec-c1",
+    "isAssessmentOnly": true,
+    "skill": "vocab_recognition",
+    "receptiveOrProductive": "receptive",
+    "cefr": "C1",
+    "difficulty": 1.7,
+    "promptEs": "En «El argumento resulta verosímil, aunque todavía no está demostrado», ¿qué significa «verosímil»?",
+    "instructionEn": "Select the meaning of \"verosímil\".",
+    "options": [
+      "Plausible / credible",
+      "Outdated / obsolete",
+      "Contradictory"
+    ],
+    "expectedAnswer": "Plausible / credible",
+    "acceptedAnswers": [
+      "plausible / credible"
+    ],
+    "explanationEn": "Verosímil means plausible, credible, or seeming true."
+  },
+  {
+    "id": "diag-vprod-a2",
+    "isAssessmentOnly": true,
+    "skill": "vocab_production",
+    "receptiveOrProductive": "productive",
+    "cefr": "A2",
+    "difficulty": -0.9,
+    "promptEs": "Completa sin pistas de opción múltiple: «Olvidé mi ___ (wallet) en la mesa antes de salir.»",
+    "instructionEn": "Type the Spanish word for \"wallet\" (Latin American or Peninsular variants accepted).",
+    "expectedAnswer": "billetera",
+    "acceptedAnswers": [
+      "billetera",
+      "cartera",
+      "monedero"
+    ],
+    "explanationEn": "Both billetera (widely used in Latin America) and cartera (Mexico/Spain) are valid."
+  },
+  {
+    "id": "diag-vprod-b1",
+    "isAssessmentOnly": true,
+    "skill": "vocab_production",
+    "receptiveOrProductive": "productive",
+    "cefr": "B1",
+    "difficulty": 0,
+    "promptEs": "Completa: «Necesitamos ___ (to improve) la velocidad del sitio antes del lanzamiento.»",
+    "instructionEn": "Type the Spanish infinitive verb for \"to improve\".",
+    "expectedAnswer": "mejorar",
+    "acceptedAnswers": [
+      "mejorar",
+      "optimizar"
+    ],
+    "explanationEn": "Mejorar (or optimizar in technical contexts) fits naturally."
+  },
+  {
+    "id": "diag-vprod-b2",
+    "isAssessmentOnly": true,
+    "skill": "vocab_production",
+    "receptiveOrProductive": "productive",
+    "cefr": "B2",
+    "difficulty": 0.9,
+    "promptEs": "Completa: «El ___ (budget) anual no permite contratar más personal este trimestre.»",
+    "instructionEn": "Type the Spanish noun for \"budget\".",
+    "expectedAnswer": "presupuesto",
+    "acceptedAnswers": [
+      "presupuesto"
+    ],
+    "explanationEn": "El presupuesto = budget."
+  },
+  {
+    "id": "diag-vprod-c1",
+    "isAssessmentOnly": true,
+    "skill": "vocab_production",
+    "receptiveOrProductive": "productive",
+    "cefr": "C1",
+    "difficulty": 1.7,
+    "promptEs": "Completa: «Conviene ___ (to nuance / qualify) esa afirmación para no exagerar los resultados.»",
+    "instructionEn": "Type the C1 verb meaning \"to nuance / qualify\" (derived from \"matiz\").",
+    "expectedAnswer": "matizar",
+    "acceptedAnswers": [
+      "matizar",
+      "precisar",
+      "moderar"
+    ],
+    "explanationEn": "Matizar is the precise C1 verb for adding nuance or qualifying a claim."
+  },
+  {
+    "id": "diag-gram-a2",
+    "isAssessmentOnly": true,
+    "skill": "grammar",
+    "receptiveOrProductive": "productive",
+    "cefr": "A2",
+    "difficulty": -0.9,
+    "promptEs": "Completa con el pretérito correcto: «Anoche nosotros ___ (ir) a cenar con unos amigos.»",
+    "instructionEn": "Conjugate \"ir\" in the first-person plural preterite.",
+    "expectedAnswer": "fuimos",
+    "acceptedAnswers": [
+      "fuimos"
+    ],
+    "conceptId": "gram-verb-irregular-stems",
+    "explanationEn": "Ir (and ser) share the irregular preterite: fui, fuiste, fue, fuimos, fueron."
+  },
+  {
+    "id": "diag-gram-b1",
+    "isAssessmentOnly": true,
+    "skill": "grammar",
+    "receptiveOrProductive": "productive",
+    "cefr": "B1",
+    "difficulty": 0,
+    "promptEs": "Completa con subjuntivo presente: «Ojalá que mañana ___ (hacer) buen tiempo para caminar.»",
+    "instructionEn": "Supply the present subjunctive of \"hacer\".",
+    "expectedAnswer": "haga",
+    "acceptedAnswers": [
+      "haga"
+    ],
+    "conceptId": "gram-subjunctive-triggers",
+    "explanationEn": "Ojalá (que) triggers the subjunctive: hacer → haga."
+  },
+  {
+    "id": "diag-gram-b2",
+    "isAssessmentOnly": true,
+    "skill": "grammar",
+    "receptiveOrProductive": "productive",
+    "cefr": "B2",
+    "difficulty": 1,
+    "promptEs": "Completa la condicional: «Si yo ___ (saber) dónde vive, le habría enviado una carta.»",
+    "instructionEn": "Supply the pluperfect subjunctive of \"saber\" (Type 3 conditional).",
+    "expectedAnswer": "hubiera sabido",
+    "acceptedAnswers": [
+      "hubiera sabido",
+      "hubiese sabido"
+    ],
+    "conceptId": "gram-conditionals",
+    "explanationEn": "Past counterfactual si-clauses take pluperfect subjunctive: hubiera/hubiese sabido."
+  },
+  {
+    "id": "diag-gram-c1",
+    "isAssessmentOnly": true,
+    "skill": "grammar",
+    "receptiveOrProductive": "productive",
+    "cefr": "C1",
+    "difficulty": 1.7,
+    "promptEs": "Completa con el relativo adecuado: «Se trata de una reforma ___ efectos se notarán recién en cinco años.»",
+    "instructionEn": "Supply the possessive relative pronoun agreeing with \"efectos\".",
+    "expectedAnswer": "cuyos",
+    "acceptedAnswers": [
+      "cuyos"
+    ],
+    "conceptId": "gram-relative-clauses",
+    "explanationEn": "Efectos is masculine plural → cuyos."
+  },
+  {
+    "id": "diag-write-b1",
+    "isAssessmentOnly": true,
+    "skill": "writing",
+    "receptiveOrProductive": "productive",
+    "cefr": "B1",
+    "difficulty": 0,
+    "promptEs": "Escribe 2 o 3 oraciones explicando por qué quieres retomar el español y en qué situaciones esperas usarlo.",
+    "instructionEn": "Write 2–3 natural Spanish sentences (at least 15 words).",
+    "expectedAnswer": "Quiero retomar el español porque lo estudié en la universidad y deseo recuperar fluidez para viajar y conversar con naturalidad.",
+    "acceptedAnswers": [],
+    "requiredKeywords": [
+      "español",
+      "espanol",
+      "porque",
+      "para",
+      "quiero",
+      "espero",
+      "gustaria",
+      "gustaría",
+      "retomar",
+      "hablar",
+      "practicar"
+    ],
+    "minWords": 14,
+    "explanationEn": "Evaluated on length, coherence markers (porque/para/aunque), and objective Spanish grammar checks."
+  },
+  {
+    "id": "diag-write-b2",
+    "isAssessmentOnly": true,
+    "skill": "writing",
+    "receptiveOrProductive": "productive",
+    "cefr": "B2",
+    "difficulty": 1,
+    "promptEs": "En 2 o 3 oraciones, argumenta brevemente una ventaja y un riesgo del uso creciente de la inteligencia artificial en el trabajo.",
+    "instructionEn": "Write a short balanced argument in Spanish using at least one contrast connector (sin embargo, aunque, no obstante, pero).",
+    "expectedAnswer": "La inteligencia artificial aumenta la productividad en tareas repetitivas; sin embargo, exige supervisión humana para evitar errores y sesgos.",
+    "acceptedAnswers": [],
+    "requiredKeywords": [
+      "sin embargo",
+      "aunque",
+      "no obstante",
+      "pero",
+      "riesgo",
+      "ventaja",
+      "trabajo",
+      "datos",
+      "errores"
+    ],
+    "minWords": 18,
+    "explanationEn": "Assesses B2 discourse cohesion, contrast connectors, and morphosyntactic accuracy."
+  },
+  {
+    "id": "diag-speak-b1",
+    "isAssessmentOnly": true,
+    "skill": "speaking",
+    "receptiveOrProductive": "productive",
+    "cefr": "B1",
+    "difficulty": 0.2,
+    "promptEs": "En voz alta (o dicta con el micrófono), describe cómo suele ser tu rutina entre semana y qué te gustaría cambiar.",
+    "instructionEn": "Optional spoken task: use the microphone when supported, or type a spoken-style response if audio is unavailable.",
+    "expectedAnswer": "Entre semana trabajo en análisis de datos, hago ejercicio por la tarde y me gustaría dedicar quince minutos diarios a practicar español.",
+    "acceptedAnswers": [],
+    "requiredKeywords": [
+      "semana",
+      "trabajo",
+      "mañana",
+      "tarde",
+      "noche",
+      "gustaria",
+      "gustaría",
+      "suelo",
+      "siempre",
+      "dias",
+      "días"
+    ],
+    "minWords": 12,
+    "explanationEn": "Optional spoken fluency check; raw audio is never stored—only the transient transcript is evaluated."
+  }
+]
