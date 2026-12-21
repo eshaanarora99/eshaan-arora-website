@@ -82,7 +82,17 @@ interface RetomaContextValue {
   updateProfile: (patch: Partial<LearnerProfile>) => Promise<void>;
   recordLearningEvent: (event: Omit<LearningEvent, 'id' | 'ownerId' | 'timestamp'> & { timestamp?: string }) => Promise<LearningEvent>;
   recordError: (err: Omit<ErrorRecord, 'id' | 'ownerId' | 'timestamp'>) => Promise<void>;
-  reviewVocabCard: (lexemeId: string, facet: VocabFacet, rating: FsrsRatingValue, latencyMs?: number) => Promise<void>;
+  reviewVocabCard: (
+    lexemeId: string,
+    facet: VocabFacet,
+    rating: FsrsRatingValue,
+    latencyMs?: number,
+    verification?: {
+      verifiedCorrect?: boolean | null;
+      verifiedScore?: number;
+      audioPlayed?: boolean;
+    },
+  ) => Promise<void>;
   ensureVocabTracked: (lexemeId: string, facets?: VocabFacet[], source?: VocabCardRecord['source']) => Promise<number>;
   addCustomVocabulary: (input: {
     lemma: string;
@@ -352,10 +362,22 @@ export const RetomaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   );
 
   const reviewVocabCard = useCallback(
-    async (lexemeId: string, facet: VocabFacet, rating: FsrsRatingValue, latencyMs?: number) => {
+    async (
+      lexemeId: string,
+      facet: VocabFacet,
+      rating: FsrsRatingValue,
+      latencyMs?: number,
+      verification?: {
+        verifiedCorrect?: boolean | null;
+        verifiedScore?: number;
+        audioPlayed?: boolean;
+      },
+    ) => {
       const now = new Date();
       const cardId = makeVocabCardId(repo.ownerId, lexemeId, facet);
-      const existing = (await repo.getVocabCard(cardId)) ?? createNewVocabCard(repo.ownerId, lexemeId, facet, 'curriculum', now);
+      const existing =
+        (await repo.getVocabCard(cardId)) ??
+        createNewVocabCard(repo.ownerId, lexemeId, facet, 'curriculum', now);
       const prevElapsed = existing.lastReview
         ? (now.getTime() - new Date(existing.lastReview).getTime()) / (1000 * 60 * 60 * 24)
         : 0;
@@ -364,7 +386,17 @@ export const RetomaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       await repo.putVocabCard(updatedCard);
 
       const lex = allLexemes.find((l) => l.id === lexemeId);
-      const score = rating === 1 ? 0 : rating === 2 ? 0.65 : rating === 3 ? 0.9 : 1;
+      const hasVerifiedCheck =
+        verification?.verifiedCorrect !== undefined && verification?.verifiedCorrect !== null;
+
+      // Separate self-rated FSRS recall from verified answer accuracy!
+      const selfRatedScore = rating === 1 ? 0 : rating === 2 ? 0.65 : rating === 3 ? 0.9 : 1;
+      const score = hasVerifiedCheck
+        ? (verification?.verifiedScore ?? (verification?.verifiedCorrect ? 1 : 0))
+        : selfRatedScore;
+      const correct = hasVerifiedCheck ? Boolean(verification?.verifiedCorrect) : rating >= 2;
+      const evidenceType = hasVerifiedCheck ? 'verified_response' : 'self_rated_fsrs';
+
       const skill =
         facet === 'listening'
           ? 'listening'
@@ -375,18 +407,23 @@ export const RetomaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       await recordLearningEvent({
         kind: 'vocab_review',
         skill,
-        receptiveOrProductive: facet === 'recognition' || facet === 'listening' ? 'receptive' : 'productive',
+        receptiveOrProductive:
+          facet === 'recognition' || facet === 'listening' ? 'receptive' : 'productive',
+        evidenceType,
+        completed: true,
+        verifiedCorrect: hasVerifiedCheck ? Boolean(verification?.verifiedCorrect) : null,
         itemId: cardId,
         lexemeId,
         cefr: lex?.cefr ?? 'B1',
         score,
-        correct: rating >= 2,
+        correct,
         latencyMs,
         fsrsRating: rating,
         metadata: {
           facet,
           elapsedDays: Number(prevElapsed.toFixed(2)),
           nextIntervalDays,
+          audioPlayed: Boolean(verification?.audioPlayed),
         },
       });
 

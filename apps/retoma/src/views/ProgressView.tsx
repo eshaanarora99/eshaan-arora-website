@@ -195,13 +195,14 @@ export const ProgressView: React.FC = () => {
       <section className="retoma-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-xl font-semibold">Skill-Specific Proficiency Estimates</h2>
+            <h2 className="text-xl font-semibold">Skill-Specific Proficiency Estimates (Bayesian Rasch)</h2>
             <p className="text-xs text-[var(--ink-muted)]">
               Receptive:{' '}
               <strong>{recVsProd.receptiveN > 0 ? recVsProd.receptiveCefr : '—'}</strong> (n=
               {recVsProd.receptiveN}) vs. Productive:{' '}
               <strong>{recVsProd.productiveN > 0 ? recVsProd.productiveCefr : '—'}</strong> (n=
-              {recVsProd.productiveN}). Informal model estimates only—not formal CEFR certification.
+              {recVsProd.productiveN}). Uses provisional, uncalibrated Rasch difficulties and CEFR
+              thresholds — not formal CEFR certification.
             </p>
           </div>
           <button
@@ -223,9 +224,10 @@ export const ProgressView: React.FC = () => {
               <tr className="border-b border-[var(--border)] text-xs font-stat uppercase text-[var(--ink-muted)]">
                 <th className="py-2 pr-3">Skill</th>
                 <th className="py-2 pr-3">Modality</th>
-                <th className="py-2 pr-3">Est. Band</th>
-                <th className="py-2 pr-3">Sample (n)</th>
-                <th className="py-2 pr-3">Uncertainty (SE)</th>
+                <th className="py-2 pr-3">Provisional Band</th>
+                <th className="py-2 pr-3">θ (95% CI)</th>
+                <th className="py-2 pr-3">Verified / Lim.</th>
+                <th className="py-2 pr-3">Post. SD</th>
                 <th className="py-2">Confidence</th>
               </tr>
             </thead>
@@ -241,8 +243,13 @@ export const ProgressView: React.FC = () => {
                   <td className="py-2.5 pr-3 font-stat font-semibold text-[var(--accent)]">
                     {s.sampleSize > 0 ? s.cefrBand : '—'}
                   </td>
-                  <td className="py-2.5 pr-3 font-stat text-xs">{s.sampleSize}</td>
-                  <td className="py-2.5 pr-3 font-stat text-xs">±{s.standardError}</td>
+                  <td className="py-2.5 pr-3 font-stat text-xs">
+                    {s.sampleSize > 0 ? `${s.theta.toFixed(2)} [${s.ciLow}, ${s.ciHigh}]` : '—'}
+                  </td>
+                  <td className="py-2.5 pr-3 font-stat text-xs">
+                    {s.verifiedSampleSize} / {s.limitedSampleSize}
+                  </td>
+                  <td className="py-2.5 pr-3 font-stat text-xs">±{s.standardError.toFixed(2)}</td>
                   <td className="py-2.5 text-xs capitalize">{s.confidence}</td>
                 </tr>
               ))}

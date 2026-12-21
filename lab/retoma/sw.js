@@ -1,23 +1,64 @@
-const CACHE_VERSION = 'retoma-v1';
+const CACHE_VERSION = 'retoma-v2-ed4c6f6d9d5f';
 const BASE_PATH = new URL('./', self.location).pathname;
 
-const CORE_ASSETS = [
-  BASE_PATH,
-  `${BASE_PATH}index.html`,
-  `${BASE_PATH}manifest.webmanifest`,
-  `${BASE_PATH}icon.svg`,
-  `${BASE_PATH}content/curriculum-manifest.json`,
-  `${BASE_PATH}content/vocabulary.json`,
-  `${BASE_PATH}content/grammar.json`,
-  `${BASE_PATH}content/passages.json`,
-  `${BASE_PATH}content/diagnostic-items.json`,
-  `${BASE_PATH}content/conversation-scenarios.json`,
-  `${BASE_PATH}content/benchmark-spanish.json`,
+const RELATIVE_PRECACHE_ASSETS = [
+  "",
+  "assets/charts-DktA9dI3.js",
+  "assets/index-Bs3ikkH1.js",
+  "assets/index-CJQYjjNN.css",
+  "assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+  "assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
+  "assets/newsreader-latin-400-normal-BFBkh4jY.woff2",
+  "assets/newsreader-latin-600-normal-30OJ_TG_.woff2",
+  "assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2",
+  "assets/plus-jakarta-sans-latin-500-normal-Bf-nb4oT.woff2",
+  "assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2",
+  "assets/storage-DYnVp2cY.js",
+  "content/benchmark-spanish.json",
+  "content/conversation-scenarios.json",
+  "content/curriculum-manifest.json",
+  "content/diagnostic-items.json",
+  "content/grammar.json",
+  "content/passages.json",
+  "content/vocabulary.json",
+  "icon.svg",
+  "index.html",
+  "manifest.webmanifest"
 ];
+
+const CORE_ASSETS = (
+  RELATIVE_PRECACHE_ASSETS[0] === '__RETOMA_PRECACHE_PLACEHOLDER__'
+    ? [
+        '',
+        'index.html',
+        'manifest.webmanifest',
+        'icon.svg',
+        'content/curriculum-manifest.json',
+        'content/vocabulary.json',
+        'content/grammar.json',
+        'content/passages.json',
+        'content/diagnostic-items.json',
+        'content/conversation-scenarios.json',
+        'content/benchmark-spanish.json',
+      ]
+    : RELATIVE_PRECACHE_ASSETS
+).map((rel) => `${BASE_PATH}${rel}`);
+
+async function matchPrecached(request, pathname) {
+  const cache = await caches.open(CACHE_VERSION);
+  const direct = await cache.match(request, { ignoreVary: true });
+  if (direct) return direct;
+  const byPath = await cache.match(pathname, { ignoreVary: true });
+  if (byPath) return byPath;
+  return caches.match(pathname, { ignoreVary: true });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()),
+    caches
+      .open(CACHE_VERSION)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -27,7 +68,9 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => k.startsWith('retoma-') && k !== CACHE_VERSION).map((k) => caches.delete(k)),
+          keys
+            .filter((k) => k.startsWith('retoma-') && k !== CACHE_VERSION)
+            .map((k) => caches.delete(k)),
         ),
       )
       .then(() => self.clients.claim()),
@@ -42,30 +85,36 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE_PATH)) return;
 
-  // Navigation requests: network-first with cached shell fallback
+  // Navigation requests: network-first with cached shell fallback for cold offline restart
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(`${BASE_PATH}index.html`, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(`${BASE_PATH}index.html`, clone));
+          }
           return response;
         })
-        .catch(() => caches.match(`${BASE_PATH}index.html`)),
+        .catch(() =>
+          matchPrecached(request, `${BASE_PATH}index.html`).then(
+            (cached) => cached || matchPrecached(request, BASE_PATH),
+          ),
+        ),
     );
     return;
   }
 
-  // Hashed static assets: cache-first
+  // Hashed static assets (JS, CSS, WOFF2 fonts): cache-first (precached during initial install)
   if (url.pathname.includes('/assets/')) {
     event.respondWith(
-      caches.match(request).then(
+      matchPrecached(request, url.pathname).then(
         (cached) =>
           cached ||
           fetch(request).then((response) => {
             if (response.ok) {
               const clone = response.clone();
-              caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
+              caches.open(CACHE_VERSION).then((cache) => cache.put(url.pathname, clone));
             }
             return response;
           }),
@@ -74,14 +123,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Curriculum JSON & other same-scope files: stale-while-revalidate
+  // Curriculum JSON & other same-scope files: cache-first with background network refresh
   event.respondWith(
-    caches.match(request).then((cached) => {
+    matchPrecached(request, url.pathname).then((cached) => {
       const networkFetch = fetch(request)
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_VERSION).then((cache) => cache.put(url.pathname, clone));
           }
           return response;
         })

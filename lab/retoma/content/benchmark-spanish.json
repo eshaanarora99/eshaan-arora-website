@@ -368,5 +368,226 @@
       "unnatural_expression"
     ],
     "referenceNotes": "\"Hacer sentido\" is understood (and used in some contact varieties), though \"tener sentido\" is more idiomatic."
+  },
+  {
+    "id": "bench-31",
+    "promptEn": "Embedded interrogative \"si\" with conditional (\"whether I could\").",
+    "learnerInputEs": "No sé si podría ir mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Embedded yes-no interrogative \"no sé si podría\" is completely grammatical."
+  },
+  {
+    "id": "bench-32",
+    "promptEn": "Embedded interrogative after preguntarse (\"whether she would come\").",
+    "learnerInputEs": "Me pregunto si vendría a la reunión si cambiamos el horario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"Preguntarse si + conditional\" is valid indirect interrogative."
+  },
+  {
+    "id": "bench-33",
+    "promptEn": "Counterfactual protasis with conditional (ungrammatical minimal pair).",
+    "learnerInputEs": "Si podría ir mañana, llevaría el informe impreso.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Clause-initial counterfactual protasis requires imperfect subjunctive (pudiera/pudiese), not conditional."
+  },
+  {
+    "id": "bench-34",
+    "promptEn": "Depender with intervening adverbial PP (\"en gran medida\") + \"del\".",
+    "learnerInputEs": "Depende en gran medida del precio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En gran medida\" is an intervening adverbial modifier; \"del precio\" supplies the valid governed \"de\"."
+  },
+  {
+    "id": "bench-35",
+    "promptEn": "Depender with intervening adverbial PP (\"en parte\") + \"de\".",
+    "learnerInputEs": "El éxito depende en parte de la infraestructura local.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En parte\" legally intervenes before \"de la infraestructura\"."
+  },
+  {
+    "id": "bench-36",
+    "promptEn": "Infinitive subject with \"es cansado\" (tiring).",
+    "learnerInputEs": "Subir escaleras es cansado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Standard Spanish (especially LatAm) uses \"ser cansado\" for tiring activities/events."
+  },
+  {
+    "id": "bench-37",
+    "promptEn": "Personal 3rd-person pronoun with \"es cansado\" (minimal pair error).",
+    "learnerInputEs": "Ella es cansada después de correr diez kilómetros.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Explicit human experiencer pronoun (\"Ella\") takes \"está cansada\"."
+  },
+  {
+    "id": "bench-38",
+    "promptEn": "Valid Spanish noun \"poni\" after determiner.",
+    "learnerInputEs": "Mi hija tiene un poni.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"El/un poni\" is the standard RAE noun for pony — never penalize."
+  },
+  {
+    "id": "bench-39",
+    "promptEn": "Unaccented \"poni\" in unambiguous verb position (minimal pair error).",
+    "learnerInputEs": "Yo poni las llaves sobre la mesa.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "In verb slot after \"yo\", \"poni\" is an overregularized preterite for \"puse\"."
+  },
+  {
+    "id": "bench-40",
+    "promptEn": "Typed text homophone error \"He echo la tarea.\"",
+    "learnerInputEs": "He echo la tarea.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "In typed text, \"He echo\" is an objective participle error (should be \"He hecho\")."
+  },
+  {
+    "id": "bench-41",
+    "promptEn": "Typed text correct participle \"He hecho la tarea.\" (minimal pair).",
+    "learnerInputEs": "He hecho la tarea antes de la cena.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct irregular past participle \"hecho\"."
+  },
+  {
+    "id": "bench-42",
+    "promptEn": "Masculine contraction \"al\" before feminine noun \"tienda\".",
+    "learnerInputEs": "Ayer yo fui al tienda.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Tienda is feminine; must be \"a la tienda\", never \"al tienda\"."
+  },
+  {
+    "id": "bench-43",
+    "promptEn": "Valid contraction \"al\" before stressed initial a- feminine noun (\"al agua\", \"del área\").",
+    "learnerInputEs": "El niño saltó al agua fría del área recreativa.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Stressed initial a- feminine nouns (agua, área) legally take \"el/al/del\" while adjectives stay feminine."
+  },
+  {
+    "id": "bench-44",
+    "promptEn": "Gender agreement error on stressed initial a- adjective (\"el área metropolitano\").",
+    "learnerInputEs": "El área metropolitano creció rápidamente.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Área is feminine so the adjective must be \"metropolitana\"."
+  },
+  {
+    "id": "bench-45",
+    "promptEn": "Plural subject with singular verb (\"Mis amigos está aquí\").",
+    "learnerInputEs": "Mis amigos está aquí.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Plural subject \"Mis amigos\" requires plural verb \"están\"."
+  },
+  {
+    "id": "bench-46",
+    "promptEn": "Valid singular head noun modified by plural PP (\"El precio de los alimentos está alto\").",
+    "learnerInputEs": "El precio de los alimentos está alto este mes.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"Los alimentos\" is inside a PP (\"de los alimentos\"); the head subject \"El precio\" is singular -> \"está\" is 100% valid."
+  },
+  {
+    "id": "bench-47",
+    "promptEn": "Singular non-collective subject with plural verb (\"Mi hermano viven aquí\").",
+    "learnerInputEs": "Mi hermano viven aquí desde el año pasado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Singular subject \"Mi hermano\" requires singular verb \"vive\"."
+  },
+  {
+    "id": "bench-48",
+    "promptEn": "Collective noun with synesis (\"La gente están...\" abstention / non-harsh).",
+    "learnerInputEs": "La mayoría de los estudiantes están satisfechos con el curso.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Partitive collective \"la mayoría de los estudiantes\" legally permits plural verb agreement in Spanish."
   }
 ]

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { useRetoma } from '../context/RetomaContext';
 import type { CefrLevel } from '../types/domain';
-import { evaluateShortSpanishAnswer } from '../engine/spanishText';
+import { gradeExerciseAnswer } from '../engine/spanishText';
 import { analyzeSpanishText } from '../engine/errorAnalyzer';
 
 export const GrammarLabView: React.FC = () => {
@@ -48,13 +48,25 @@ export const GrammarLabView: React.FC = () => {
     const raw = (drillAnswers[exerciseId] ?? '').trim();
     if (!raw) return;
 
-    const evalRes = evaluateShortSpanishAnswer(raw, ex.expectedAnswer, ex.acceptedAnswers);
+    const evalRes = gradeExerciseAnswer(raw, {
+      strategy: ex.gradingStrategy,
+      expectedAnswer: ex.expectedAnswer,
+      acceptedAnswers: ex.acceptedAnswers,
+      expectedBlanks: ex.expectedBlanks,
+      requiredTargets: ex.requiredTargets,
+      forbiddenTargets: ex.forbiddenTargets,
+      preservePolarity: ex.preservePolarity,
+      accentSensitive: ex.accentSensitive,
+    });
     const analysis = analyzeSpanishText(raw, { dialect: profile.dialect });
 
     await recordLearningEvent({
       kind: 'grammar_drill',
       skill: 'grammar',
       receptiveOrProductive: 'productive',
+      evidenceType: 'verified_response',
+      completed: true,
+      verifiedCorrect: evalRes.correct,
       itemId: ex.id,
       conceptId: activeConcept.id,
       cefr: ex.cefr,
@@ -83,7 +95,7 @@ export const GrammarLabView: React.FC = () => {
           ? evalRes.accentWarning
             ? `Accepted (check accents: "${ex.expectedAnswer}"). ${ex.explanationEn}`
             : `Correct. ${ex.explanationEn}`
-          : `Expected "${ex.expectedAnswer}". ${ex.explanationEn}`,
+          : `${evalRes.diagnosticNote ? `${evalRes.diagnosticNote} ` : ''}Expected "${ex.expectedAnswer}". ${ex.explanationEn}`,
       },
     }));
   };
@@ -95,13 +107,16 @@ export const GrammarLabView: React.FC = () => {
     const words = freeResponse.trim().split(/\s+/).length;
     const score = Math.max(
       0.2,
-      Math.min(1, (words >= 12 ? 0.9 : 0.65) - analysis.objectiveErrorCount * 0.2),
+      Math.min(0.85, (words >= 12 ? 0.85 : 0.6) - analysis.objectiveErrorCount * 0.2),
     );
 
     await recordLearningEvent({
       kind: 'grammar_drill',
       skill: 'writing',
       receptiveOrProductive: 'productive',
+      evidenceType: 'limited_heuristic',
+      completed: words >= 6,
+      verifiedCorrect: null,
       itemId: `free-${activeConcept.id}`,
       conceptId: activeConcept.id,
       cefr: activeConcept.cefr,

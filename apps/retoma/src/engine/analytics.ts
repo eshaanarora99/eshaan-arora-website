@@ -124,9 +124,12 @@ export function computeAnalyticsSnapshot(params: {
     };
   });
 
-  // 3. Retention over time (grouped by UTC calendar day from real events)
+  // 3. Retention over time (grouped by UTC calendar day from graded events ONLY — excludes manual completions!)
+  const gradedEvents = events.filter(
+    (ev) => ev.kind !== 'activity_completion' && ev.evidenceType !== 'activity_completion',
+  );
   const dayBuckets = new Map<string, { sumScore: number; count: number }>();
-  for (const ev of events) {
+  for (const ev of gradedEvents) {
     const dayKey = ev.timestamp.slice(0, 10);
     const bucket = dayBuckets.get(dayKey) ?? { sumScore: 0, count: 0 };
     bucket.sumScore += ev.score;
@@ -159,9 +162,9 @@ export function computeAnalyticsSnapshot(params: {
     }))
     .sort((a, b) => b.count - a.count);
 
-  // 5. Practice distribution by modality
+  // 5. Practice distribution by modality (graded events only for accuracy%)
   const modMap = new Map<string, { count: number; sumScore: number }>();
-  for (const ev of events) {
+  for (const ev of gradedEvents) {
     const label = ev.skill.replace('_', ' ');
     const prev = modMap.get(label) ?? { count: 0, sumScore: 0 };
     prev.count += 1;

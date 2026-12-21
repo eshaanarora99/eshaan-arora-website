@@ -20,7 +20,8 @@
       "2 pm",
       "14:00"
     ],
-    "explanationEn": "The text states \"los sábados abre solo hasta las dos de la tarde\"."
+    "explanationEn": "The text states \"los sábados abre solo hasta las dos de la tarde\".",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-read-b1",
@@ -40,7 +41,8 @@
     "acceptedAnswers": [
       "parte del centro y ahorra el traslado al aeropuerto"
     ],
-    "explanationEn": "Despite taking 20 minutes longer, departing downtown avoids the airport commute."
+    "explanationEn": "Despite taking 20 minutes longer, departing downtown avoids the airport commute.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-read-b2",
@@ -60,7 +62,8 @@
     "acceptedAnswers": [
       "que los hogares puedan absorber el aumento en los costos de energía"
     ],
-    "explanationEn": "\"Siempre y cuando\" introduces the condition that households absorb higher energy costs."
+    "explanationEn": "\"Siempre y cuando\" introduces the condition that households absorb higher energy costs.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-read-c1",
@@ -80,7 +83,8 @@
     "acceptedAnswers": [
       "profundizó el desacuerdo entre dos posturas económicas"
     ],
-    "explanationEn": "\"Lejos de zanjar\" means \"far from settling\"; it widened (\"acentuó\") the divide."
+    "explanationEn": "\"Lejos de zanjar\" means \"far from settling\"; it widened (\"acentuó\") the divide.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-list-a2",
@@ -102,7 +106,8 @@
       "a las ocho y media",
       "8:30"
     ],
-    "explanationEn": "The speaker changes the time from 7:00 to 8:30 (\"sino a las ocho y media\")."
+    "explanationEn": "The speaker changes the time from 7:00 to 8:30 (\"sino a las ocho y media\").",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-list-b1",
@@ -123,7 +128,8 @@
     "acceptedAnswers": [
       "cuarenta minutos por tráfico aéreo"
     ],
-    "explanationEn": "The announcement cites a 40-minute delay due to air traffic (\"tráfico aéreo\")."
+    "explanationEn": "The announcement cites a 40-minute delay due to air traffic (\"tráfico aéreo\").",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-list-b2",
@@ -144,7 +150,8 @@
     "acceptedAnswers": [
       "el margen operativo podría reducirse por mayores costos logísticos"
     ],
-    "explanationEn": "\"Estrecharse\" means to narrow/shrink; logistics costs threaten operating margins."
+    "explanationEn": "\"Estrecharse\" means to narrow/shrink; logistics costs threaten operating margins.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-list-c1",
@@ -165,7 +172,8 @@
     "acceptedAnswers": [
       "sin una hipótesis falsable, las correlaciones espurias pueden parecer hallazgos sólidos"
     ],
-    "explanationEn": "The speaker warns that without a falsifiable hypothesis, spurious correlations masquerade as decisive findings."
+    "explanationEn": "The speaker warns that without a falsifiable hypothesis, spurious correlations masquerade as decisive findings.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-vrec-a2",
@@ -185,7 +193,8 @@
     "acceptedAnswers": [
       "to return (give back)"
     ],
-    "explanationEn": "Devolver means to give/send something back (false friend with \"develop\")."
+    "explanationEn": "Devolver means to give/send something back (false friend with \"develop\").",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-vrec-b1",
@@ -205,7 +214,8 @@
     "acceptedAnswers": [
       "to manage to / achieve"
     ],
-    "explanationEn": "Lograr means to achieve, succeed in, or manage to do something."
+    "explanationEn": "Lograr means to achieve, succeed in, or manage to do something.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-vrec-b2",
@@ -225,7 +235,8 @@
     "acceptedAnswers": [
       "to lack / be devoid of"
     ],
-    "explanationEn": "Carecer de means to lack."
+    "explanationEn": "Carecer de means to lack.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-vrec-c1",
@@ -245,7 +256,8 @@
     "acceptedAnswers": [
       "plausible / credible"
     ],
-    "explanationEn": "Verosímil means plausible, credible, or seeming true."
+    "explanationEn": "Verosímil means plausible, credible, or seeming true.",
+    "gradingStrategy": "exact_choice"
   },
   {
     "id": "diag-vprod-a2",
@@ -262,7 +274,8 @@
       "cartera",
       "monedero"
     ],
-    "explanationEn": "Both billetera (widely used in Latin America) and cartera (Mexico/Spain) are valid."
+    "explanationEn": "Both billetera (widely used in Latin America) and cartera (Mexico/Spain) are valid.",
+    "gradingStrategy": "exact_lexical"
   },
   {
     "id": "diag-vprod-b1",
@@ -278,7 +291,8 @@
       "mejorar",
       "optimizar"
     ],
-    "explanationEn": "Mejorar (or optimizar in technical contexts) fits naturally."
+    "explanationEn": "Mejorar (or optimizar in technical contexts) fits naturally.",
+    "gradingStrategy": "exact_lexical"
   },
   {
     "id": "diag-vprod-b2",
@@ -293,7 +307,8 @@
     "acceptedAnswers": [
       "presupuesto"
     ],
-    "explanationEn": "El presupuesto = budget."
+    "explanationEn": "El presupuesto = budget.",
+    "gradingStrategy": "exact_lexical"
   },
   {
     "id": "diag-vprod-c1",
@@ -310,7 +325,8 @@
       "precisar",
       "moderar"
     ],
-    "explanationEn": "Matizar is the precise C1 verb for adding nuance or qualifying a claim."
+    "explanationEn": "Matizar is the precise C1 verb for adding nuance or qualifying a claim.",
+    "gradingStrategy": "exact_lexical"
   },
   {
     "id": "diag-gram-a2",
@@ -326,7 +342,8 @@
       "fuimos"
     ],
     "conceptId": "gram-verb-irregular-stems",
-    "explanationEn": "Ir (and ser) share the irregular preterite: fui, fuiste, fue, fuimos, fueron."
+    "explanationEn": "Ir (and ser) share the irregular preterite: fui, fuiste, fue, fuimos, fueron.",
+    "gradingStrategy": "conjugation_target"
   },
   {
     "id": "diag-gram-b1",
@@ -342,7 +359,8 @@
       "haga"
     ],
     "conceptId": "gram-subjunctive-triggers",
-    "explanationEn": "Ojalá (que) triggers the subjunctive: hacer → haga."
+    "explanationEn": "Ojalá (que) triggers the subjunctive: hacer → haga.",
+    "gradingStrategy": "conjugation_target"
   },
   {
     "id": "diag-gram-b2",
@@ -359,7 +377,8 @@
       "hubiese sabido"
     ],
     "conceptId": "gram-conditionals",
-    "explanationEn": "Past counterfactual si-clauses take pluperfect subjunctive: hubiera/hubiese sabido."
+    "explanationEn": "Past counterfactual si-clauses take pluperfect subjunctive: hubiera/hubiese sabido.",
+    "gradingStrategy": "conjugation_target"
   },
   {
     "id": "diag-gram-c1",
@@ -375,7 +394,8 @@
       "cuyos"
     ],
     "conceptId": "gram-relative-clauses",
-    "explanationEn": "Efectos is masculine plural → cuyos."
+    "explanationEn": "Efectos is masculine plural → cuyos.",
+    "gradingStrategy": "conjugation_target"
   },
   {
     "id": "diag-write-b1",
@@ -390,19 +410,18 @@
     "acceptedAnswers": [],
     "requiredKeywords": [
       "español",
-      "espanol",
       "porque",
       "para",
       "quiero",
       "espero",
-      "gustaria",
       "gustaría",
       "retomar",
       "hablar",
       "practicar"
     ],
     "minWords": 14,
-    "explanationEn": "Evaluated on length, coherence markers (porque/para/aunque), and objective Spanish grammar checks."
+    "explanationEn": "Evaluated on length, lexical diversity, clause cohesion, and targeted Spanish morphosyntax (offline heuristic with optional self-assessment).",
+    "minUniqueWords": 10
   },
   {
     "id": "diag-write-b2",
@@ -427,7 +446,8 @@
       "errores"
     ],
     "minWords": 18,
-    "explanationEn": "Assesses B2 discourse cohesion, contrast connectors, and morphosyntactic accuracy."
+    "explanationEn": "Evaluated on lexical diversity, contrast cohesion, and targeted morphosyntax (offline heuristic with optional self-assessment).",
+    "minUniqueWords": 14
   },
   {
     "id": "diag-speak-b1",
@@ -446,14 +466,13 @@
       "mañana",
       "tarde",
       "noche",
-      "gustaria",
       "gustaría",
       "suelo",
       "siempre",
-      "dias",
       "días"
     ],
     "minWords": 12,
-    "explanationEn": "Optional spoken fluency check; raw audio is never stored—only the transient transcript is evaluated."
+    "explanationEn": "Optional spoken fluency check; raw audio is never stored—only the transient transcript is evaluated.",
+    "minUniqueWords": 10
   }
 ]

@@ -82,11 +82,11 @@ Retoma is designed around established empirical findings in cognitive psychology
 | Component | Grounding | Status / Limitation |
 |---|---|---|
 | FSRS memory decay & interval scheduling (`ts-fsrs`) | Ye et al. (2022); Cepeda et al. (2006) | Empirically motivated population defaults; not yet personalized via per-user MLE optimization until sufficient review logs accrue. |
-| Receptive vs. productive split | Laufer & Nation (1999); Council of Europe (2020) | Empirically grounded construct; Retoma's numeric mapping from item accuracy to CEFR bands is an **uncalibrated heuristic** until validated against external DELE/SIELE benchmarks. |
-| Adaptive diagnostic step sizing | Inspired by 1PL/Rasch CAT principles | Simplified deterministic adaptive step algorithm (`theta` update + SE shrinkage); not a formally psychometrically calibrated IRT item bank. |
+| Ability estimation (Bayesian 1PL Rasch grid posterior) | Standard 1PL IRT / EAP with Gaussian prior $\mathcal{N}(0, 1.15^2)$ | Guarantees strict likelihood-ratio monotonicity and Fisher-information-based posterior SD & 95% credible intervals; **item difficulties ($b_i$) and CEFR logit cutoffs remain provisional and uncalibrated** until anchored against external DELE/SIELE data. |
+| Exercise grading strategies | Explicit ordered multi-blank, morphological conjugation, polarity & target-sequence checks | Eliminates bag-of-words false accepts and preserves `ñ` as a distinct letter; offline open-ended writing/speaking remains a limited heuristic paired with learner self-assessment rather than definitive semantic grading. |
 | Energy-mode session shaping (`Low` / `Normal` / `Intensive`) | Cognitive load & adherence considerations | Product heuristic designed to sustain engagement without burnout; not an empirically standardized clinical protocol. |
 | Inactivity recovery threshold (`7+` days) & triage cap | Bardovi-Harlig & Stringer (2010); Bjork (1992) | Heuristic threshold and cap (`<= 25` due cards/session) chosen to prevent overwhelm; customizable by user. |
-| Offline deterministic Spanish error analyzer | Rule-based morphosyntactic & lexical heuristics | High precision on targeted Spanish contrasts (*ser/estar*, *por/para*, common conjugations, gender agreement, accents); cannot catch all pragmatic or nuanced semantic errors without an LLM or human tutor. |
+| Offline deterministic Spanish error analyzer | Rule-based morphosyntactic & lexical rules with explicit abstention | Covers targeted B1–C1 contrasts (*ser/estar*, *por/para*, verb regimes, irregular stems, gender/number agreement, homophones) while explicitly abstaining on ambiguous constructions (embedded interrogative *si*, adverbial *en*-PPs, activity *ser cansado*, noun *poni*, PP-embedded plurals). Cannot capture all pragmatic or open-ended semantic errors offline. |
 
 ---
 

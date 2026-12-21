@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Info } from 'lucide-react';
 import { useRetoma } from '../context/RetomaContext';
 import { buildAdaptiveSessionPlan } from '../engine/sessionPlanner';
-import { evaluateShortSpanishAnswer } from '../engine/spanishText';
+import { gradeExerciseAnswer } from '../engine/spanishText';
 import { analyzeSpanishText } from '../engine/errorAnalyzer';
 import type { FsrsRatingValue } from '../engine/fsrs';
 
@@ -26,7 +26,6 @@ export const DailySessionRunner: React.FC = () => {
     setSelectedScenarioId,
   } = useRetoma();
 
-  // Freeze session queue at start of session so reviewing items doesn't shift indices mid-session
   const initialPlan = useMemo(() => {
     if (!profile || !curriculum) return null;
     return buildAdaptiveSessionPlan({
@@ -44,9 +43,14 @@ export const DailySessionRunner: React.FC = () => {
 
   const [stepIndex, setStepIndex] = useState(0);
   const [answer, setAnswer] = useState('');
-  const [stepFeedback, setStepFeedback] = useState<{ correct: boolean; message: string } | null>(null);
+  const [stepFeedback, setStepFeedback] = useState<{
+    verifiedCorrect: boolean | null;
+    verifiedScore?: number;
+    message: string;
+  } | null>(null);
   const [completedCount, setCompletedCount] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [gradedCount, setGradedCount] = useState(0);
+  const [gradedCorrectCount, setGradedCorrectCount] = useState(0);
   const [sessionFinished, setSessionFinished] = useState(false);
   const startedAtRef = useRef<string>(new Date().toISOString());
   const startMsRef = useRef<number>(Date.now());
@@ -57,11 +61,19 @@ export const DailySessionRunner: React.FC = () => {
   const lexemeMap = new Map(allLexemes.map((l) => [l.id, l]));
   const conceptMap = new Map(curriculum.grammar.map((g) => [g.id, g]));
 
-  const advanceStep = async (wasCorrect: boolean) => {
+  /**
+   * Explicitly separates activity completion from verified graded accuracy:
+   * - Manual "Mark Done & Continue" NEVER increments gradedCount or gradedCorrectCount.
+   */
+  const advanceStep = async (outcome: { graded: boolean; verifiedCorrect?: boolean }) => {
     const nextCompleted = completedCount + 1;
-    const nextCorrect = correctCount + (wasCorrect ? 1 : 0);
+    const nextGraded = gradedCount + (outcome.graded ? 1 : 0);
+    const nextGradedCorrect =
+      gradedCorrectCount + (outcome.graded && outcome.verifiedCorrect ? 1 : 0);
+
     setCompletedCount(nextCompleted);
-    setCorrectCount(nextCorrect);
+    setGradedCount(nextGraded);
+    setGradedCorrectCount(nextGradedCorrect);
     setAnswer('');
     setStepFeedback(null);
 
@@ -75,7 +87,9 @@ export const DailySessionRunner: React.FC = () => {
         energy: initialPlan.energy,
         mode: inactivityStatus.isRusty ? 'recovery' : 'daily_adaptive',
         itemsCompleted: nextCompleted,
-        accuracy: nextCompleted > 0 ? Number((nextCorrect / nextCompleted).toFixed(2)) : 0,
+        gradedItemsCompleted: nextGraded,
+        accuracy:
+          nextGraded > 0 ? Number((nextGradedCorrect / nextGraded).toFixed(2)) : null,
         selectionReasons: initialPlan.items.map((i) => i.selectionReason),
       });
       setSessionFinished(true);
@@ -93,9 +107,10 @@ export const DailySessionRunner: React.FC = () => {
         </div>
         <h1 className="text-3xl font-semibold">Adaptive session complete</h1>
         <p className="text-sm text-[var(--ink-muted)]">
-          Completed {completedCount} interleaved item(s) with{' '}
-          {completedCount > 0 ? Math.round((correctCount / completedCount) * 100) : 0}% accuracy.
-          Your FSRS schedules, grammar mastery, and analytics have been updated.
+          Completed {completedCount} planned activity item(s). Verified graded accuracy:{' '}
+          {gradedCount > 0
+            ? `${Math.round((gradedCorrectCount / gradedCount) * 100)}% (${gradedCorrectCount}/${gradedCount} verified items)`
+            : 'No objectively verified items in this run (manual completions are tracked separately from accuracy).'}
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <button
@@ -125,24 +140,39 @@ export const DailySessionRunner: React.FC = () => {
 
   const handleVocabRate = async (rating: FsrsRatingValue) => {
     if (!vocabLexeme) return;
-    await reviewVocabCard(vocabLexeme.id, currentItem.vocabFacet ?? 'recall', rating);
-    await advanceStep(rating >= 2);
+    const hasVerified = stepFeedback !== null && stepFeedback.verifiedCorrect !== null;
+    await reviewVocabCard(vocabLexeme.id, currentItem.vocabFacet ?? 'recall', rating, undefined, {
+      verifiedCorrect: hasVerified ? stepFeedback.verifiedCorrect : null,
+      verifiedScore: stepFeedback?.verifiedScore,
+    });
+    await advanceStep({
+      graded: hasVerified,
+      verifiedCorrect: hasVerified ? Boolean(stepFeedback.verifiedCorrect) : false,
+    });
   };
 
   const handleGrammarSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!grammarConcept || !grammarExercise || !answer.trim()) return;
-    const evalRes = evaluateShortSpanishAnswer(
-      answer,
-      grammarExercise.expectedAnswer,
-      grammarExercise.acceptedAnswers,
-    );
+    const evalRes = gradeExerciseAnswer(answer, {
+      strategy: grammarExercise.gradingStrategy,
+      expectedAnswer: grammarExercise.expectedAnswer,
+      acceptedAnswers: grammarExercise.acceptedAnswers,
+      expectedBlanks: grammarExercise.expectedBlanks,
+      requiredTargets: grammarExercise.requiredTargets,
+      forbiddenTargets: grammarExercise.forbiddenTargets,
+      preservePolarity: grammarExercise.preservePolarity,
+      accentSensitive: grammarExercise.accentSensitive,
+    });
     const analysis = analyzeSpanishText(answer, { dialect: profile.dialect });
 
     await recordLearningEvent({
       kind: 'grammar_drill',
       skill: 'grammar',
       receptiveOrProductive: 'productive',
+      evidenceType: 'verified_response',
+      completed: true,
+      verifiedCorrect: evalRes.correct,
       itemId: grammarExercise.id,
       conceptId: grammarConcept.id,
       cefr: grammarExercise.cefr,
@@ -164,11 +194,32 @@ export const DailySessionRunner: React.FC = () => {
     }
 
     setStepFeedback({
-      correct: evalRes.correct,
+      verifiedCorrect: evalRes.correct,
+      verifiedScore: evalRes.score,
       message: evalRes.correct
         ? `Correct! ${grammarExercise.explanationEn}`
-        : `Expected "${grammarExercise.expectedAnswer}". ${grammarExercise.explanationEn}`,
+        : `${evalRes.diagnosticNote ? `${evalRes.diagnosticNote} ` : ''}Expected "${grammarExercise.expectedAnswer}". ${grammarExercise.explanationEn}`,
     });
+  };
+
+  const handleManualMarkComplete = async () => {
+    // Log activity completion explicitly with verifiedCorrect: null (NEVER awards correct answer!)
+    await recordLearningEvent({
+      kind: 'activity_completion',
+      skill: currentItem.kind === 'reading_listening' ? 'reading' : 'writing',
+      receptiveOrProductive: currentItem.kind === 'reading_listening' ? 'receptive' : 'productive',
+      evidenceType: 'activity_completion',
+      completed: true,
+      verifiedCorrect: null,
+      itemId: currentItem.id,
+      cefr: (currentItem.cefr as 'B1' | 'B2' | 'C1' | 'A2' | 'A1') ?? 'B1',
+      score: 0,
+      correct: false,
+      metadata: {
+        manualCompletionOnly: true,
+      },
+    });
+    await advanceStep({ graded: false });
   };
 
   return (
@@ -214,13 +265,23 @@ export const DailySessionRunner: React.FC = () => {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  const ev = evaluateShortSpanishAnswer(answer, vocabLexeme.clozeAnswer, [
-                    vocabLexeme.lemma,
-                    ...vocabLexeme.acceptedAnswers,
-                  ]);
+                  const typed = answer.trim();
+                  if (!typed) {
+                    setStepFeedback({
+                      verifiedCorrect: null,
+                      message: `Revealed (self-rated only): ${vocabLexeme.lemma} — ${vocabLexeme.english}. Example: "${vocabLexeme.exampleEs}"`,
+                    });
+                    return;
+                  }
+                  const ev = gradeExerciseAnswer(typed, {
+                    strategy: 'exact_lexical',
+                    expectedAnswer: vocabLexeme.clozeAnswer,
+                    acceptedAnswers: [vocabLexeme.lemma, ...vocabLexeme.acceptedAnswers],
+                  });
                   setStepFeedback({
-                    correct: ev.correct,
-                    message: `${vocabLexeme.lemma} — ${vocabLexeme.english}. Example: "${vocabLexeme.exampleEs}"`,
+                    verifiedCorrect: ev.correct,
+                    verifiedScore: ev.score,
+                    message: `${ev.correct ? 'Verified accurate!' : ev.diagnosticNote || 'Missed.'} ${vocabLexeme.lemma} — ${vocabLexeme.english}. Example: "${vocabLexeme.exampleEs}"`,
                   });
                 }}
                 className="space-y-3"
@@ -230,11 +291,11 @@ export const DailySessionRunner: React.FC = () => {
                   type="text"
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
-                  placeholder="Type your recall attempt (or reveal directly)..."
+                  placeholder="Type your recall attempt (leave blank to reveal as self-rated only)..."
                   className="retoma-input w-full"
                 />
                 <button type="submit" className="retoma-btn-primary px-5 py-2.5 text-sm">
-                  Check & Reveal
+                  {answer.trim() ? 'Verify & Reveal' : 'Reveal (Self-Rate Only)'}
                 </button>
               </form>
             ) : (
@@ -292,14 +353,19 @@ export const DailySessionRunner: React.FC = () => {
               <div className="space-y-3">
                 <div
                   className={`p-3.5 rounded-xl text-sm ${
-                    stepFeedback.correct ? 'bg-[var(--accent-soft)]' : 'bg-[var(--warn-soft)]'
+                    stepFeedback.verifiedCorrect ? 'bg-[var(--accent-soft)]' : 'bg-[var(--warn-soft)]'
                   }`}
                 >
                   {stepFeedback.message}
                 </div>
                 <button
                   type="button"
-                  onClick={() => void advanceStep(stepFeedback.correct)}
+                  onClick={() =>
+                    void advanceStep({
+                      graded: true,
+                      verifiedCorrect: Boolean(stepFeedback.verifiedCorrect),
+                    })
+                  }
                   className="retoma-btn-primary px-5 py-2.5 text-sm inline-flex items-center gap-2"
                 >
                   <span>Continue</span>
@@ -320,7 +386,8 @@ export const DailySessionRunner: React.FC = () => {
             </div>
             <h2 className="text-2xl font-semibold">{currentItem.title}</h2>
             <p className="text-sm text-[var(--ink-muted)]">
-              Open this full interactive workspace now, or mark it complete to finish your session log.
+              Open the interactive workspace for verified questions and analysis, or mark this step
+              completed without logging proficiency accuracy.
             </p>
             <div className="flex flex-wrap gap-3">
               <button
@@ -339,11 +406,12 @@ export const DailySessionRunner: React.FC = () => {
                 Open Full Studio
               </button>
               <button
+                id="session-mark-complete-only-btn"
                 type="button"
-                onClick={() => void advanceStep(true)}
+                onClick={() => void handleManualMarkComplete()}
                 className="retoma-btn-secondary px-4 py-2.5 text-sm"
               >
-                Mark Done & Continue
+                Mark Activity Completed (No Accuracy Credit)
               </button>
             </div>
           </div>

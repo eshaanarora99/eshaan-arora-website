@@ -122,6 +122,9 @@ export const ReadingStudioView: React.FC = () => {
       kind: 'reading_comp',
       skill: 'reading',
       receptiveOrProductive: 'receptive',
+      evidenceType: q.kind === 'choice' ? 'verified_response' : 'limited_heuristic',
+      completed: true,
+      verifiedCorrect: q.kind === 'choice' ? correct : null,
       itemId: q.id,
       cefr: activePassage.cefr,
       score,
@@ -155,20 +158,23 @@ export const ReadingStudioView: React.FC = () => {
       activePassage.keySummaryTerms.length > 0
         ? Math.min(1, termHits / Math.min(3, activePassage.keySummaryTerms.length))
         : words >= 12
-          ? 0.9
+          ? 0.85
           : 0.6;
     const score = Number(
-      Math.max(0.2, Math.min(1, coverage * 0.65 + (words >= 15 ? 0.35 : 0.2) - analysis.objectiveErrorCount * 0.15)).toFixed(2),
+      Math.max(0.2, Math.min(0.85, coverage * 0.6 + (words >= 15 ? 0.25 : 0.15) - analysis.objectiveErrorCount * 0.15)).toFixed(2),
     );
 
     await recordLearningEvent({
       kind: summaryMode === 'spoken' ? 'speaking_summary' : 'writing_summary',
       skill: summaryMode === 'spoken' ? 'speaking' : 'writing',
       receptiveOrProductive: 'productive',
+      evidenceType: 'limited_heuristic',
+      completed: words >= 8,
+      verifiedCorrect: null,
       itemId: `summary-${activePassage.id}`,
       cefr: activePassage.cefr,
       score,
-      correct: score >= 0.65,
+      correct: score >= 0.65 && analysis.objectiveErrorCount === 0,
       errorCategories: analysis.issues.map((i) => i.category),
     });
 

@@ -21,12 +21,16 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const OUT_DIR = path.resolve(__dirname, '../public/content');
 
+const ENE_PLACEHOLDER = '\uE001';
+
 function normalizeSpanish(text) {
   return text
     .toLowerCase()
+    .replace(/ñ/g, ENE_PLACEHOLDER)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zñü\s]/g, '')
+    .replace(new RegExp(ENE_PLACEHOLDER, 'g'), 'ñ')
+    .replace(/[^a-zñ\s]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -1210,7 +1214,7 @@ const grammar = [
         promptEs: 'Empecé a estudiar astronomía hace dos años y sigo haciéndolo. → (Reescribe con "llevar")',
         instructionEn: 'Express this ongoing duration using "Llevo dos años...".',
         expectedAnswer: 'Llevo dos años estudiando astronomía.',
-        acceptedAnswers: ['llevo dos años estudiando astronomía', 'llevo dos anos estudiando astronomia'],
+        acceptedAnswers: ['llevo dos años estudiando astronomía'],
         hintEn: 'Llevo + [time] + gerundio (estudiando).',
         explanationEn: 'Llevar + duration + gerund expresses an action started in the past and continuing now.',
       },
@@ -2010,9 +2014,9 @@ const diagnosticItems = [
     instructionEn: 'Write 2–3 natural Spanish sentences (at least 15 words).',
     expectedAnswer: 'Quiero retomar el español porque lo estudié en la universidad y deseo recuperar fluidez para viajar y conversar con naturalidad.',
     acceptedAnswers: [],
-    requiredKeywords: ['español', 'espanol', 'porque', 'para', 'quiero', 'espero', 'gustaria', 'gustaría', 'retomar', 'hablar', 'practicar'],
+    requiredKeywords: ['español', 'porque', 'para', 'quiero', 'espero', 'gustaría', 'retomar', 'hablar', 'practicar'],
     minWords: 14,
-    explanationEn: 'Evaluated on length, coherence markers (porque/para/aunque), and objective Spanish grammar checks.',
+    explanationEn: 'Evaluated on length, lexical diversity, clause cohesion, and targeted Spanish morphosyntax (offline heuristic with optional self-assessment).',
   },
   {
     id: 'diag-write-b2',
@@ -2027,7 +2031,7 @@ const diagnosticItems = [
     acceptedAnswers: [],
     requiredKeywords: ['sin embargo', 'aunque', 'no obstante', 'pero', 'riesgo', 'ventaja', 'trabajo', 'datos', 'errores'],
     minWords: 18,
-    explanationEn: 'Assesses B2 discourse cohesion, contrast connectors, and morphosyntactic accuracy.',
+    explanationEn: 'Evaluated on lexical diversity, contrast cohesion, and targeted morphosyntax (offline heuristic with optional self-assessment).',
   },
 
   // --- OPTIONAL SPOKEN PRODUCTION (Productive, B1/B2) ---
@@ -2042,7 +2046,7 @@ const diagnosticItems = [
     instructionEn: 'Optional spoken task: use the microphone when supported, or type a spoken-style response if audio is unavailable.',
     expectedAnswer: 'Entre semana trabajo en análisis de datos, hago ejercicio por la tarde y me gustaría dedicar quince minutos diarios a practicar español.',
     acceptedAnswers: [],
-    requiredKeywords: ['semana', 'trabajo', 'mañana', 'tarde', 'noche', 'gustaria', 'gustaría', 'suelo', 'siempre', 'dias', 'días'],
+    requiredKeywords: ['semana', 'trabajo', 'mañana', 'tarde', 'noche', 'gustaría', 'suelo', 'siempre', 'días'],
     minWords: 12,
     explanationEn: 'Optional spoken fluency check; raw audio is never stored—only the transient transcript is evaluated.',
   },
@@ -2727,6 +2731,318 @@ function writeJson(filename, data) {
   fs.writeFileSync(fullPath, json, 'utf8');
   return { filename, bytes: Buffer.byteLength(json, 'utf8'), sha256: sha256(json) };
 }
+
+// Auto-attach structured grading specs for every grammar exercise (no bag-of-words overlap)
+const GRAMMAR_GRADING_OVERRIDES = {
+  'gex-conj-1': { gradingStrategy: 'conjugation_target', accentSensitive: true },
+  'gex-conj-2': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['no podremos'],
+    forbiddenTargets: ['podemos'],
+    preservePolarity: true,
+  },
+  'gex-subj-1': { gradingStrategy: 'conjugation_target', accentSensitive: false },
+  'gex-subj-2': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['baje'],
+    forbiddenTargets: ['baja'],
+    preservePolarity: false,
+  },
+  'gex-past-1': {
+    gradingStrategy: 'ordered_multi_blank',
+    expectedBlanks: [['estaba'], ['empezó']],
+    accentSensitive: false,
+  },
+  'gex-past-2': { gradingStrategy: 'conjugation_target', accentSensitive: false },
+  'gex-ser-1': { gradingStrategy: 'conjugation_target', accentSensitive: false },
+  'gex-ser-2': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['estamos agotados'],
+    forbiddenTargets: ['somos agotados'],
+    preservePolarity: false,
+  },
+  'gex-pp-1': { gradingStrategy: 'exact_lexical', accentSensitive: false },
+  'gex-pp-2': { gradingStrategy: 'exact_lexical', accentSensitive: false },
+  'gex-obj-1': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['se lo'],
+    forbiddenTargets: ['lo se', 'le lo'],
+    preservePolarity: false,
+  },
+  'gex-ref-1': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['se me olvidaron'],
+    forbiddenTargets: ['me olvidó', 'me olvido', 'se me olvidó'],
+    preservePolarity: false,
+  },
+  'gex-cond-1': { gradingStrategy: 'conjugation_target', accentSensitive: false },
+  'gex-comp-1': { gradingStrategy: 'conjugation_target', accentSensitive: false },
+  'gex-prep-1': { gradingStrategy: 'exact_lexical', accentSensitive: false },
+  'gex-agr-1': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['el sistema económico', 'área metropolitana'],
+    forbiddenTargets: ['la sistema', 'metropolitano'],
+    preservePolarity: false,
+  },
+  'gex-rel-1': { gradingStrategy: 'exact_lexical', accentSensitive: false },
+  'gex-idio-1': {
+    gradingStrategy: 'sentence_transformation',
+    requiredTargets: ['llevo dos años estudiando'],
+    forbiddenTargets: ['estoy estudiando para'],
+    preservePolarity: false,
+  },
+};
+
+for (const concept of grammar) {
+  for (const ex of concept.exercises) {
+    const override = GRAMMAR_GRADING_OVERRIDES[ex.id];
+    if (override) {
+      Object.assign(ex, override);
+    } else if (!ex.gradingStrategy) {
+      ex.gradingStrategy = ex.kind === 'cloze' ? 'conjugation_target' : 'sentence_transformation';
+    }
+  }
+}
+
+// Deduplicate diagnostic requiredKeywords (preserving ñ) and attach explicit minUniqueWords & gradingStrategy
+for (const item of diagnosticItems) {
+  if (item.options && item.options.length > 0) {
+    item.gradingStrategy = 'exact_choice';
+  } else if (item.skill === 'grammar') {
+    item.gradingStrategy = 'conjugation_target';
+  } else if (item.skill === 'vocab_production') {
+    item.gradingStrategy = 'exact_lexical';
+  }
+  if (Array.isArray(item.requiredKeywords)) {
+    const seen = new Set();
+    item.requiredKeywords = item.requiredKeywords.filter((kw) => {
+      const norm = normalizeSpanish(kw);
+      if (seen.has(norm)) return false;
+      seen.add(norm);
+      return true;
+    });
+  }
+  if (item.skill === 'writing' || item.skill === 'speaking') {
+    item.minUniqueWords = item.cefr === 'B2' ? 14 : 10;
+  }
+}
+
+// Expand benchmark with independently constructed held-out minimal grammatical pairs & abstention cases
+// (Preserving all original 30 benchmark cases unmodified!)
+benchmark.push(
+  // Embedded interrogative "si" (valid) vs counterfactual protasis "si" (error)
+  {
+    id: 'bench-31',
+    promptEn: 'Embedded interrogative "si" with conditional ("whether I could").',
+    learnerInputEs: 'No sé si podría ir mañana.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'ambiguous_abstention',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: 'Embedded yes-no interrogative "no sé si podría" is completely grammatical.',
+  },
+  {
+    id: 'bench-32',
+    promptEn: 'Embedded interrogative after preguntarse ("whether she would come").',
+    learnerInputEs: 'Me pregunto si vendría a la reunión si cambiamos el horario.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: '"Preguntarse si + conditional" is valid indirect interrogative.',
+  },
+  {
+    id: 'bench-33',
+    promptEn: 'Counterfactual protasis with conditional (ungrammatical minimal pair).',
+    learnerInputEs: 'Si podría ir mañana, llevaría el informe impreso.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['conjugation'],
+    referenceNotes: 'Clause-initial counterfactual protasis requires imperfect subjunctive (pudiera/pudiese), not conditional.',
+  },
+  // "depender en" with intervening adverbial PP (valid) vs direct complement (error)
+  {
+    id: 'bench-34',
+    promptEn: 'Depender with intervening adverbial PP ("en gran medida") + "del".',
+    learnerInputEs: 'Depende en gran medida del precio.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'ambiguous_abstention',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: '"En gran medida" is an intervening adverbial modifier; "del precio" supplies the valid governed "de".',
+  },
+  {
+    id: 'bench-35',
+    promptEn: 'Depender with intervening adverbial PP ("en parte") + "de".',
+    learnerInputEs: 'El éxito depende en parte de la infraestructura local.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: '"En parte" legally intervenes before "de la infraestructura".',
+  },
+  // Activity/event subject + "ser cansado" (valid) vs personal subject (error)
+  {
+    id: 'bench-36',
+    promptEn: 'Infinitive subject with "es cansado" (tiring).',
+    learnerInputEs: 'Subir escaleras es cansado.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'ambiguous_abstention',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: 'Standard Spanish (especially LatAm) uses "ser cansado" for tiring activities/events.',
+  },
+  {
+    id: 'bench-37',
+    promptEn: 'Personal 3rd-person pronoun with "es cansado" (minimal pair error).',
+    learnerInputEs: 'Ella es cansada después de correr diez kilómetros.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['objective_grammar'],
+    referenceNotes: 'Explicit human experiencer pronoun ("Ella") takes "está cansada".',
+  },
+  // Noun "poni" (valid) vs overregularized verb "poní" (error)
+  {
+    id: 'bench-38',
+    promptEn: 'Valid Spanish noun "poni" after determiner.',
+    learnerInputEs: 'Mi hija tiene un poni.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'ambiguous_abstention',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: '"El/un poni" is the standard RAE noun for pony — never penalize.',
+  },
+  {
+    id: 'bench-39',
+    promptEn: 'Unaccented "poni" in unambiguous verb position (minimal pair error).',
+    learnerInputEs: 'Yo poni las llaves sobre la mesa.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['conjugation'],
+    referenceNotes: 'In verb slot after "yo", "poni" is an overregularized preterite for "puse".',
+  },
+  // "He echo" in typed text (objective error!) vs voice (transcription_possible)
+  {
+    id: 'bench-40',
+    promptEn: 'Typed text homophone error "He echo la tarea."',
+    learnerInputEs: 'He echo la tarea.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['conjugation'],
+    referenceNotes: 'In typed text, "He echo" is an objective participle error (should be "He hecho").',
+  },
+  {
+    id: 'bench-41',
+    promptEn: 'Typed text correct participle "He hecho la tarea." (minimal pair).',
+    learnerInputEs: 'He hecho la tarea antes de la cena.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: false,
+    expectedCategories: [],
+    referenceNotes: 'Correct irregular past participle "hecho".',
+  },
+  // Determiner-noun gender agreement ("al tienda" error vs "a la tienda" vs "al agua" phonetic exception)
+  {
+    id: 'bench-42',
+    promptEn: 'Masculine contraction "al" before feminine noun "tienda".',
+    learnerInputEs: 'Ayer yo fui al tienda.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['objective_grammar'],
+    referenceNotes: 'Tienda is feminine; must be "a la tienda", never "al tienda".',
+  },
+  {
+    id: 'bench-43',
+    promptEn: 'Valid contraction "al" before stressed initial a- feminine noun ("al agua", "del área").',
+    learnerInputEs: 'El niño saltó al agua fría del área recreativa.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: false,
+    expectedCategories: [],
+    referenceNotes: 'Stressed initial a- feminine nouns (agua, área) legally take "el/al/del" while adjectives stay feminine.',
+  },
+  {
+    id: 'bench-44',
+    promptEn: 'Gender agreement error on stressed initial a- adjective ("el área metropolitano").',
+    learnerInputEs: 'El área metropolitano creció rápidamente.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['objective_grammar'],
+    referenceNotes: 'Área is feminine so the adjective must be "metropolitana".',
+  },
+  // Subject-verb number agreement ("Mis amigos está aquí" error vs PP guard vs collective abstention)
+  {
+    id: 'bench-45',
+    promptEn: 'Plural subject with singular verb ("Mis amigos está aquí").',
+    learnerInputEs: 'Mis amigos está aquí.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['objective_grammar'],
+    referenceNotes: 'Plural subject "Mis amigos" requires plural verb "están".',
+  },
+  {
+    id: 'bench-46',
+    promptEn: 'Valid singular head noun modified by plural PP ("El precio de los alimentos está alto").',
+    learnerInputEs: 'El precio de los alimentos está alto este mes.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'ambiguous_abstention',
+    expectedPenalized: false,
+    expectedCategories: [],
+    expectAbstention: true,
+    referenceNotes: '"Los alimentos" is inside a PP ("de los alimentos"); the head subject "El precio" is singular -> "está" is 100% valid.',
+  },
+  {
+    id: 'bench-47',
+    promptEn: 'Singular non-collective subject with plural verb ("Mi hermano viven aquí").',
+    learnerInputEs: 'Mi hermano viven aquí desde el año pasado.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'held_out_minimal_pair',
+    expectedPenalized: true,
+    expectedCategories: ['objective_grammar'],
+    referenceNotes: 'Singular subject "Mi hermano" requires singular verb "vive".',
+  },
+  {
+    id: 'bench-48',
+    promptEn: 'Collective noun with synesis ("La gente están..." abstention / non-harsh).',
+    learnerInputEs: 'La mayoría de los estudiantes están satisfechos con el curso.',
+    dialect: 'es-419',
+    inputChannel: 'text',
+    stratum: 'ambiguous_abstention',
+    expectedPenalized: false,
+    expectedCategories: [],
+    referenceNotes: 'Partitive collective "la mayoría de los estudiantes" legally permits plural verb agreement in Spanish.',
+  },
+);
 
 validateCurriculum();
 fs.mkdirSync(OUT_DIR, { recursive: true });

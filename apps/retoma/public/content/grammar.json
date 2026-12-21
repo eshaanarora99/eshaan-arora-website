@@ -43,7 +43,9 @@
           "puse"
         ],
         "hintEn": "Strong preterite stem: pus- + -e (no accent).",
-        "explanationEn": "Poner is a u-stem irregular preterite: puse, pusiste, puso, pusimos, pusieron."
+        "explanationEn": "Poner is a u-stem irregular preterite: puse, pusiste, puso, pusimos, pusieron.",
+        "gradingStrategy": "conjugation_target",
+        "accentSensitive": true
       },
       {
         "id": "gex-conj-2",
@@ -58,7 +60,15 @@
           "podremos"
         ],
         "hintEn": "Future stem of poder drops the \"e\": podr-.",
-        "explanationEn": "Poder uses the future/conditional stem podr- → podremos."
+        "explanationEn": "Poder uses the future/conditional stem podr- → podremos.",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "no podremos"
+        ],
+        "forbiddenTargets": [
+          "podemos"
+        ],
+        "preservePolarity": true
       }
     ]
   },
@@ -106,7 +116,9 @@
           "incluya"
         ],
         "hintEn": "Verbs in -uir insert a \"y\": incluyo → incluya.",
-        "explanationEn": "\"Es imprescindible que\" triggers the present subjunctive: incluya."
+        "explanationEn": "\"Es imprescindible que\" triggers the present subjunctive: incluya.",
+        "gradingStrategy": "conjugation_target",
+        "accentSensitive": false
       },
       {
         "id": "gex-subj-2",
@@ -121,7 +133,15 @@
           "baje"
         ],
         "hintEn": "Dudar que expresses doubt → present subjunctive.",
-        "explanationEn": "Doubt triggers subjunctive: bajar → baje."
+        "explanationEn": "Doubt triggers subjunctive: bajar → baje.",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "baje"
+        ],
+        "forbiddenTargets": [
+          "baja"
+        ],
+        "preservePolarity": false
       }
     ]
   },
@@ -167,7 +187,17 @@
           "estaba empezó"
         ],
         "hintEn": "Background condition = imperfect; sudden onset = preterite.",
-        "explanationEn": "Estaba describes the ongoing condition; empezó marks the bounded onset."
+        "explanationEn": "Estaba describes the ongoing condition; empezó marks the bounded onset.",
+        "gradingStrategy": "ordered_multi_blank",
+        "expectedBlanks": [
+          [
+            "estaba"
+          ],
+          [
+            "empezó"
+          ]
+        ],
+        "accentSensitive": false
       },
       {
         "id": "gex-past-2",
@@ -181,7 +211,9 @@
           "supo"
         ],
         "hintEn": "Preterite of saber conveys the moment of realization/finding out.",
-        "explanationEn": "Supo (preterite) means \"found out\", whereas sabía (imperfect) means \"already knew\"."
+        "explanationEn": "Supo (preterite) means \"found out\", whereas sabía (imperfect) means \"already knew\".",
+        "gradingStrategy": "conjugation_target",
+        "accentSensitive": false
       }
     ]
   },
@@ -229,7 +261,9 @@
           "es"
         ],
         "hintEn": "Events (\"take place\") always use ser.",
-        "explanationEn": "Seminario is an event, so its venue takes ser: es."
+        "explanationEn": "Seminario is an event, so its venue takes ser: es.",
+        "gradingStrategy": "conjugation_target",
+        "accentSensitive": false
       },
       {
         "id": "gex-ser-2",
@@ -245,7 +279,15 @@
           "estamos"
         ],
         "hintEn": "Exhaustion is a resultant state → estar.",
-        "explanationEn": "Agotados describes a temporary physical state resulting from travel, requiring estamos."
+        "explanationEn": "Agotados describes a temporary physical state resulting from travel, requiring estamos.",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "estamos agotados"
+        ],
+        "forbiddenTargets": [
+          "somos agotados"
+        ],
+        "preservePolarity": false
       }
     ]
   },
@@ -293,7 +335,9 @@
           "por"
         ],
         "hintEn": "Gratitude expresses motive/exchange.",
-        "explanationEn": "Gracias is always followed by por."
+        "explanationEn": "Gracias is always followed by por.",
+        "gradingStrategy": "exact_lexical",
+        "accentSensitive": false
       },
       {
         "id": "gex-pp-2",
@@ -307,7 +351,9 @@
           "para"
         ],
         "hintEn": "Evaluating against an expected standard uses para.",
-        "explanationEn": "Para + infinitive/noun expresses a benchmark standard (\"considering it is...\")."
+        "explanationEn": "Para + infinitive/noun expresses a benchmark standard (\"considering it is...\").",
+        "gradingStrategy": "exact_lexical",
+        "accentSensitive": false
       }
     ]
   },
@@ -351,7 +397,16 @@
           "se lo envie"
         ],
         "hintEn": "le + lo → se lo.",
-        "explanationEn": "Indirect a Marta (le → se) + direct el contrato (lo) → Se lo envié."
+        "explanationEn": "Indirect a Marta (le → se) + direct el contrato (lo) → Se lo envié.",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "se lo"
+        ],
+        "forbiddenTargets": [
+          "lo se",
+          "le lo"
+        ],
+        "preservePolarity": false
       }
     ]
   },
@@ -394,7 +449,17 @@
           "se me olvidaron"
         ],
         "hintEn": "se + me + plural preterite (olvidaron).",
-        "explanationEn": "The grammatical subject is las llaves (plural), so the verb is olvidaron: Se me olvidaron."
+        "explanationEn": "The grammatical subject is las llaves (plural), so the verb is olvidaron: Se me olvidaron.",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "se me olvidaron"
+        ],
+        "forbiddenTargets": [
+          "me olvidó",
+          "me olvido",
+          "se me olvidó"
+        ],
+        "preservePolarity": false
       }
     ]
   },
@@ -438,7 +503,9 @@
           "tuviese"
         ],
         "hintEn": "Both -ra and -se imperfect subjunctive forms are valid.",
-        "explanationEn": "Type 2 counterfactual si-clauses require imperfect subjunctive: tuviera (or tuviese)."
+        "explanationEn": "Type 2 counterfactual si-clauses require imperfect subjunctive: tuviera (or tuviese).",
+        "gradingStrategy": "conjugation_target",
+        "accentSensitive": false
       }
     ]
   },
@@ -481,7 +548,9 @@
           "escrito"
         ],
         "hintEn": "Irregular participle: escribir → escrito.",
-        "explanationEn": "The past participle of escribir is escrito (invariable with haber)."
+        "explanationEn": "The past participle of escribir is escrito (invariable with haber).",
+        "gradingStrategy": "conjugation_target",
+        "accentSensitive": false
       }
     ]
   },
@@ -524,7 +593,9 @@
           "de"
         ],
         "hintEn": "depender + de.",
-        "explanationEn": "Depender governs the preposition \"de\"."
+        "explanationEn": "Depender governs the preposition \"de\".",
+        "gradingStrategy": "exact_lexical",
+        "accentSensitive": false
       }
     ]
   },
@@ -573,7 +644,17 @@
           "analizamos el sistema económico del área metropolitana"
         ],
         "hintEn": "sistema = masculine; área = feminine.",
-        "explanationEn": "Sistema is masculine (el sistema económico) and área is feminine (área metropolitana)."
+        "explanationEn": "Sistema is masculine (el sistema económico) and área is feminine (área metropolitana).",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "el sistema económico",
+          "área metropolitana"
+        ],
+        "forbiddenTargets": [
+          "la sistema",
+          "metropolitano"
+        ],
+        "preservePolarity": false
       }
     ]
   },
@@ -616,7 +697,9 @@
           "cuya"
         ],
         "hintEn": "Atmósfera is feminine singular → cuya.",
-        "explanationEn": "Cuyo agrees in gender and number with the possessed noun (la atmósfera → cuya)."
+        "explanationEn": "Cuyo agrees in gender and number with the possessed noun (la atmósfera → cuya).",
+        "gradingStrategy": "exact_lexical",
+        "accentSensitive": false
       }
     ]
   },
@@ -656,11 +739,18 @@
         "instructionEn": "Express this ongoing duration using \"Llevo dos años...\".",
         "expectedAnswer": "Llevo dos años estudiando astronomía.",
         "acceptedAnswers": [
-          "llevo dos años estudiando astronomía",
-          "llevo dos anos estudiando astronomia"
+          "llevo dos años estudiando astronomía"
         ],
         "hintEn": "Llevo + [time] + gerundio (estudiando).",
-        "explanationEn": "Llevar + duration + gerund expresses an action started in the past and continuing now."
+        "explanationEn": "Llevar + duration + gerund expresses an action started in the past and continuing now.",
+        "gradingStrategy": "sentence_transformation",
+        "requiredTargets": [
+          "llevo dos años estudiando"
+        ],
+        "forbiddenTargets": [
+          "estoy estudiando para"
+        ],
+        "preservePolarity": false
       }
     ]
   }

@@ -110,8 +110,9 @@ Every meaningful practice item, diagnostic response, FSRS review, reading summar
 
 ### 4.3 Subdirectory & Offline PWA Strategy
 - Vite builds with `base: '/lab/retoma/'` and outputs directly into `../../lab/retoma`.
+- Fonts (`Newsreader`, `Plus Jakarta Sans`, `JetBrains Mono` latin subsets) are bundled locally via `@fontsource/*` with zero external CDN requests.
 - Navigation uses URL hash synchronization (`#/today`, `#/practice`, etc.) so refreshing any deep view on static Vercel hosting loads `/lab/retoma/index.html` with zero server-side rewrite rules needed.
-- `sw.js` registers at `/lab/retoma/sw.js` with scope `/lab/retoma/`, precaching the shell and static JSON curriculum using stale-while-revalidate for content and cache-first for hashed JS/CSS bundles.
+- A Vite build plugin (`retomaOfflinePrecachePlugin`) injects the exact emitted list of hashed JS chunks, CSS bundles, WOFF2 fonts, `index.html`, icons, manifest, and static curriculum JSON files plus a content-derived `CACHE_VERSION` (`retoma-v2-<hash>`) into `lab/retoma/sw.js`. On install, all required assets are precached atomically; on activate, stale `retoma-*` caches are purged cleanly.
 
 ### 4.4 Deterministic Content Generation Pipeline
 `scripts/generate-curriculum.mjs` builds, normalizes, deduplicates, and validates all static JSON curriculum assets under `public/content/` (including cross-reference checks ensuring diagnostic items are disjoint from practice items, all grammar concept IDs resolve, all vocabulary entries have valid lemmas/genders/sentences, and benchmark items have verified reference labels).

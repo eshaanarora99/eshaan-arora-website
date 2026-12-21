@@ -1,5 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource/newsreader/latin-400.css';
+import '@fontsource/newsreader/latin-600.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import App from './App';
 import './index.css';
 
@@ -11,7 +18,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker
       .register(`${normalized}sw.js`, { scope: normalized })
       .catch(() => {
-        // Non-fatal: app remains fully functional with IndexedDB even if SW is blocked
+        // Non-fatal: app remains functional with IndexedDB even if SW is blocked
       });
   });
 }

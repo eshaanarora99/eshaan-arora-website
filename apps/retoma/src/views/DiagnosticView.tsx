@@ -23,6 +23,13 @@ import {
   type RecognitionHandle,
 } from '../speech/speechService';
 
+const SELF_ASSESSMENT_OPTIONS: Array<{ value: 1 | 2 | 3 | 4; label: string }> = [
+  { value: 1, label: '1 · Struggled to express the idea' },
+  { value: 2, label: '2 · Basic idea with noticeable gaps' },
+  { value: 3, label: '3 · Clear response with minor slips' },
+  { value: 4, label: '4 · Fluent, accurate, and natural' },
+];
+
 export const DiagnosticView: React.FC = () => {
   const {
     repo,
@@ -47,6 +54,8 @@ export const DiagnosticView: React.FC = () => {
   const [activeRun, setActiveRun] = useState<DiagnosticRunRecord | null>(existingOpenRun);
   const [includeSpeaking, setIncludeSpeaking] = useState(true);
   const [answer, setAnswer] = useState('');
+  const [selfAssessment, setSelfAssessment] = useState<1 | 2 | 3 | 4 | undefined>(undefined);
+  const [audioPlayedCount, setAudioPlayedCount] = useState(0);
   const [showTranscriptFallback, setShowTranscriptFallback] = useState(false);
   const [lastFeedback, setLastFeedback] = useState<{ correct: boolean; text: string } | null>(null);
   const [isListeningMic, setIsListeningMic] = useState(false);
@@ -62,6 +71,17 @@ export const DiagnosticView: React.FC = () => {
       : null;
 
   const totalTargetItems = includeSpeaking ? 12 : 11;
+  const isListeningItem = Boolean(currentItem?.audioTextEs);
+  const listeningUnlocked = !isListeningItem || audioPlayedCount > 0 || showTranscriptFallback;
+
+  const resetItemUi = () => {
+    setAnswer('');
+    setSelfAssessment(undefined);
+    setAudioPlayedCount(0);
+    setShowTranscriptFallback(false);
+    setSpeechNotice(null);
+    itemStartRef.current = Date.now();
+  };
 
   const handleStartOrResume = async () => {
     if (existingOpenRun) {
@@ -73,7 +93,7 @@ export const DiagnosticView: React.FC = () => {
       await repo.putDiagnosticRun(resumed);
       setActiveRun(resumed);
       setLastFeedback(null);
-      itemStartRef.current = Date.now();
+      resetItemUi();
       await refreshAll();
       return;
     }
@@ -82,8 +102,7 @@ export const DiagnosticView: React.FC = () => {
     await repo.putDiagnosticRun(fresh);
     setActiveRun(fresh);
     setLastFeedback(null);
-    setAnswer('');
-    itemStartRef.current = Date.now();
+    resetItemUi();
     await refreshAll();
   };
 
@@ -92,8 +111,7 @@ export const DiagnosticView: React.FC = () => {
     await repo.putDiagnosticRun(fresh);
     setActiveRun(fresh);
     setLastFeedback(null);
-    setAnswer('');
-    itemStartRef.current = Date.now();
+    resetItemUi();
     await refreshAll();
   };
 
@@ -109,8 +127,23 @@ export const DiagnosticView: React.FC = () => {
     await refreshAll();
   };
 
+  const handlePlayAudio = (rate: number) => {
+    if (!currentItem?.audioTextEs) return;
+    const started = speakSpanish(currentItem.audioTextEs, {
+      dialect: profile.dialect,
+      rate,
+      onError: (msg) => setSpeechNotice(msg),
+    });
+    if (started) {
+      setAudioPlayedCount((c) => c + 1);
+    } else {
+      setSpeechNotice('Browser speech synthesis unavailable — use transcript fallback below.');
+    }
+  };
+
   const handleSubmitAnswer = async (overrideAnswer?: string) => {
     if (!activeRun || !currentItem) return;
+    if (isListeningItem && !listeningUnlocked) return;
     const finalAnswer = (overrideAnswer ?? answer).trim();
     if (!finalAnswer) return;
 
@@ -120,6 +153,11 @@ export const DiagnosticView: React.FC = () => {
       currentItem,
       finalAnswer,
       latencyMs,
+      new Date(),
+      {
+        transcriptUsed: isListeningItem && showTranscriptFallback,
+        selfAssessment,
+      },
     );
 
     await repo.appendEvent(event);
@@ -146,10 +184,7 @@ export const DiagnosticView: React.FC = () => {
     }
 
     setLastFeedback({ correct: event.correct, text: feedbackEn });
-    setAnswer('');
-    setShowTranscriptFallback(false);
-    setSpeechNotice(null);
-    itemStartRef.current = Date.now();
+    resetItemUi();
     await refreshAll();
   };
 
@@ -207,7 +242,7 @@ export const DiagnosticView: React.FC = () => {
         <section className="retoma-card p-6 space-y-5">
           <div>
             <p className="text-xs font-stat uppercase tracking-wider text-[var(--accent)]">
-              Adaptive Assessment · Strictly Disjoint Item Bank
+              Bayesian Rasch Adaptive Assessment · Disjoint Item Bank
             </p>
             <h1 className="text-3xl font-semibold mt-1">
               {activeRun?.status === 'paused'
@@ -215,10 +250,10 @@ export const DiagnosticView: React.FC = () => {
                 : 'Adaptive Spanish Diagnostic'}
             </h1>
             <p className="text-sm text-[var(--ink-muted)] mt-2 max-w-2xl">
-              Begins centered at CEFR B1 and adapts difficulty step-by-step across reading,
-              listening, vocabulary recognition, unaided vocabulary production, grammar, writing,
-              and optional speech. Diagnostic items never appear in ordinary practice drills so
-              future reassessments remain uncontaminated.
+              Starts centered at B1 (prior θ=0, SD=1.15) and selects items maximizing Fisher
+              information across reading, audio-required listening, vocabulary recognition, unaided
+              recall, grammar, writing, and optional speech. Uses provisional, uncalibrated CEFR
+              thresholds and reports posterior uncertainty.
             </p>
           </div>
 
@@ -269,14 +304,17 @@ export const DiagnosticView: React.FC = () => {
               {currentItem.skill.replace('_', ' ').toUpperCase()} ({currentItem.receptiveOrProductive})
             </span>
             <span>
-              Target Level: {currentItem.cefr} · Est. θ = {activeRun.currentTheta.toFixed(2)}
+              Provisional {currentItem.cefr} (b={currentItem.difficulty.toFixed(1)}) · Posterior θ=
+              {activeRun.currentTheta.toFixed(2)} ±{(activeRun.currentPosteriorSd ?? 1.15).toFixed(2)}
             </span>
           </div>
 
           <div className="w-full h-1.5 bg-[var(--surface-subtle)] rounded-full overflow-hidden">
             <div
               className="h-full bg-[var(--accent)] transition-all"
-              style={{ width: `${Math.min(100, (activeRun.responses.length / totalTargetItems) * 100)}%` }}
+              style={{
+                width: `${Math.min(100, (activeRun.responses.length / totalTargetItems) * 100)}%`,
+              }}
             />
           </div>
 
@@ -287,43 +325,45 @@ export const DiagnosticView: React.FC = () => {
               <div className="retoma-subtle p-4 space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
+                    id="diag-play-audio-btn"
                     type="button"
-                    onClick={() =>
-                      speakSpanish(currentItem.audioTextEs!, {
-                        dialect: profile.dialect,
-                        rate: 0.95,
-                        onError: (msg) => setSpeechNotice(msg),
-                      })
-                    }
+                    onClick={() => handlePlayAudio(0.95)}
                     className="retoma-btn-primary px-4 py-2 text-sm inline-flex items-center gap-2"
                   >
                     <Volume2 className="w-4 h-4" />
-                    <span>Play Audio (1.0×)</span>
+                    <span>
+                      {audioPlayedCount > 0 ? `Replay Audio (${audioPlayedCount}×)` : 'Play Audio (Required)'}
+                    </span>
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      speakSpanish(currentItem.audioTextEs!, {
-                        dialect: profile.dialect,
-                        rate: 0.78,
-                        onError: (msg) => setSpeechNotice(msg),
-                      })
-                    }
+                    onClick={() => handlePlayAudio(0.78)}
                     className="retoma-btn-secondary px-3.5 py-2 text-sm"
                   >
-                    Play Slower (0.8×)
+                    Play Slower (0.78×)
                   </button>
                   <button
+                    id="diag-transcript-fallback-btn"
                     type="button"
                     onClick={() => setShowTranscriptFallback((v) => !v)}
                     className="text-xs text-[var(--accent)] hover:underline px-2 min-h-[36px] cursor-pointer"
                   >
-                    {showTranscriptFallback ? 'Hide transcript' : 'Audio unavailable? Show transcript'}
+                    {showTranscriptFallback
+                      ? 'Hide transcript'
+                      : 'Audio unavailable? Show transcript (limited weight)'}
                   </button>
                 </div>
+                {!listeningUnlocked && (
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    Play the Spanish audio above to unlock the listening answer choices.
+                  </p>
+                )}
                 {showTranscriptFallback && (
                   <p className="font-editorial text-base italic border-t border-[var(--border)] pt-2">
-                    «{currentItem.audioTextEs}»
+                    «{currentItem.audioTextEs}»{' '}
+                    <span className="not-italic text-xs text-[var(--warn)] block mt-1">
+                      Transcript fallback active: response will be recorded with reduced listening weight.
+                    </span>
                   </p>
                 )}
               </div>
@@ -341,8 +381,9 @@ export const DiagnosticView: React.FC = () => {
                   key={opt}
                   id={`diag-option-${i}`}
                   type="button"
+                  disabled={!listeningUnlocked}
                   onClick={() => void handleSubmitAnswer(opt)}
-                  className="w-full text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50 text-sm sm:text-base cursor-pointer min-h-[48px]"
+                  className="w-full text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50 text-sm sm:text-base cursor-pointer min-h-[48px] disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   {opt}
                 </button>
@@ -357,21 +398,47 @@ export const DiagnosticView: React.FC = () => {
               className="space-y-3"
             >
               {currentItem.skill === 'writing' || currentItem.skill === 'speaking' ? (
-                <textarea
-                  id="diagnostic-text-input"
-                  rows={3}
-                  value={answer}
-                  onChange={(e) => setAnswer(e.target.value)}
-                  placeholder="Escribe tu respuesta en español..."
-                  className="retoma-input w-full text-base"
-                />
+                <>
+                  <textarea
+                    id="diagnostic-text-input"
+                    rows={3}
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    placeholder="Escribe 2–3 oraciones completas y variadas en español..."
+                    className="retoma-input w-full text-base"
+                  />
+                  <div className="retoma-subtle p-3.5 space-y-2">
+                    <div className="text-xs text-[var(--ink-muted)]">
+                      <strong>Offline self-assessment (optional):</strong> Because offline rules
+                      cannot fully judge semantic adequacy, rate how naturally you expressed your
+                      meaning:
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {SELF_ASSESSMENT_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setSelfAssessment(opt.value)}
+                          aria-pressed={selfAssessment === opt.value}
+                          className={`text-left px-3 py-2 rounded-lg text-xs border cursor-pointer min-h-[38px] ${
+                            selfAssessment === opt.value
+                              ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] font-semibold'
+                              : 'bg-[var(--surface)] border-[var(--border)] text-[var(--ink-muted)]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
               ) : (
                 <input
                   id="diagnostic-short-input"
                   type="text"
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
-                  placeholder="Type your Spanish answer..."
+                  placeholder="Type your Spanish answer (ñ is distinct from n)..."
                   className="retoma-input w-full text-base"
                   autoComplete="off"
                 />
@@ -432,8 +499,8 @@ export const DiagnosticView: React.FC = () => {
               </div>
               <h2 className="text-2xl font-semibold mt-1">Skill-Specific Baseline Estimates</h2>
               <p className="text-xs text-[var(--ink-muted)] mt-1">
-                Informal diagnostic indicator only (total learner events: {events.length}). Retoma
-                does not grant formal CEFR certification.
+                Bayesian Rasch EAP estimates using provisional, uncalibrated CEFR thresholds (total
+                learner events: {events.length}). Retoma does not grant formal CEFR certification.
               </p>
             </div>
             <button
@@ -450,8 +517,9 @@ export const DiagnosticView: React.FC = () => {
             return (
               <div className="retoma-subtle p-4 text-sm space-y-1">
                 <div className="font-semibold">
-                  Receptive ({summary.receptiveCefr}, n={summary.receptiveN}) vs. Productive (
-                  {summary.productiveCefr}, n={summary.productiveN})
+                  Receptive ({summary.receptiveN > 0 ? summary.receptiveCefr : '—'}, n=
+                  {summary.receptiveN}) vs. Productive (
+                  {summary.productiveN > 0 ? summary.productiveCefr : '—'}, n={summary.productiveN})
                 </div>
                 <p className="text-[var(--ink-muted)]">{summary.gapNote}</p>
               </div>
@@ -470,9 +538,11 @@ export const DiagnosticView: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs font-stat text-[var(--ink-muted)]">
-                  <span>{est.receptiveOrProductive}</span>
                   <span>
-                    n={est.sampleSize} · SE ±{est.standardError} · {est.confidence} confidence
+                    θ={est.theta.toFixed(2)} (95% CI [{est.ciLow}, {est.ciHigh}])
+                  </span>
+                  <span>
+                    v={est.verifiedSampleSize} · lim={est.limitedSampleSize} · {est.confidence}
                   </span>
                 </div>
                 <p className="text-xs text-[var(--ink-muted)] leading-relaxed">

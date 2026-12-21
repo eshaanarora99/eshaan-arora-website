@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
-  test('Desktop journey: diagnostic pause/resume, FSRS vocab, grammar, reading, conversation, rust recovery & analytics', async ({
+test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', () => {
+  test('Desktop journey: diagnostic pause/resume, 4-facet vocab, strategy grammar, reading, conversation, rust recovery & Rasch analytics', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -14,7 +14,9 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     await page.goto('/lab/retoma/');
 
     // 1. Today shell & adaptive session composer
-    await expect(page.getByRole('heading', { name: /Pick up where your fluency left off/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /Pick up where your fluency left off/i }),
+    ).toBeVisible();
     await expect(page.getByText(/Why this plan:/i)).toBeVisible();
 
     // Theme toggle works and persists data-theme
@@ -29,6 +31,8 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     await expect(page.getByText(/Item 1 of/i)).toBeVisible();
     await page.locator('#diag-option-1').click();
     await expect(page.getByText(/Item 2 of/i)).toBeVisible();
+    // Item 2 is listening — options must be disabled until audio played or fallback toggled
+    await expect(page.locator('#diag-option-0')).toBeDisabled();
     await page.locator('#diagnostic-pause-btn').click();
     await expect(page.getByText(/Diagnostic Paused/i)).toBeVisible();
 
@@ -37,16 +41,19 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     await page.locator('#nav-desktop-today').click();
     await expect(page.getByText(/Paused Diagnostic \(1 items answered\)/i)).toBeVisible();
 
-    // 3. FSRS Vocabulary Review
+    // 3. FSRS Vocabulary Review (verified check vs self-rated)
     await page.locator('#nav-desktop-practice').click();
     await page.locator('#practice-module-vocab_review').click();
     await page.locator('#vocab-reveal-btn').click();
     await page.locator('#fsrs-rate-3').click();
     await expect(page.getByText(/Session reviewed: 1/i)).toBeVisible();
 
-    // 4. Grammar Laboratory drill
+    // 4. Grammar Laboratory drill (rejects wrong form, accepts right form)
     await page.locator('#nav-desktop-practice').click();
     await page.locator('#practice-module-grammar_lab').click();
+    await page.locator('#grammar-drill-input-gex-conj-1').fill('poní');
+    await page.locator('#grammar-drill-submit-gex-conj-1').click();
+    await expect(page.getByText(/Expected "puse"/i)).toBeVisible();
     await page.locator('#grammar-drill-input-gex-conj-1').fill('puse');
     await page.locator('#grammar-drill-submit-gex-conj-1').click();
     await expect(page.getByText(/Correct\./i)).toBeVisible();
@@ -59,9 +66,11 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     await page.locator('#extract-vocab-fsrs-btn').click();
     await expect(page.getByText(/FSRS/i).first()).toBeVisible();
 
-    // 6. Offline Conversation Tutor (error detection + non-penalized regional check + summary)
+    // 6. Offline Conversation Tutor (error detection + non-penalized regional check + abstention)
     await page.locator('#nav-desktop-conversation').click();
-    await page.locator('#conversation-input').fill('Muchas gracias para tu ayuda, aunque vos sabés que reviso los datos.');
+    await page
+      .locator('#conversation-input')
+      .fill('No sé si podría ir mañana, pero gracias para tu ayuda y vos sabés que reviso los datos.');
     await page.locator('#conversation-send-btn').click();
     await expect(page.getByText(/preposition/i)).toBeVisible();
     await expect(page.getByText(/regional variation · no penalty/i)).toBeVisible();
@@ -76,9 +85,10 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     await page.locator('#lib-add-submit').click();
     await expect(page.getByText(/Added "paradoja"/i)).toBeVisible();
 
-    // 8. Progress analytics + Rust Recovery simulation
+    // 8. Progress Bayesian Rasch analytics + Rust Recovery simulation
     await page.locator('#nav-desktop-progress').click();
-    await expect(page.getByText(/Skill-Specific Proficiency Estimates/i)).toBeVisible();
+    await expect(page.getByText(/Bayesian Rasch/i)).toBeVisible();
+    await expect(page.getByText(/Verified \/ Lim\./i)).toBeVisible();
     await expect(page.getByText(/Persistent Error History/i)).toBeVisible();
     await page.locator('#simulate-inactivity-btn').click();
     await expect(page.locator('#rust-recovery-banner')).toBeVisible();
@@ -103,14 +113,7 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     await expect(page.locator('#nav-mobile-library')).toBeVisible();
     await expect(page.locator('#nav-mobile-progress')).toBeVisible();
 
-    // Check no horizontal overflow on mobile
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(overflow).toBe(false);
-
-    // Navigate all 5 mobile tabs cleanly
-    for (const tab of ['practice', 'conversation', 'library', 'progress', 'today']) {
+    for (const tab of ['today', 'practice', 'conversation', 'library', 'progress']) {
       await page.locator(`#nav-mobile-${tab}`).click();
       const tabOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -119,5 +122,91 @@ test.describe('Retoma Desktop & Mobile User Journeys (/lab/retoma/)', () => {
     }
 
     expect(errors).toEqual([]);
+  });
+
+  test('Offline PWA deployment: precaches JS/CSS/fonts/JSON, survives offline reload, cold restart, cache upgrade, and preserves IndexedDB', async ({
+    context,
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    // 0. Seed a stale legacy cache BEFORE loading the app so SW activate cleans it up (cache upgrade test!)
+    await page.goto('/lab/retoma/icon.svg');
+    await page.evaluate(async () => {
+      await caches.open('retoma-v0-stale-legacy');
+    });
+
+    await page.goto('/lab/retoma/', { waitUntil: 'networkidle' });
+
+    // 1. Wait for SW install & activation, confirm stale cache was purged and all runtime assets are precached
+    const swState = await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.ready;
+      const keys = await caches.keys();
+      const activeKey = keys.find((k) => k.startsWith('retoma-v2-'));
+      let cachedUrls: string[] = [];
+      if (activeKey) {
+        const cache = await caches.open(activeKey);
+        const reqs = await cache.keys();
+        cachedUrls = reqs.map((r) => new URL(r.url).pathname);
+      }
+      return {
+        hasActiveSw: Boolean(reg.active),
+        stalePurged: !keys.includes('retoma-v0-stale-legacy'),
+        activeKey,
+        cachedCount: cachedUrls.length,
+        hasJs: cachedUrls.some((u) => u.endsWith('.js')),
+        hasCss: cachedUrls.some((u) => u.endsWith('.css')),
+        hasFonts: cachedUrls.some((u) => u.endsWith('.woff2')),
+        hasVocabJson: cachedUrls.some((u) => u.endsWith('/content/vocabulary.json')),
+      };
+    });
+
+    expect(swState.hasActiveSw).toBe(true);
+    expect(swState.stalePurged).toBe(true);
+    expect(swState.activeKey).toMatch(/^retoma-v2-/);
+    expect(swState.hasJs).toBe(true);
+    expect(swState.hasCss).toBe(true);
+    expect(swState.hasFonts).toBe(true);
+    expect(swState.hasVocabJson).toBe(true);
+
+    // 2. Save real learner state in IndexedDB before going offline
+    await page.locator('#nav-desktop-library').click();
+    await page.locator('#lib-add-lemma').fill('espejismo');
+    await page.locator('#lib-add-english').fill('mirage');
+    await page.locator('#lib-add-example').fill('El espejismo desapareció al acercarnos a la carretera.');
+    await page.locator('#lib-add-submit').click();
+    await expect(page.getByText(/Added "espejismo"/i)).toBeVisible();
+
+    // 3. Switch ENTIRE browser context offline
+    await context.setOffline(true);
+
+    // 4. Offline reload on the same page
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.getByText(/Offline ready/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'espejismo' })).toBeVisible();
+
+    // 5. Cold restart: open a brand-new tab while STILL offline!
+    const coldPage = await context.newPage();
+    const coldErrors: string[] = [];
+    const failedAssetUrls: string[] = [];
+    coldPage.on('pageerror', (err) => coldErrors.push(err.message));
+    coldPage.on('requestfailed', (req) => failedAssetUrls.push(req.url()));
+
+    await coldPage.goto('/lab/retoma/', { waitUntil: 'networkidle' });
+    await expect(
+      coldPage.getByRole('heading', { name: /Pick up where your fluency left off/i }),
+    ).toBeVisible();
+
+    // Verify IndexedDB learner state survived cold offline restart
+    await coldPage.locator('#nav-desktop-library').click();
+    await expect(coldPage.getByRole('heading', { name: 'espejismo' })).toBeVisible();
+
+    expect(failedAssetUrls).toEqual([]);
+    expect(coldErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+
+    await coldPage.close();
+    await context.setOffline(false);
   });
 });

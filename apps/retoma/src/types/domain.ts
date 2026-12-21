@@ -74,6 +74,30 @@ export type ContentProvenance =
 
 export type AIProviderKind = 'disabled' | 'ollama' | 'openai' | 'gemini' | 'custom';
 
+export type GradingStrategy =
+  | 'exact_choice'
+  | 'exact_lexical'
+  | 'conjugation_target'
+  | 'ordered_multi_blank'
+  | 'sentence_transformation';
+
+export type LearningEvidenceType =
+  | 'verified_response'
+  | 'self_rated_fsrs'
+  | 'limited_heuristic'
+  | 'activity_completion';
+
+export interface GradingSpec {
+  strategy: GradingStrategy;
+  expectedAnswer: string;
+  acceptedAnswers?: string[];
+  expectedBlanks?: string[][]; // Each blank slot lists explicit accepted strings in order
+  requiredTargets?: string[]; // Exact contiguous Spanish substrings/phrases that MUST appear
+  forbiddenTargets?: string[]; // Known incorrect targets that MUST trigger rejection
+  preservePolarity?: boolean; // Whether negation presence/absence must match target
+  accentSensitive?: boolean; // Whether missing diacritics reduce correctness (contrastive tenses)
+}
+
 export interface AIProviderSettings {
   provider: AIProviderKind;
   endpointUrl: string;
@@ -97,7 +121,7 @@ export interface LearnerProfile {
   theme: 'light' | 'dark' | 'system';
   diagnosticCompletedAt?: string;
   lastActiveAt: string;
-  simulatedDaysInactive?: number; // Allows learner/tests to test Rust Recovery safely
+  simulatedDaysInactive?: number;
   aiSettings: AIProviderSettings;
   createdAt: string;
   updatedAt: string;
@@ -129,10 +153,16 @@ export interface GrammarExercise {
   conceptId: string;
   cefr: CefrLevel;
   kind: 'transformation' | 'cloze' | 'error_fix' | 'free_response';
+  gradingStrategy: GradingStrategy;
   promptEs: string;
   instructionEn: string;
   expectedAnswer: string;
   acceptedAnswers: string[];
+  expectedBlanks?: string[][];
+  requiredTargets?: string[];
+  forbiddenTargets?: string[];
+  preservePolarity?: boolean;
+  accentSensitive?: boolean;
   hintEn: string;
   explanationEn: string;
   targetKeywords?: string[];
@@ -201,7 +231,8 @@ export interface DiagnosticItem {
   skill: SkillDomain;
   receptiveOrProductive: 'receptive' | 'productive';
   cefr: CefrLevel;
-  difficulty: number; // -2.0 (A1) to +2.0 (C1), 0.0 = B1
+  difficulty: number; // Provisional Rasch difficulty parameter b_i (-2.0 to +2.0; 0.0 = B1)
+  gradingStrategy?: GradingStrategy;
   promptEs: string;
   instructionEn: string;
   audioTextEs?: string;
@@ -210,6 +241,7 @@ export interface DiagnosticItem {
   acceptedAnswers: string[];
   requiredKeywords?: string[];
   minWords?: number;
+  minUniqueWords?: number;
   conceptId?: string;
   explanationEn: string;
 }
@@ -249,9 +281,12 @@ export interface BenchmarkCase {
     | 'valid_alternative'
     | 'regional_variation'
     | 'common_error'
-    | 'transcription_slip';
+    | 'transcription_slip'
+    | 'held_out_minimal_pair'
+    | 'ambiguous_abstention';
   expectedPenalized: boolean;
   expectedCategories: ErrorCategory[];
+  expectAbstention?: boolean;
   referenceNotes: string;
 }
 
@@ -281,17 +316,23 @@ export interface LearningEvent {
     | 'writing_summary'
     | 'speaking_summary'
     | 'conversation_turn'
-    | 'recalibration';
+    | 'recalibration'
+    | 'activity_completion';
   skill: SkillDomain;
   receptiveOrProductive: 'receptive' | 'productive';
+  evidenceType?: LearningEvidenceType; // Defaults cleanly for legacy Phase 1 events
+  completed?: boolean;
+  verifiedCorrect?: boolean | null; // null when self-rated, completion-only, or unverified offline
   itemId: string;
   conceptId?: string;
   lexemeId?: string;
   cefr: CefrLevel;
+  difficulty?: number; // Explicit provisional Rasch b_i when known
   score: number; // 0..1
   correct: boolean;
   latencyMs?: number;
   fsrsRating?: 1 | 2 | 3 | 4;
+  selfAssessment?: 1 | 2 | 3 | 4; // Optional learner self-check on open-ended offline tasks
   errorCategories?: ErrorCategory[];
   isAssessmentItem?: boolean;
   sessionId?: string;
@@ -359,7 +400,8 @@ export interface PracticeSessionRecord {
   energy: EnergyMode;
   mode: 'daily_adaptive' | 'recovery' | 'vocab' | 'grammar' | 'reading' | 'conversation';
   itemsCompleted: number;
-  accuracy: number;
+  gradedItemsCompleted?: number;
+  accuracy: number | null; // null if session only contained ungraded completions
   selectionReasons: string[];
 }
 
@@ -372,6 +414,10 @@ export interface DiagnosticResponseRecord {
   userAnswer: string;
   score: number;
   correct: boolean;
+  taskCompleted: boolean;
+  evidenceType: LearningEvidenceType;
+  selfAssessment?: 1 | 2 | 3 | 4;
+  transcriptUsed?: boolean;
   latencyMs: number;
   answeredAt: string;
 }
@@ -379,11 +425,15 @@ export interface DiagnosticResponseRecord {
 export interface SkillEstimate {
   skill: SkillDomain;
   receptiveOrProductive: 'receptive' | 'productive';
-  theta: number; // -2.0 to +2.0
+  theta: number; // Bayesian Rasch EAP posterior mean
   cefrBand: CefrLevel;
-  scorePct: number; // 0..100
+  scorePct: number; // 0..100 mapped from posterior mean
   sampleSize: number;
-  standardError: number;
+  verifiedSampleSize: number;
+  limitedSampleSize: number;
+  standardError: number; // Posterior SD (reflects Fisher information + prior)
+  ciLow: number; // 95% credible interval lower bound (logits)
+  ciHigh: number; // 95% credible interval upper bound (logits)
   confidence: 'insufficient' | 'low' | 'moderate' | 'high';
   evidenceSummary: string;
 }
@@ -397,6 +447,7 @@ export interface DiagnosticRunRecord {
   updatedAt: string;
   completedAt?: string;
   currentTheta: number;
+  currentPosteriorSd?: number;
   responses: DiagnosticResponseRecord[];
   skillEstimates?: SkillEstimate[];
 }
@@ -408,6 +459,12 @@ export interface FeedbackIssue {
   suggestion?: string;
   explanationEn: string;
   conceptId?: string;
+}
+
+export interface AbstainedRuleNote {
+  ruleId: string;
+  span: string;
+  reasonEn: string;
 }
 
 export interface ConversationMessage {
