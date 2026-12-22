@@ -1,0 +1,2448 @@
+[
+  {
+    "id": "bench-01",
+    "promptEn": "State that you want to make the most of the morning.",
+    "learnerInputEs": "Quiero aprovechar la mañana para leer un artículo sobre economía.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Completely natural standard Latin American Spanish."
+  },
+  {
+    "id": "bench-02",
+    "promptEn": "Use subjunctive after esperar que.",
+    "learnerInputEs": "Espero que tengas tiempo para revisar los datos mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct subjunctive conjugation (tengas) and preposition (para)."
+  },
+  {
+    "id": "bench-03",
+    "promptEn": "Describe an event location with ser.",
+    "learnerInputEs": "La conferencia es en el auditorio principal del museo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct event copula (es)."
+  },
+  {
+    "id": "bench-04",
+    "promptEn": "Thank someone for their help.",
+    "learnerInputEs": "Muchas gracias por tu ayuda con el análisis financiero.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct use of gracias por."
+  },
+  {
+    "id": "bench-05",
+    "promptEn": "Use Greek -ma masculine noun with agreement.",
+    "learnerInputEs": "Encontramos un problema técnico en el sistema de datos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct masculine agreement on problema and sistema."
+  },
+  {
+    "id": "bench-06",
+    "promptEn": "Use Type 2 conditional correctly.",
+    "learnerInputEs": "Si tuviera más tiempo libre, leería más novelas en español.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate imperfect subjunctive + conditional."
+  },
+  {
+    "id": "bench-07",
+    "promptEn": "Use -se imperfect subjunctive alternative.",
+    "learnerInputEs": "Si tuviese más tiempo libre, leería más novelas en español.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "-se imperfect subjunctive (tuviese) is 100% grammatically equivalent to tuviera."
+  },
+  {
+    "id": "bench-08",
+    "promptEn": "Pronoun attachment to infinitive instead of proclisis.",
+    "learnerInputEs": "Voy a explicártelo con calma después de la reunión.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Both \"Te lo voy a explicar\" and \"Voy a explicártelo\" are fully valid."
+  },
+  {
+    "id": "bench-09",
+    "promptEn": "Valid synonym choice for \"however\".",
+    "learnerInputEs": "El costo inicial es alto; no obstante, vale la pena a largo plazo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "\"No obstante\" is a valid formal alternative to \"sin embargo\"."
+  },
+  {
+    "id": "bench-10",
+    "promptEn": "Omission of subject pronoun (pro-drop).",
+    "learnerInputEs": "Fuimos al mercado temprano y compramos café fresco.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Subject pronoun omission is natural and preferred in Spanish."
+  },
+  {
+    "id": "bench-11",
+    "promptEn": "Rioplatense voseo in conversation.",
+    "learnerInputEs": "Che, ¿vos sabés si el tren sale a horario hoy?",
+    "dialect": "es-AR",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Rioplatense voseo (vos sabés) is completely valid and must not be penalized."
+  },
+  {
+    "id": "bench-12",
+    "promptEn": "Peninsular Spanish vosotros and coche.",
+    "learnerInputEs": "¿Vosotros habláis español en casa o usáis el coche para ir al trabajo?",
+    "dialect": "es-ES",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Peninsular vosotros forms and \"coche\" are valid regional Spanish."
+  },
+  {
+    "id": "bench-13",
+    "promptEn": "Mexican lexical usage (ahorita, renta, computadora).",
+    "learnerInputEs": "Ahorita reviso el contrato de renta en mi computadora.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Mexican Spanish vocabulary (ahorita, renta, computadora) is completely valid."
+  },
+  {
+    "id": "bench-14",
+    "promptEn": "Colombian usage (arriendo, chévere).",
+    "learnerInputEs": "El apartamento está muy chévere y el arriendo es razonable.",
+    "dialect": "es-CO",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Colombian lexical variants (chévere, arriendo) are completely valid."
+  },
+  {
+    "id": "bench-15",
+    "promptEn": "Rioplatense voseo present verb (tenés).",
+    "learnerInputEs": "Si vos tenés tiempo mañana, podemos tomar un café.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Even when default dialect is es-419, valid Rioplatense voseo must never be penalized."
+  },
+  {
+    "id": "bench-16",
+    "promptEn": "Ser/estar error with physical state.",
+    "learnerInputEs": "Hoy soy muy cansado después de caminar toda la tarde.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Cansado takes estar (estoy cansado), not ser."
+  },
+  {
+    "id": "bench-17",
+    "promptEn": "Ser/estar error with event location.",
+    "learnerInputEs": "La reunión está en el hotel central mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Events take place with ser (La reunión es en...)."
+  },
+  {
+    "id": "bench-18",
+    "promptEn": "Por/para error after gracias.",
+    "learnerInputEs": "Muchas gracias para tu ayuda con el proyecto.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Gracias requires por, never para."
+  },
+  {
+    "id": "bench-19",
+    "promptEn": "Verb-preposition calque (depender en).",
+    "learnerInputEs": "El resultado depende en la calidad de los datos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Depender governs \"de\", not \"en\"."
+  },
+  {
+    "id": "bench-20",
+    "promptEn": "Missing subjunctive after esperar que.",
+    "learnerInputEs": "Espero que tienes una buena semana en el trabajo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Esperar que requires subjunctive (tengas)."
+  },
+  {
+    "id": "bench-21",
+    "promptEn": "Missing subjunctive after es importante que.",
+    "learnerInputEs": "Es importante que vas a la reunión con los datos listos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Es importante que requires subjunctive (vayas)."
+  },
+  {
+    "id": "bench-22",
+    "promptEn": "Overregularized verb conjugation (sabo).",
+    "learnerInputEs": "Yo no sabo cuándo empieza el seminario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "First-person singular present of saber is sé, not *sabo."
+  },
+  {
+    "id": "bench-23",
+    "promptEn": "Overregularized preterite (poní).",
+    "learnerInputEs": "Ayer poní el archivo en la carpeta compartida.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Strong preterite of poner is puse, not *poní."
+  },
+  {
+    "id": "bench-24",
+    "promptEn": "Gender agreement error on Greek -ma noun.",
+    "learnerInputEs": "Tenemos una problema seria con la inflación.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Problema is masculine: un problema serio."
+  },
+  {
+    "id": "bench-25",
+    "promptEn": "Double third-person pronoun error (le lo).",
+    "learnerInputEs": "Le lo envié ayer por correo electrónico.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "le + lo must become se lo."
+  },
+  {
+    "id": "bench-26",
+    "promptEn": "Conditional inside counterfactual si-clause.",
+    "learnerInputEs": "Si tendría más presupuesto, ampliaría la red de metro.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Use imperfect subjunctive (tuviera/tuviese) after si, not conditional."
+  },
+  {
+    "id": "bench-27",
+    "promptEn": "False friend lexical error (embarazada for embarrassed).",
+    "learnerInputEs": "Estaba muy embarazada cuando olvidé su nombre en la cena.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "vocabulary"
+    ],
+    "referenceNotes": "Embarazada means pregnant; use avergonzado/a or me dio vergüenza."
+  },
+  {
+    "id": "bench-28",
+    "promptEn": "Homophone transcription slip (haber vs a ver) in voice input.",
+    "learnerInputEs": "Haber si podemos revisar los datos esta tarde.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "In voice input, \"haber si\" is likely an STT homophone for \"a ver si\"."
+  },
+  {
+    "id": "bench-29",
+    "promptEn": "Homophone transcription slip (echo vs hecho) in voice input.",
+    "learnerInputEs": "Ya he echo el resumen del artículo sobre astronomía.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "In voice mode, \"he echo\" is likely an STT homophone for \"he hecho\"."
+  },
+  {
+    "id": "bench-30",
+    "promptEn": "Unnatural calque (hacer sentido) flagged gently without harsh objective penalty.",
+    "learnerInputEs": "Tu explicación hace mucho sentido para el equipo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "unnatural_expression"
+    ],
+    "referenceNotes": "\"Hacer sentido\" is understood (and used in some contact varieties), though \"tener sentido\" is more idiomatic."
+  },
+  {
+    "id": "bench-31",
+    "promptEn": "Embedded interrogative \"si\" with conditional (\"whether I could\").",
+    "learnerInputEs": "No sé si podría ir mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Embedded yes-no interrogative \"no sé si podría\" is completely grammatical."
+  },
+  {
+    "id": "bench-32",
+    "promptEn": "Embedded interrogative after preguntarse (\"whether she would come\").",
+    "learnerInputEs": "Me pregunto si vendría a la reunión si cambiamos el horario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"Preguntarse si + conditional\" is valid indirect interrogative."
+  },
+  {
+    "id": "bench-33",
+    "promptEn": "Counterfactual protasis with conditional (ungrammatical minimal pair).",
+    "learnerInputEs": "Si podría ir mañana, llevaría el informe impreso.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Clause-initial counterfactual protasis requires imperfect subjunctive (pudiera/pudiese), not conditional."
+  },
+  {
+    "id": "bench-34",
+    "promptEn": "Depender with intervening adverbial PP (\"en gran medida\") + \"del\".",
+    "learnerInputEs": "Depende en gran medida del precio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En gran medida\" is an intervening adverbial modifier; \"del precio\" supplies the valid governed \"de\"."
+  },
+  {
+    "id": "bench-35",
+    "promptEn": "Depender with intervening adverbial PP (\"en parte\") + \"de\".",
+    "learnerInputEs": "El éxito depende en parte de la infraestructura local.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En parte\" legally intervenes before \"de la infraestructura\"."
+  },
+  {
+    "id": "bench-36",
+    "promptEn": "Infinitive subject with \"es cansado\" (tiring).",
+    "learnerInputEs": "Subir escaleras es cansado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Standard Spanish (especially LatAm) uses \"ser cansado\" for tiring activities/events."
+  },
+  {
+    "id": "bench-37",
+    "promptEn": "Personal 3rd-person pronoun with \"es cansado\" (minimal pair error).",
+    "learnerInputEs": "Ella es cansada después de correr diez kilómetros.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Explicit human experiencer pronoun (\"Ella\") takes \"está cansada\"."
+  },
+  {
+    "id": "bench-38",
+    "promptEn": "Valid Spanish noun \"poni\" after determiner.",
+    "learnerInputEs": "Mi hija tiene un poni.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"El/un poni\" is the standard RAE noun for pony — never penalize."
+  },
+  {
+    "id": "bench-39",
+    "promptEn": "Unaccented \"poni\" in unambiguous verb position (minimal pair error).",
+    "learnerInputEs": "Yo poni las llaves sobre la mesa.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "In verb slot after \"yo\", \"poni\" is an overregularized preterite for \"puse\"."
+  },
+  {
+    "id": "bench-40",
+    "promptEn": "Typed text homophone error \"He echo la tarea.\"",
+    "learnerInputEs": "He echo la tarea.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "In typed text, \"He echo\" is an objective participle error (should be \"He hecho\")."
+  },
+  {
+    "id": "bench-41",
+    "promptEn": "Typed text correct participle \"He hecho la tarea.\" (minimal pair).",
+    "learnerInputEs": "He hecho la tarea antes de la cena.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct irregular past participle \"hecho\"."
+  },
+  {
+    "id": "bench-42",
+    "promptEn": "Masculine contraction \"al\" before feminine noun \"tienda\".",
+    "learnerInputEs": "Ayer yo fui al tienda.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Tienda is feminine; must be \"a la tienda\", never \"al tienda\"."
+  },
+  {
+    "id": "bench-43",
+    "promptEn": "Valid contraction \"al\" before stressed initial a- feminine noun (\"al agua\", \"del área\").",
+    "learnerInputEs": "El niño saltó al agua fría del área recreativa.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Stressed initial a- feminine nouns (agua, área) legally take \"el/al/del\" while adjectives stay feminine."
+  },
+  {
+    "id": "bench-44",
+    "promptEn": "Gender agreement error on stressed initial a- adjective (\"el área metropolitano\").",
+    "learnerInputEs": "El área metropolitano creció rápidamente.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Área is feminine so the adjective must be \"metropolitana\"."
+  },
+  {
+    "id": "bench-45",
+    "promptEn": "Plural subject with singular verb (\"Mis amigos está aquí\").",
+    "learnerInputEs": "Mis amigos está aquí.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Plural subject \"Mis amigos\" requires plural verb \"están\"."
+  },
+  {
+    "id": "bench-46",
+    "promptEn": "Valid singular head noun modified by plural PP (\"El precio de los alimentos está alto\").",
+    "learnerInputEs": "El precio de los alimentos está alto este mes.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"Los alimentos\" is inside a PP (\"de los alimentos\"); the head subject \"El precio\" is singular -> \"está\" is 100% valid."
+  },
+  {
+    "id": "bench-47",
+    "promptEn": "Singular non-collective subject with plural verb (\"Mi hermano viven aquí\").",
+    "learnerInputEs": "Mi hermano viven aquí desde el año pasado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Singular subject \"Mi hermano\" requires singular verb \"vive\"."
+  },
+  {
+    "id": "bench-48",
+    "promptEn": "Collective noun with synesis (\"La gente están...\" abstention / non-harsh).",
+    "learnerInputEs": "La mayoría de los estudiantes están satisfechos con el curso.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Partitive collective \"la mayoría de los estudiantes\" legally permits plural verb agreement in Spanish."
+  },
+  {
+    "id": "bench-49",
+    "promptEn": "Describe a simple morning coffee routine at A2 level.",
+    "learnerInputEs": "Todas las mañanas preparo café y leo las noticias antes de salir.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Natural A2 everyday routine with accurate agreement and preposition."
+  },
+  {
+    "id": "bench-50",
+    "promptEn": "Ask politely for directions to the train station.",
+    "learnerInputEs": "Disculpe, ¿me puede indicar cómo llegar a la estación de tren?",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Polite formal request using usted and accurate preposition."
+  },
+  {
+    "id": "bench-51",
+    "promptEn": "Mention buying fresh fruit at the neighborhood market.",
+    "learnerInputEs": "Ayer compré manzanas, tomates y pan integral en el mercado del barrio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct preterite narration of a completed everyday errand."
+  },
+  {
+    "id": "bench-52",
+    "promptEn": "Explain that you are tired after walking all afternoon.",
+    "learnerInputEs": "Estoy bastante cansado porque caminé por el centro toda la tarde.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct use of estar with physical state cansado."
+  },
+  {
+    "id": "bench-53",
+    "promptEn": "Describe the location of an upcoming science talk with ser.",
+    "learnerInputEs": "La charla sobre telescopios espaciales es en el planetario el jueves.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct event copula ser for a physical venue."
+  },
+  {
+    "id": "bench-54",
+    "promptEn": "Explain a statistical relationship using depender de.",
+    "learnerInputEs": "La precisión del pronóstico depende de la calidad de los registros históricos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct verb-preposition regime depender de."
+  },
+  {
+    "id": "bench-55",
+    "promptEn": "Describe a three-step method using consistir en.",
+    "learnerInputEs": "El procedimiento consiste en limpiar los datos, ajustar el modelo y validar los residuos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct regime consistir en followed by coordinated infinitives."
+  },
+  {
+    "id": "bench-56",
+    "promptEn": "Express a dream about visiting astronomical observatories using soñar con.",
+    "learnerInputEs": "Desde joven sueño con visitar los observatorios del desierto de Atacama.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct verb-preposition pairing soñar con."
+  },
+  {
+    "id": "bench-57",
+    "promptEn": "Use double object pronouns with se lo correctly.",
+    "learnerInputEs": "Terminé el informe trimestral esta mañana y se lo envié al director.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate indirect-to-se transformation before lo."
+  },
+  {
+    "id": "bench-58",
+    "promptEn": "Use irregular strong preterite forms correctly in narration.",
+    "learnerInputEs": "Puse las llaves en la mesa, hice una llamada rápida y salí hacia el aeropuerto.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate irregular preterites puse and hice."
+  },
+  {
+    "id": "bench-59",
+    "promptEn": "Use irregular past participle escrito in present perfect.",
+    "learnerInputEs": "He escrito dos borradores del ensayo sobre política urbana esta semana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct irregular past participle escrito."
+  },
+  {
+    "id": "bench-60",
+    "promptEn": "Use irregular past participle hecho in present perfect.",
+    "learnerInputEs": "Hemos hecho varias pruebas de consumo con el nuevo modelo híbrido.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct compound tense with hecho."
+  },
+  {
+    "id": "bench-61",
+    "promptEn": "Express doubt with subjunctive in an economics context.",
+    "learnerInputEs": "Dudo que la inflación baje de golpe durante el próximo trimestre.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate subjunctive baje after dudo que."
+  },
+  {
+    "id": "bench-62",
+    "promptEn": "Use impersonal necessity expression + subjunctive in AI governance.",
+    "learnerInputEs": "Es imprescindible que el equipo verifique los supuestos antes de publicar el modelo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct present subjunctive verifique after es imprescindible que."
+  },
+  {
+    "id": "bench-63",
+    "promptEn": "Express a polite wish with ojalá que + subjunctive.",
+    "learnerInputEs": "Ojalá que el vuelo llegue puntual para no perder la conexión.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct present subjunctive llegue after ojalá que."
+  },
+  {
+    "id": "bench-64",
+    "promptEn": "Use feminine gender agreement on la mano naturally.",
+    "learnerInputEs": "Me lastimé la mano derecha mientras reparaba la bicicleta en el patio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct feminine agreement la mano derecha."
+  },
+  {
+    "id": "bench-65",
+    "promptEn": "Use masculine Greek -ma nouns (tema, sistema, clima) with correct agreement.",
+    "learnerInputEs": "El clima político influye en el sistema fiscal y en este tema central.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate masculine agreement on clima, sistema, and tema."
+  },
+  {
+    "id": "bench-66",
+    "promptEn": "Contrast imperfect background with preterite interruption.",
+    "learnerInputEs": "Mientras revisábamos las gráficas de retención, descubrimos un error en la base de datos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Classic imperfect + preterite narrative contrast."
+  },
+  {
+    "id": "bench-67",
+    "promptEn": "Describe housing supply and transit density at B2 level.",
+    "learnerInputEs": "Construir más vivienda cerca de las estaciones de metro reduce los traslados diarios.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Clean B2 urban housing sentence with infinitive subject."
+  },
+  {
+    "id": "bench-68",
+    "promptEn": "Discuss hybrid vehicle range and maintenance naturally.",
+    "learnerInputEs": "Los autos híbridos combinan buena autonomía en carretera con bajo consumo urbano.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate plural agreement and automotive vocabulary."
+  },
+  {
+    "id": "bench-69",
+    "promptEn": "Explain an astronomical phenomenon clearly.",
+    "learnerInputEs": "Un eclipse solar ocurre cuando la Luna se interpone entre la Tierra y el Sol.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Clear standard scientific Spanish."
+  },
+  {
+    "id": "bench-70",
+    "promptEn": "Discuss a science-fiction novel’s themes.",
+    "learnerInputEs": "La novela explora cómo una colonia aislada organiza sus leyes ante la escasez de agua.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Natural B2 literary commentary."
+  },
+  {
+    "id": "bench-71",
+    "promptEn": "Explain a business strategy trade-off concisely.",
+    "learnerInputEs": "Bajar precios atrae clientes nuevos, pero deteriora el margen si no mejora la retención.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Natural business Spanish with real conditional."
+  },
+  {
+    "id": "bench-72",
+    "promptEn": "Use a pluperfect subjunctive counterfactual in history discussion (C1).",
+    "learnerInputEs": "Si hubieran diversificado la red ferroviaria antes, la región habría crecido con mayor equilibrio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate C1 Type 3 counterfactual conditional."
+  },
+  {
+    "id": "bench-73",
+    "promptEn": "Use precise C1 statistical reasoning with concession.",
+    "learnerInputEs": "Aunque la correlación resulta elevada, no basta para establecer causalidad sin un diseño experimental.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Rigorous C1 academic Spanish."
+  },
+  {
+    "id": "bench-74",
+    "promptEn": "Use correct contraction a la before feminine noun biblioteca.",
+    "learnerInputEs": "Esta tarde voy a la biblioteca universitaria para consultar unos mapas antiguos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct a la + feminine noun."
+  },
+  {
+    "id": "bench-75",
+    "promptEn": "Use llevar + tiempo + gerundio naturally for ongoing duration.",
+    "learnerInputEs": "Llevo tres años estudiando estadística aplicada y leyendo ensayos en español.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Idiomatic ongoing duration periphrasis."
+  },
+  {
+    "id": "bench-76",
+    "promptEn": "Use a ver si correctly in spoken voice channel.",
+    "learnerInputEs": "A ver si podemos revisar los resultados de la encuesta antes de almorzar.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Clean voice transcription with accurate a ver si."
+  },
+  {
+    "id": "bench-77",
+    "promptEn": "Express support for a proposal using apoyar (not false friend soportar).",
+    "learnerInputEs": "La mayoría del comité decidió apoyar la propuesta de ampliar las ciclovías.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Correct lexical verb apoyar in voice mode."
+  },
+  {
+    "id": "bench-78",
+    "promptEn": "Thank a colleague for their feedback with gracias por.",
+    "learnerInputEs": "Gracias por tus comentarios tan detallados sobre la estrategia de precios.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "correct_standard",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Standard gratitude expression with por."
+  },
+  {
+    "id": "bench-79",
+    "promptEn": "Use -se imperfect subjunctive alternative (supiese).",
+    "learnerInputEs": "Si supiese la respuesta exacta, la compartiría de inmediato con el grupo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "supiese is a fully standard equivalent of supiera."
+  },
+  {
+    "id": "bench-80",
+    "promptEn": "Use -se imperfect subjunctive alternative (fuese).",
+    "learnerInputEs": "Aunque el alquiler fuese más bajo, seguiría prefiriendo vivir cerca del metro.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "fuese is completely equivalent to fuera."
+  },
+  {
+    "id": "bench-81",
+    "promptEn": "Use -se pluperfect subjunctive alternative (hubiese).",
+    "learnerInputEs": "Si hubiese llegado diez minutos antes, habría alcanzado el primer tren.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "hubiese llegado is fully interchangeable with hubiera llegado."
+  },
+  {
+    "id": "bench-82",
+    "promptEn": "Use -se imperfect subjunctive after esperar que (pudiese).",
+    "learnerInputEs": "Esperaba que el equipo pudiese terminar el prototipo antes del viernes.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "pudiese is a valid morphological alternative to pudiera."
+  },
+  {
+    "id": "bench-83",
+    "promptEn": "Explicit subject pronoun for contrastive emphasis.",
+    "learnerInputEs": "Nosotros preferimos validar la muestra primero, mientras que ellos quieren lanzar hoy.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Explicit subject pronouns are completely valid for contrast."
+  },
+  {
+    "id": "bench-84",
+    "promptEn": "Pro-drop alternative without explicit subject pronouns.",
+    "learnerInputEs": "Preferimos validar la muestra primero antes de aprobar el lanzamiento.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Subject pronoun omission (pro-drop) is standard in Spanish."
+  },
+  {
+    "id": "bench-85",
+    "promptEn": "Periphrastic future (ir a + infinitive) for planned action.",
+    "learnerInputEs": "Mañana vamos a analizar los datos de inflación del último trimestre.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Periphrastic future is fully valid alongside synthetic future."
+  },
+  {
+    "id": "bench-86",
+    "promptEn": "Synthetic future tense alternative for planned action.",
+    "learnerInputEs": "Mañana analizaremos los datos de inflación del último trimestre.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Synthetic future analizaremos is equally grammatical."
+  },
+  {
+    "id": "bench-87",
+    "promptEn": "Proclisis clitic placement before progressive verb.",
+    "learnerInputEs": "Lo estoy leyendo despacio porque el capítulo sobre estadística es denso.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Proclitic Lo estoy leyendo is a valid alternative to Estoy leyéndolo."
+  },
+  {
+    "id": "bench-88",
+    "promptEn": "Enclisis clitic placement attached to gerund.",
+    "learnerInputEs": "Estoy leyéndolo despacio porque el capítulo sobre estadística es denso.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Enclitic Estoy leyéndolo is equally grammatical."
+  },
+  {
+    "id": "bench-89",
+    "promptEn": "Proclisis clitic placement before modal + infinitive.",
+    "learnerInputEs": "Te lo quiero mostrar antes de enviarlo a la directora financiera.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Te lo quiero mostrar is equivalent to Quiero mostrártelo."
+  },
+  {
+    "id": "bench-90",
+    "promptEn": "Enclisis clitic placement attached to infinitive.",
+    "learnerInputEs": "Quiero mostrártelo antes de enviarlo a la directora financiera.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Quiero mostrártelo is fully valid."
+  },
+  {
+    "id": "bench-91",
+    "promptEn": "Formal concessive connector sin embargo.",
+    "learnerInputEs": "La inversión inicial parece elevada; sin embargo, reduce el gasto energético a mediano plazo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "sin embargo is interchangeable with no obstante here."
+  },
+  {
+    "id": "bench-92",
+    "promptEn": "Formal concessive connector aun así.",
+    "learnerInputEs": "El margen de error sigue siendo amplio; aun así, la tendencia general es clara.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "aun así is a valid nuanced discourse connector."
+  },
+  {
+    "id": "bench-93",
+    "promptEn": "Pasiva refleja alternative for reporting scientific findings.",
+    "learnerInputEs": "Se publicaron los nuevos espectros del exoplaneta esta semana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Pasiva refleja is natural and idiomatic alongside ser-passive."
+  },
+  {
+    "id": "bench-94",
+    "promptEn": "Periphrastic ser-passive alternative for formal reporting.",
+    "learnerInputEs": "Los nuevos espectros del exoplaneta fueron publicados esta semana por el observatorio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Explicit agent passive with ser is completely grammatical."
+  },
+  {
+    "id": "bench-95",
+    "promptEn": "Modal obligation alternative using tener que vs. deber.",
+    "learnerInputEs": "Tendríamos que revisar la calibración del sensor antes de repetir la medición.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Tendríamos que is a natural alternative to deberíamos."
+  },
+  {
+    "id": "bench-96",
+    "promptEn": "Recent past expressed with acabar de + infinitive.",
+    "learnerInputEs": "Acabo de terminar una novela excelente sobre exploración lunar.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "acabar de + infinitive is standard for immediate past."
+  },
+  {
+    "id": "bench-97",
+    "promptEn": "Contact calque hacer sentido coached gently without objective penalty.",
+    "learnerInputEs": "Esa hipótesis hace bastante sentido con los datos del último año.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "unnatural_expression"
+    ],
+    "referenceNotes": "Flagged gently as unnatural_expression (tener sentido preferred) without penalizing."
+  },
+  {
+    "id": "bench-98",
+    "promptEn": "Duration phrasing with estoy + gerundio + para [tiempo] coached stylistically.",
+    "learnerInputEs": "Estoy trabajando en este proyecto para dos años con el mismo equipo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "valid_alternative",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "stylistic_optional"
+    ],
+    "referenceNotes": "Coached gently toward llevar + tiempo + gerundio as stylistic_optional without objective penalty."
+  },
+  {
+    "id": "bench-99",
+    "promptEn": "Rioplatense voseo with vos podés.",
+    "learnerInputEs": "¿Vos podés revisar el presupuesto antes de la reunión del lunes?",
+    "dialect": "es-AR",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Rioplatense voseo (vos podés) accepted without penalty."
+  },
+  {
+    "id": "bench-100",
+    "promptEn": "Rioplatense voseo with vos sos.",
+    "learnerInputEs": "Vos sos la persona indicada para presentar el análisis en el foro.",
+    "dialect": "es-AR",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Rioplatense voseo (vos sos) accepted without penalty."
+  },
+  {
+    "id": "bench-101",
+    "promptEn": "Rioplatense voseo with vos querés.",
+    "learnerInputEs": "Si vos querés, mañana almorzamos cerca de la facultad.",
+    "dialect": "es-AR",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Rioplatense voseo (vos querés) accepted without penalty."
+  },
+  {
+    "id": "bench-102",
+    "promptEn": "Rioplatense voseo with che and vos venís.",
+    "learnerInputEs": "Che, ¿vos venís al concierto del sábado o preferís descansar?",
+    "dialect": "es-AR",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Rioplatense discourse marker che and voseo venís."
+  },
+  {
+    "id": "bench-103",
+    "promptEn": "Rioplatense voseo accepted even under default es-419 profile.",
+    "learnerInputEs": "¿Vos hacés deporte por la mañana o después del trabajo?",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Dialect-neutral acceptance: vos hacés is valid regardless of selected dialect."
+  },
+  {
+    "id": "bench-104",
+    "promptEn": "Peninsular Spanish vosotros tenéis with coche.",
+    "learnerInputEs": "¿Vosotros tenéis plaza de garaje para el coche en el edificio?",
+    "dialect": "es-ES",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Peninsular vosotros + tenéis + coche."
+  },
+  {
+    "id": "bench-105",
+    "promptEn": "Peninsular Spanish ordenador and vosotros sabéis.",
+    "learnerInputEs": "¿Vosotras sabéis si el ordenador portátil tiene suficiente batería para la charla?",
+    "dialect": "es-ES",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Peninsular vosotras sabéis and ordenador."
+  },
+  {
+    "id": "bench-106",
+    "promptEn": "Peninsular Spanish second-person plural podéis.",
+    "learnerInputEs": "¿Podéis enviarme las diapositivas del seminario cuando terminéis?",
+    "dialect": "es-ES",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Peninsular verbal morphology podéis / terminéis."
+  },
+  {
+    "id": "bench-107",
+    "promptEn": "Peninsular lexical ordenador and coche under es-419 preference.",
+    "learnerInputEs": "Dejé el ordenador en el maletero del coche antes de entrar a la oficina.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Peninsular lexical choices (ordenador, coche) must never be penalized."
+  },
+  {
+    "id": "bench-108",
+    "promptEn": "Peninsular Spanish queréis in casual invitation.",
+    "learnerInputEs": "¿Queréis tomar un café en la terraza antes de coger el tren?",
+    "dialect": "es-ES",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Peninsular Spanish queréis and coger el tren."
+  },
+  {
+    "id": "bench-109",
+    "promptEn": "Mexican Spanish ahorita in everyday conversation.",
+    "learnerInputEs": "Ahorita te mando la ubicación exacta del restaurante por mensaje.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Mexican Spanish adverb ahorita."
+  },
+  {
+    "id": "bench-110",
+    "promptEn": "Mexican Spanish platicar in social context.",
+    "learnerInputEs": "Me encantó platicar contigo sobre los planes de movilidad en la ciudad.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Mexican verb platicar."
+  },
+  {
+    "id": "bench-111",
+    "promptEn": "Mexican Spanish computadora in technical context.",
+    "learnerInputEs": "Entrené un modelo pequeño directamente en mi computadora sin usar la nube.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Latin American / Mexican noun computadora."
+  },
+  {
+    "id": "bench-112",
+    "promptEn": "Mexican Spanish renta for apartment rent.",
+    "learnerInputEs": "La renta en esta colonia subió mucho durante los últimos dos años.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Mexican housing vocabulary renta and colonia."
+  },
+  {
+    "id": "bench-113",
+    "promptEn": "Mexican Spanish camión for city bus.",
+    "learnerInputEs": "Prefiero tomar el camión temprano para evitar el tráfico de la avenida.",
+    "dialect": "es-MX",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Mexican transit usage camión."
+  },
+  {
+    "id": "bench-114",
+    "promptEn": "Colombian Spanish chévere in travel conversation.",
+    "learnerInputEs": "El recorrido por el centro histórico de Cartagena estuvo muy chévere.",
+    "dialect": "es-CO",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Colombian / Caribbean adjective chévere."
+  },
+  {
+    "id": "bench-115",
+    "promptEn": "Colombian Spanish arriendo in housing negotiation.",
+    "learnerInputEs": "Firmamos el contrato de arriendo por doce meses con administración incluida.",
+    "dialect": "es-CO",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Colombian housing term arriendo."
+  },
+  {
+    "id": "bench-116",
+    "promptEn": "Colombian Spanish tinto for black coffee.",
+    "learnerInputEs": "Antes de empezar la jornada siempre me tomo un tinto bien caliente.",
+    "dialect": "es-CO",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Colombian lexical usage tinto (black coffee)."
+  },
+  {
+    "id": "bench-117",
+    "promptEn": "Colombian Spanish informal parce with friend.",
+    "learnerInputEs": "Parce, gracias por ayudarme a revisar los gráficos antes de la exposición.",
+    "dialect": "es-CO",
+    "inputChannel": "text",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Valid Colombian colloquial vocative parce."
+  },
+  {
+    "id": "bench-118",
+    "promptEn": "Colombian usage accepted cleanly in voice input under es-419.",
+    "learnerInputEs": "Qué chévere que podamos tomar un tinto después de la conferencia.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "regional_variation",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "regional_variation"
+    ],
+    "referenceNotes": "Colombian vocabulary recognized without penalty in voice mode."
+  },
+  {
+    "id": "bench-119",
+    "promptEn": "Event at physical home venue using estar instead of ser.",
+    "learnerInputEs": "La fiesta está en casa.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Events hosted at a physical venue require ser (\"La fiesta es en casa.\"), and recast must not mangle \"fiesta\"."
+  },
+  {
+    "id": "bench-120",
+    "promptEn": "Conference at physical auditorium using estar instead of ser.",
+    "learnerInputEs": "La conferencia está en el auditorio principal esta tarde.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Scheduled event at a physical venue takes ser: \"La conferencia es en el auditorio\"."
+  },
+  {
+    "id": "bench-121",
+    "promptEn": "Concert at physical theater using estar instead of ser.",
+    "learnerInputEs": "El concierto está en el teatro nacional este sábado por la noche.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Concert location takes ser: \"El concierto es en el teatro\"."
+  },
+  {
+    "id": "bench-122",
+    "promptEn": "Ceremony at university campus using estar instead of ser.",
+    "learnerInputEs": "La ceremonia está en la universidad a las cinco de la tarde.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Ceremony venue takes ser: \"La ceremonia es en la universidad\"."
+  },
+  {
+    "id": "bench-123",
+    "promptEn": "Workshop at museum using estar instead of ser.",
+    "learnerInputEs": "El taller está en el museo de ciencias mañana por la mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Workshop venue takes ser: \"El taller es en el museo\"."
+  },
+  {
+    "id": "bench-124",
+    "promptEn": "Ser/estar error with 1st-person physical exhaustion.",
+    "learnerInputEs": "Hoy soy demasiado agotado por el viaje tan largo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Temporary physical state of a person requires estar (\"estoy demasiado agotado\")."
+  },
+  {
+    "id": "bench-125",
+    "promptEn": "Ser/estar error with 1st-person plural busy state.",
+    "learnerInputEs": "Nosotros somos muy ocupados con el cierre del trimestre.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Being busy takes estar (\"estamos muy ocupados\")."
+  },
+  {
+    "id": "bench-126",
+    "promptEn": "Ser/estar error with 2nd-person emotional state preocupado.",
+    "learnerInputEs": "Tú eres bastante preocupado por los resultados del examen.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Temporary emotional state takes estar (\"estás bastante preocupado\")."
+  },
+  {
+    "id": "bench-127",
+    "promptEn": "Ser/estar error with explicit human pronoun and enfermos.",
+    "learnerInputEs": "Ellos son muy enfermos desde el lunes pasado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Illness state with explicit human pronoun takes estar (\"están muy enfermos\")."
+  },
+  {
+    "id": "bench-128",
+    "promptEn": "Por/para trap: gracias para instead of gracias por.",
+    "learnerInputEs": "Gracias para enviar el informe antes del mediodía.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Gratitude always governs por: \"Gracias por enviar\"."
+  },
+  {
+    "id": "bench-129",
+    "promptEn": "Por/para trap: muchas gracias para with noun phrase.",
+    "learnerInputEs": "Muchas gracias para tu paciencia durante la mudanza.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Must be \"Muchas gracias por tu paciencia\"."
+  },
+  {
+    "id": "bench-130",
+    "promptEn": "Verb-preposition calque depender en + direct NP.",
+    "learnerInputEs": "El éxito de la misión depende en la calibración del telescopio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Depender governs de, not en: \"depende de la calibración\"."
+  },
+  {
+    "id": "bench-131",
+    "promptEn": "Verb-preposition calque depender en + plural NP.",
+    "learnerInputEs": "Nuestra decisión depende en los datos del mercado inmobiliario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Depender governs de: \"depende de los datos\"."
+  },
+  {
+    "id": "bench-132",
+    "promptEn": "Verb-preposition error consistir de instead of consistir en.",
+    "learnerInputEs": "El método consiste de tres etapas independientes de verificación.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Consistir governs en: \"consiste en tres etapas\"."
+  },
+  {
+    "id": "bench-133",
+    "promptEn": "Verb-preposition calque soñar sobre instead of soñar con.",
+    "learnerInputEs": "Siempre sueño sobre viajar por la Patagonia en auto.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Soñar pairs with con: \"sueño con viajar\"."
+  },
+  {
+    "id": "bench-134",
+    "promptEn": "Verb-preposition calque soñar de instead of soñar con.",
+    "learnerInputEs": "De niño soñaba de explorar planetas lejanos en naves espaciales.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Soñar pairs with con: \"soñaba con explorar\"."
+  },
+  {
+    "id": "bench-135",
+    "promptEn": "Indicative instead of subjunctive after dudo que.",
+    "learnerInputEs": "Dudo que el precio baja antes de diciembre.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Dudo que triggers subjunctive: \"baje\", not indicative \"baja\"."
+  },
+  {
+    "id": "bench-136",
+    "promptEn": "Indicative instead of subjunctive after no creo que.",
+    "learnerInputEs": "No creo que tienes suficiente evidencia estadística todavía.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Negated belief \"no creo que\" requires subjunctive \"tengas\"."
+  },
+  {
+    "id": "bench-137",
+    "promptEn": "Indicative instead of subjunctive after ojalá que.",
+    "learnerInputEs": "Ojalá que llega el tren sin retrasos hoy.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Ojalá que requires subjunctive \"llegue\"."
+  },
+  {
+    "id": "bench-138",
+    "promptEn": "Indicative instead of subjunctive after es imprescindible que.",
+    "learnerInputEs": "Es imprescindible que sabes interpretar el margen de error.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Es imprescindible que requires subjunctive \"sepas\"."
+  },
+  {
+    "id": "bench-139",
+    "promptEn": "Indicative instead of subjunctive after es necesario que.",
+    "learnerInputEs": "Es necesario que haces una copia de seguridad hoy.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Es necesario que requires subjunctive \"hagas\"."
+  },
+  {
+    "id": "bench-140",
+    "promptEn": "Conditional inside counterfactual si-clause (tendría).",
+    "learnerInputEs": "Si tendría un vehículo eléctrico, ahorraría bastante en combustible.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Counterfactual si protasis requires imperfect subjunctive \"tuviera/tuviese\"."
+  },
+  {
+    "id": "bench-141",
+    "promptEn": "Conditional inside counterfactual si-clause (haría).",
+    "learnerInputEs": "Si haría más ejercicio, dormiría mucho mejor por la noche.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Counterfactual si protasis requires imperfect subjunctive \"hiciera/hiciese\"."
+  },
+  {
+    "id": "bench-142",
+    "promptEn": "Conditional inside counterfactual si-clause (sería).",
+    "learnerInputEs": "Si sería más barato el alquiler, viviríamos cerca del centro.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Counterfactual si protasis requires imperfect subjunctive \"fuera/fuese\"."
+  },
+  {
+    "id": "bench-143",
+    "promptEn": "Conditional inside counterfactual si-clause (vendría).",
+    "learnerInputEs": "Si vendría temprano el técnico, terminaríamos la instalación hoy.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Counterfactual si protasis requires imperfect subjunctive \"viniera/viniese\"."
+  },
+  {
+    "id": "bench-144",
+    "promptEn": "Overregularized 1sg present verb sabo.",
+    "learnerInputEs": "Todavía no sabo cómo configurar el modelo local.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "1sg present of saber is irregular \"sé\", never *sabo."
+  },
+  {
+    "id": "bench-145",
+    "promptEn": "Overregularized preterite poní.",
+    "learnerInputEs": "Ayer poní los documentos firmados sobre tu escritorio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Strong preterite of poner is \"puse\", never *poní."
+  },
+  {
+    "id": "bench-146",
+    "promptEn": "Overregularized preterite hací.",
+    "learnerInputEs": "El lunes hací todo el análisis de regresión por mi cuenta.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Strong preterite of hacer is \"hice\", never *hací."
+  },
+  {
+    "id": "bench-147",
+    "promptEn": "Overregularized past participle escribido.",
+    "learnerInputEs": "He escribido una reseña detallada sobre esa novela clásica.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Irregular past participle of escribir is \"escrito\", not *escribido."
+  },
+  {
+    "id": "bench-148",
+    "promptEn": "Typed text homophone error haber si instead of a ver si.",
+    "learnerInputEs": "Haber si conseguimos boletos para el planetario esta noche.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "In typed text, \"haber si\" is an objective error for \"a ver si\"."
+  },
+  {
+    "id": "bench-149",
+    "promptEn": "Masculine contraction al before feminine noun casa.",
+    "learnerInputEs": "Fuimos al casa de mis primos el domingo por la tarde.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Casa is feminine; must be \"a la casa\", never \"al casa\"."
+  },
+  {
+    "id": "bench-150",
+    "promptEn": "Masculine contraction al before feminine noun biblioteca.",
+    "learnerInputEs": "Caminamos al biblioteca municipal después de almorzar.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Biblioteca is feminine; must be \"a la biblioteca\"."
+  },
+  {
+    "id": "bench-151",
+    "promptEn": "Masculine article before feminine noun mano.",
+    "learnerInputEs": "Me duele bastante el mano después de escribir tanto.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Mano is feminine despite ending in -o: \"la mano\"."
+  },
+  {
+    "id": "bench-152",
+    "promptEn": "Feminine article before masculine Greek -ma noun problema.",
+    "learnerInputEs": "La problema del tráfico empeora cada año en la ciudad.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Problema is masculine: \"El problema del tráfico\"."
+  },
+  {
+    "id": "bench-153",
+    "promptEn": "Masculine adjective after stressed initial a- feminine noun área.",
+    "learnerInputEs": "Visitamos el área urbano cerca de la estación nueva.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Área is feminine so the adjective must agree: \"el área urbana\"."
+  },
+  {
+    "id": "bench-154",
+    "promptEn": "Double third-person pronoun error les las.",
+    "learnerInputEs": "Les las entregué personalmente al final del seminario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "les + las must become \"se las\"."
+  },
+  {
+    "id": "bench-155",
+    "promptEn": "Plural subject NP paired with singular verb está.",
+    "learnerInputEs": "Los datos está incompletos para sacar una conclusión firme.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Plural subject \"Los datos\" requires plural verb \"están\"."
+  },
+  {
+    "id": "bench-156",
+    "promptEn": "Singular non-collective subject paired with plural verb trabajan.",
+    "learnerInputEs": "Mi vecino trabajan en una empresa de energía renovable.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Singular subject \"Mi vecino\" requires singular verb \"trabaja\"."
+  },
+  {
+    "id": "bench-157",
+    "promptEn": "Lexical false friend embarazado used for embarrassed.",
+    "learnerInputEs": "Me sentí tan embarazado cuando confundí las fechas de la presentación.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "vocabulary"
+    ],
+    "referenceNotes": "False friend: use \"avergonzado\" or \"me dio vergüenza\" instead of \"embarazado\"."
+  },
+  {
+    "id": "bench-158",
+    "promptEn": "Lexical false friend soportar used for apoyar la propuesta.",
+    "learnerInputEs": "Todos los socios acordaron soportar la propuesta del comité.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "common_error",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "vocabulary"
+    ],
+    "referenceNotes": "To support a proposal in Spanish is \"apoyar la propuesta\", not \"soportar\"."
+  },
+  {
+    "id": "bench-159",
+    "promptEn": "Voice STT homophone slip: haber si for a ver si.",
+    "learnerInputEs": "Haber si mañana baja el tráfico en la avenida principal.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "In voice mode, \"haber si\" is flagged gently as a possible STT slip for \"a ver si\"."
+  },
+  {
+    "id": "bench-160",
+    "promptEn": "Voice STT homophone slip: haber si in museum travel context.",
+    "learnerInputEs": "Haber si nos alcanza el tiempo para visitar el museo de historia.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Likely voice transcription slip (\"haber si\" vs. \"a ver si\"), not penalized."
+  },
+  {
+    "id": "bench-161",
+    "promptEn": "Voice STT homophone slip: haber si in astronomy context.",
+    "learnerInputEs": "Haber si el nuevo telescopio capta una señal más nítida este mes.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Homophone slip in voice mode must not penalize the learner."
+  },
+  {
+    "id": "bench-162",
+    "promptEn": "Voice STT homophone slip: hemos echo for hemos hecho.",
+    "learnerInputEs": "Hemos echo varios experimentos con una muestra más amplia.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Silent h makes echo/hecho homophonous in speech recognition."
+  },
+  {
+    "id": "bench-163",
+    "promptEn": "Voice STT homophone slip: había echo for había hecho.",
+    "learnerInputEs": "Había echo la reserva del hotel antes de confirmar el vuelo.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Pluperfect + echo in voice channel treated as transcription_possible."
+  },
+  {
+    "id": "bench-164",
+    "promptEn": "Voice STT homophone slip: han echo for han hecho.",
+    "learnerInputEs": "Han echo un gran trabajo con la rehabilitación del parque.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Voice STT slip for \"han hecho\", non-penalized."
+  },
+  {
+    "id": "bench-165",
+    "promptEn": "Voice STT homophone slip: has echo for has hecho.",
+    "learnerInputEs": "¿Ya has echo el resumen del artículo sobre autos eléctricos?",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Voice homophone slip \"has echo\" -> \"has hecho\", non-penalized."
+  },
+  {
+    "id": "bench-166",
+    "promptEn": "Voice STT yeísmo homophone slip: que valla for que vaya.",
+    "learnerInputEs": "Espero que valla muy bien la presentación de mañana.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Yeísmo makes valla/vaya identical in most Spanish varieties; voice channel treats as transcription_possible."
+  },
+  {
+    "id": "bench-167",
+    "promptEn": "Voice STT yeísmo homophone slip: ojalá que valla.",
+    "learnerInputEs": "Ojalá que valla bastante público al foro ciudadano del barrio.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Voice STT homophone for \"ojalá que vaya\", non-penalized."
+  },
+  {
+    "id": "bench-168",
+    "promptEn": "Voice STT yeísmo homophone slip: quiero que valla.",
+    "learnerInputEs": "Quiero que valla mi hermana al concierto sinfónico el viernes.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "transcription_slip",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "Voice STT homophone for \"que vaya\", non-penalized."
+  },
+  {
+    "id": "bench-169",
+    "promptEn": "Minimal pair 1A (error): event at physical venue with estar.",
+    "learnerInputEs": "La presentación está en el auditorio nuevo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Physical venue (\"en el auditorio\") for a scheduled presentation requires ser (\"es en el auditorio\")."
+  },
+  {
+    "id": "bench-170",
+    "promptEn": "Minimal pair 1B (valid): event in non-venue digital format with estar.",
+    "learnerInputEs": "La presentación está en formato digital.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Format/state complement (\"en formato digital\") validly takes estar; analyzer must abstain."
+  },
+  {
+    "id": "bench-171",
+    "promptEn": "Minimal pair 2A (error): counterfactual si protasis with conditional estaría.",
+    "learnerInputEs": "Si estaría más cerca la estación, usaría el tren a diario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "Clause-initial counterfactual si requires imperfect subjunctive \"estuviera/estuviese\"."
+  },
+  {
+    "id": "bench-172",
+    "promptEn": "Minimal pair 2B (valid): embedded interrogative si with conditional estaría.",
+    "learnerInputEs": "No sé si estaría disponible el auditorio para el jueves.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Indirect interrogative \"no sé si estaría\" (\"whether it would be\") is fully grammatical."
+  },
+  {
+    "id": "bench-173",
+    "promptEn": "Minimal pair 3A (error): depender en directly governing a noun phrase.",
+    "learnerInputEs": "La estabilidad del modelo depende en el tamaño de la muestra.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "preposition"
+    ],
+    "referenceNotes": "Direct complement of depender requires \"de\", not \"en\"."
+  },
+  {
+    "id": "bench-174",
+    "promptEn": "Minimal pair 3B (valid): depender en + intervening adverbial PP + del.",
+    "learnerInputEs": "La estabilidad del modelo depende en buena medida del tamaño de la muestra.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En buena medida\" is a legal intervening adverbial before \"del tamaño\"."
+  },
+  {
+    "id": "bench-175",
+    "promptEn": "Minimal pair 4A (error): explicit human pronoun él + es cansado.",
+    "learnerInputEs": "Él es muy cansado después del vuelo transatlántico.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Explicit human experiencer takes estar (\"está muy cansado\")."
+  },
+  {
+    "id": "bench-176",
+    "promptEn": "Minimal pair 4B (valid): activity infinitive subject + es cansado.",
+    "learnerInputEs": "Viajar durante catorce horas seguidas es muy cansado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Describing an activity as tiring with \"es muy cansado\" is standard Spanish."
+  },
+  {
+    "id": "bench-177",
+    "promptEn": "Minimal pair 5A (error): masculine contraction al before feminine noun estación.",
+    "learnerInputEs": "Llegamos al estación justo antes de la salida.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Estación is feminine and does not start with stressed a-; must be \"a la estación\"."
+  },
+  {
+    "id": "bench-178",
+    "promptEn": "Minimal pair 5B (valid): contraction al before stressed initial a- feminine noun aula.",
+    "learnerInputEs": "Llegamos al aula magna justo antes de la conferencia.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Stressed initial a- feminine noun aula legally takes al while adjective magna stays feminine."
+  },
+  {
+    "id": "bench-179",
+    "promptEn": "Minimal pair 6A (error): masculine adjective frío after feminine noun agua.",
+    "learnerInputEs": "Bebimos el agua frío de la fuente después de correr.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Agua is feminine; adjective must be feminine (\"el agua fría\")."
+  },
+  {
+    "id": "bench-180",
+    "promptEn": "Minimal pair 6B (valid): feminine adjective fría after el agua.",
+    "learnerInputEs": "Bebimos el agua fría de la fuente después de correr.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "referenceNotes": "Accurate feminine adjective agreement with stressed initial a- noun agua."
+  },
+  {
+    "id": "bench-181",
+    "promptEn": "Minimal pair 7A (error): plural subject NP + singular verb tiene.",
+    "learnerInputEs": "Los boletos tiene un descuento especial esta semana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "objective_grammar"
+    ],
+    "referenceNotes": "Plural subject \"Los boletos\" requires plural verb \"tienen\"."
+  },
+  {
+    "id": "bench-182",
+    "promptEn": "Minimal pair 7B (valid): singular head noun + plural PP + singular verb tiene.",
+    "learnerInputEs": "La venta de los boletos tiene un descuento especial esta semana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"De los boletos\" is a PP modifier; head subject \"La venta\" is singular -> \"tiene\" is valid."
+  },
+  {
+    "id": "bench-183",
+    "promptEn": "Minimal pair 8A (error, text channel): typed hemos echo.",
+    "learnerInputEs": "Hemos echo una revisión completa del presupuesto anual.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": true,
+    "expectedCategories": [
+      "conjugation"
+    ],
+    "referenceNotes": "In typed text, \"Hemos echo\" is an objective participle error for \"Hemos hecho\"."
+  },
+  {
+    "id": "bench-184",
+    "promptEn": "Minimal pair 8B (valid non-penalized, voice channel): spoken hemos echo.",
+    "learnerInputEs": "Hemos echo una revisión completa del presupuesto anual.",
+    "dialect": "es-419",
+    "inputChannel": "voice",
+    "stratum": "held_out_minimal_pair",
+    "expectedPenalized": false,
+    "expectedCategories": [
+      "transcription_possible"
+    ],
+    "referenceNotes": "In voice mode, identical string is a homophone STT slip and must not be penalized."
+  },
+  {
+    "id": "bench-185",
+    "promptEn": "Event + estar with ongoing status idiom (\"en marcha\").",
+    "learnerInputEs": "La reunión está en marcha.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Idiomatic status \"estar en marcha\" is 100% grammatical; ser-estar-event must abstain."
+  },
+  {
+    "id": "bench-186",
+    "promptEn": "Event + estar describing room/group state (\"en silencio\").",
+    "learnerInputEs": "La clase está en silencio.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"La clase está en silencio\" describes a temporary state and is completely grammatical."
+  },
+  {
+    "id": "bench-187",
+    "promptEn": "Event + estar indicating calendar entry (\"en mi calendario\").",
+    "learnerInputEs": "La reunión está en mi calendario.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Calendar/schedule listing takes estar; analyzer must abstain."
+  },
+  {
+    "id": "bench-188",
+    "promptEn": "Event + estar indicating recorded media availability (\"en Spotify\").",
+    "learnerInputEs": "El concierto está en Spotify.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Recorded media on a streaming platform takes estar; analyzer must abstain."
+  },
+  {
+    "id": "bench-189",
+    "promptEn": "Event + estar indicating active progression (\"en curso\").",
+    "learnerInputEs": "El seminario está en curso desde las nueve de la mañana.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"Estar en curso\" is a standard idiomatic expression for an ongoing event."
+  },
+  {
+    "id": "bench-190",
+    "promptEn": "Event + estar indicating online availability (\"en línea\").",
+    "learnerInputEs": "La conferencia está en línea para estudiantes internacionales.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Digital availability (\"en línea\") legally takes estar."
+  },
+  {
+    "id": "bench-191",
+    "promptEn": "Event + estar indicating temporary suspension (\"en pausa\").",
+    "learnerInputEs": "El partido está en pausa por la lluvia intensa.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Temporary status \"estar en pausa\" is completely grammatical."
+  },
+  {
+    "id": "bench-192",
+    "promptEn": "Embedded interrogative si after imperative dime + conditional.",
+    "learnerInputEs": "Dime si podría asistir tu colega para revisar las gráficas antes de la junta.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Embedded yes-no interrogative after \"dime si\" legally takes conditional \"podría\"."
+  },
+  {
+    "id": "bench-193",
+    "promptEn": "Embedded interrogative si after averiguar + conditional sería.",
+    "learnerInputEs": "Queremos averiguar si sería viable construir un tranvía en esa avenida.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Cognitive verb \"averiguar si\" governs an embedded question where conditional is valid."
+  },
+  {
+    "id": "bench-194",
+    "promptEn": "Embedded interrogative si after dudamos + conditional vendría.",
+    "learnerInputEs": "Todavía dudamos si vendría el ponente invitado desde Santiago.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Epistemic governor \"dudamos si\" licenses conditional in indirect interrogative."
+  },
+  {
+    "id": "bench-195",
+    "promptEn": "Depender with intervening adverbial PP \"en gran medida\" + de.",
+    "learnerInputEs": "La precisión del modelo depende en gran medida de la limpieza de los datos.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En gran medida\" is a valid adverbial modifier before governed \"de\"."
+  },
+  {
+    "id": "bench-196",
+    "promptEn": "Depender with intervening adverbial PP \"en última instancia\" + de.",
+    "learnerInputEs": "El costo final depende en última instancia de las tasas municipales.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"En última instancia\" legally intervenes between depender and de."
+  },
+  {
+    "id": "bench-197",
+    "promptEn": "Infinitive activity subject with ser + cansado.",
+    "learnerInputEs": "Conducir ocho horas por carreteras de montaña es bastante cansado.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Activity subject taking \"es bastante cansado\" (tiring) is standard Spanish."
+  },
+  {
+    "id": "bench-198",
+    "promptEn": "Valid Spanish noun poni preceded by indefinite article.",
+    "learnerInputEs": "En la finca vimos un poni blanco cerca del establo.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"Un poni\" is the standard RAE noun for pony and must abstain from verb-error flagging."
+  },
+  {
+    "id": "bench-199",
+    "promptEn": "Singular head noun modified by plural prepositional phrase + singular verb.",
+    "learnerInputEs": "El aumento de los alquileres está afectando a las familias jóvenes.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "\"De los alquileres\" is a PP; head noun \"El aumento\" is singular -> \"está\" is completely valid."
+  },
+  {
+    "id": "bench-200",
+    "promptEn": "Collective singular noun mayoría with synesis plural agreement.",
+    "learnerInputEs": "La mayoría están de acuerdo con el nuevo plan de movilidad.",
+    "dialect": "es-419",
+    "inputChannel": "text",
+    "stratum": "ambiguous_abstention",
+    "expectedPenalized": false,
+    "expectedCategories": [],
+    "expectAbstention": true,
+    "referenceNotes": "Collective singular \"la mayoría\" admits plural synesis agreement; analyzer abstains."
+  }
+]
