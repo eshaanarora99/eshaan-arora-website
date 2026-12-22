@@ -20,7 +20,20 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ 
 ];
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { activeTab, setActiveTab, setPracticeSubmode, profile, updateProfile, isOffline } = useRetoma();
+  const {
+    activeTab,
+    setActiveTab,
+    practiceSubmode,
+    setPracticeSubmode,
+    activeDailySession,
+    profile,
+    updateProfile,
+    isOffline,
+  } = useRetoma();
+
+  const showResumeSessionBar =
+    Boolean(activeDailySession) &&
+    !(activeTab === 'practice' && practiceSubmode === 'daily_session');
 
   const isDark =
     profile?.theme === 'dark' ||
@@ -129,6 +142,29 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         id="main-content"
         className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-28 md:pb-12"
       >
+        {showResumeSessionBar && activeDailySession && (
+          <div
+            id="resume-daily-session-banner"
+            className="mb-4 px-4 py-2.5 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/35 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"
+          >
+            <span>
+              <strong>Daily session paused in background:</strong> Step{' '}
+              {activeDailySession.stepIndex + 1} of {activeDailySession.plan.items.length} (
+              {activeDailySession.completedCount} completed)
+            </span>
+            <button
+              id="return-to-daily-session-btn"
+              type="button"
+              onClick={() => {
+                setActiveTab('practice');
+                setPracticeSubmode('daily_session');
+              }}
+              className="retoma-btn-primary px-3.5 py-1.5 text-xs min-h-[36px]"
+            >
+              Return to Daily Session →
+            </button>
+          </div>
+        )}
         {children}
       </main>
 

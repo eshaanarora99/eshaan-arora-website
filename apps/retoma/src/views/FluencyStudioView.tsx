@@ -17,6 +17,7 @@ import type { CefrLevel, TopicDomain } from '../types/domain';
 import { normalizeSpanish } from '../engine/spanishText';
 import { analyzeSpanishText } from '../engine/errorAnalyzer';
 import { speakSpanish } from '../speech/speechService';
+import { SpanishAccentBar } from '../components/SpanishAccentBar';
 
 type FluencyMode = 'monologue' | 'timed_recall' | 'sentence_production';
 
@@ -567,7 +568,7 @@ export const FluencyStudioView: React.FC = () => {
                   value={sprintAnswer}
                   onChange={(e) => setSprintAnswer(e.target.value)}
                   placeholder="Type the Spanish word quickly..."
-                  className="retoma-input flex-1 text-sm"
+                  className="retoma-input flex-1 text-base"
                   autoFocus
                 />
                 {sprintStatus === 'active' ? (
@@ -584,6 +585,9 @@ export const FluencyStudioView: React.FC = () => {
                   </button>
                 )}
               </div>
+              {sprintStatus === 'active' && (
+                <SpanishAccentBar onInsert={(ch) => setSprintAnswer((prev) => prev + ch)} />
+              )}
 
               {(sprintStatus === 'checked' || sprintStatus === 'timeout') && (
                 <div className="p-3.5 rounded-xl bg-[var(--surface-subtle)] text-xs space-y-1">
@@ -668,8 +672,9 @@ export const FluencyStudioView: React.FC = () => {
               value={prodSentence}
               onChange={(e) => setProdSentence(e.target.value)}
               placeholder={`Escribe una oración original con "${currentProdLexeme.lemma}"...`}
-              className="retoma-input w-full text-sm"
+              className="retoma-input w-full text-base"
             />
+            <SpanishAccentBar onInsert={(ch) => setProdSentence((prev) => prev + ch)} />
             <button
               id="production-submit-btn"
               type="submit"

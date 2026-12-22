@@ -489,10 +489,13 @@ export interface SkillEstimate {
   evidenceSummary: string;
 }
 
+export type DiagnosticMode = 'quick' | 'comprehensive';
+
 export interface DiagnosticRunRecord {
   id: string;
   ownerId: string;
   kind: 'initial_diagnostic' | 'recalibration';
+  mode?: DiagnosticMode; // 'quick' (11-12 items) | 'comprehensive' (47-49 items)
   status: 'in_progress' | 'paused' | 'completed';
   startedAt: string;
   updatedAt: string;

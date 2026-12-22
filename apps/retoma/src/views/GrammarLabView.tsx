@@ -4,6 +4,7 @@ import { useRetoma } from '../context/RetomaContext';
 import type { CefrLevel } from '../types/domain';
 import { gradeExerciseAnswer } from '../engine/spanishText';
 import { analyzeSpanishText } from '../engine/errorAnalyzer';
+import { SpanishAccentBar } from '../components/SpanishAccentBar';
 
 export const GrammarLabView: React.FC = () => {
   const {
@@ -282,7 +283,7 @@ export const GrammarLabView: React.FC = () => {
                           setDrillAnswers((prev) => ({ ...prev, [ex.id]: e.target.value }))
                         }
                         placeholder="Type your Spanish response..."
-                        className="retoma-input flex-1 text-sm"
+                        className="retoma-input flex-1 text-base"
                       />
                       <button
                         id={`grammar-drill-submit-${ex.id}`}
@@ -293,6 +294,11 @@ export const GrammarLabView: React.FC = () => {
                         Check
                       </button>
                     </div>
+                    <SpanishAccentBar
+                      onInsert={(ch) =>
+                        setDrillAnswers((prev) => ({ ...prev, [ex.id]: (prev[ex.id] ?? '') + ch }))
+                      }
+                    />
                     <p className="text-xs text-[var(--ink-muted)]">Hint: {ex.hintEn}</p>
                     {res && (
                       <div
@@ -324,8 +330,9 @@ export const GrammarLabView: React.FC = () => {
                 value={freeResponse}
                 onChange={(e) => setFreeResponse(e.target.value)}
                 placeholder="Write 1–3 original sentences applying this structure..."
-                className="retoma-input w-full text-sm"
+                className="retoma-input w-full text-base"
               />
+              <SpanishAccentBar onInsert={(ch) => setFreeResponse((prev) => prev + ch)} />
               <button
                 type="submit"
                 disabled={!freeResponse.trim()}

@@ -1,5 +1,6 @@
 import type {
   DiagnosticItem,
+  DiagnosticMode,
   DiagnosticResponseRecord,
   DiagnosticRunRecord,
   LearningEvidenceType,
@@ -63,16 +64,54 @@ export interface DiagnosticGradeResult {
   feedbackEn: string;
 }
 
+export function getDiagnosticSkillTargets(
+  mode: DiagnosticMode = 'quick',
+  includeSpeaking = true,
+): Record<SkillDomain, number> {
+  if (mode === 'comprehensive') {
+    // 49 items (47 without speaking): ~9 verified items per objective skill for tighter posterior SD!
+    return {
+      reading: 9,
+      listening: 9,
+      vocab_recognition: 9,
+      vocab_production: 9,
+      grammar: 9,
+      writing: 2,
+      speaking: includeSpeaking ? 2 : 0,
+    };
+  }
+  // Quick mode: 11–12 items
+  return {
+    reading: 2,
+    listening: 2,
+    vocab_recognition: 2,
+    vocab_production: 2,
+    grammar: 2,
+    writing: 1,
+    speaking: includeSpeaking ? 1 : 0,
+  };
+}
+
+export function getDiagnosticTargetCount(
+  mode: DiagnosticMode = 'quick',
+  includeSpeaking = true,
+): number {
+  const targets = getDiagnosticSkillTargets(mode, includeSpeaking);
+  return Object.values(targets).reduce((sum, n) => sum + n, 0);
+}
+
 export function createDiagnosticRun(
   ownerId: string,
   kind: 'initial_diagnostic' | 'recalibration' = 'initial_diagnostic',
   now: Date = new Date(),
+  mode: DiagnosticMode = 'quick',
 ): DiagnosticRunRecord {
   const iso = now.toISOString();
   return {
     id: `diag-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     ownerId,
     kind,
+    mode,
     status: 'in_progress',
     startedAt: iso,
     updatedAt: iso,
@@ -84,27 +123,21 @@ export function createDiagnosticRun(
 
 /**
  * Selects the next adaptive diagnostic item using Bayesian Rasch Fisher information
- * (chooses unanswered item in target skill whose difficulty b_i is closest to current posterior mean).
+ * while preventing excessive reuse of items answered in previous diagnostic sessions.
  */
 export function selectNextDiagnosticItem(
   run: DiagnosticRunRecord,
   itemBank: DiagnosticItem[],
   includeSpeaking: boolean,
+  priorRuns: DiagnosticRunRecord[] = [],
 ): DiagnosticItem | null {
   const answeredIds = new Set(run.responses.map((r) => r.itemId));
+  const mode: DiagnosticMode = run.mode ?? 'quick';
   const targetSkills: SkillDomain[] = includeSpeaking
     ? [...DIAGNOSTIC_CORE_SKILLS, 'speaking']
     : [...DIAGNOSTIC_CORE_SKILLS];
 
-  const desiredPerSkill: Record<SkillDomain, number> = {
-    reading: 2,
-    listening: 2,
-    vocab_recognition: 2,
-    vocab_production: 2,
-    grammar: 2,
-    writing: 1,
-    speaking: includeSpeaking ? 1 : 0,
-  };
+  const desiredPerSkill = getDiagnosticSkillTargets(mode, includeSpeaking);
 
   const counts = targetSkills.map((skill) => ({
     skill,
@@ -115,11 +148,25 @@ export function selectNextDiagnosticItem(
   const remaining = counts.filter((c) => c.count < c.target);
   if (remaining.length === 0) return null;
 
-  remaining.sort((a, b) => a.count - b.count);
+  remaining.sort((a, b) => a.count / a.target - b.count / b.target || a.count - b.count);
   const nextSkill = remaining[0].skill;
 
   const candidates = itemBank.filter((item) => item.skill === nextSkill && !answeredIds.has(item.id));
   if (candidates.length === 0) return null;
+
+  // Track cross-session item exposure counts and recency so reassessments draw fresh items first
+  const priorExposureCount = new Map<string, number>();
+  const priorLastSeen = new Map<string, string>();
+  for (const prev of priorRuns) {
+    if (prev.id === run.id) continue;
+    for (const resp of prev.responses) {
+      priorExposureCount.set(resp.itemId, (priorExposureCount.get(resp.itemId) ?? 0) + 1);
+      const prevTs = priorLastSeen.get(resp.itemId);
+      if (!prevTs || resp.answeredAt > prevTs) {
+        priorLastSeen.set(resp.itemId, resp.answeredAt);
+      }
+    }
+  }
 
   // Estimate skill-local Rasch posterior if prior skill responses exist; otherwise start near global theta clamped to B1 window
   const skillResponses = run.responses.filter(
@@ -141,8 +188,20 @@ export function selectNextDiagnosticItem(
     targetDiff = skillPosterior.mean;
   }
 
-  // Maximum Fisher information under 1PL Rasch occurs at b_i = theta
-  candidates.sort((a, b) => Math.abs(a.difficulty - targetDiff) - Math.abs(b.difficulty - targetDiff));
+  // Strictly prefer lowest cross-session exposure count first (0 = never seen in prior assessments),
+  // then maximize Fisher information (|b_i - theta| minimal), then prefer oldest last-seen if reuse is unavoidable.
+  candidates.sort((a, b) => {
+    const aExp = priorExposureCount.get(a.id) ?? 0;
+    const bExp = priorExposureCount.get(b.id) ?? 0;
+    if (aExp !== bExp) return aExp - bExp;
+
+    const diffDelta = Math.abs(a.difficulty - targetDiff) - Math.abs(b.difficulty - targetDiff);
+    if (Math.abs(diffDelta) > 0.001) return diffDelta;
+
+    const aTs = priorLastSeen.get(a.id) ?? '';
+    const bTs = priorLastSeen.get(b.id) ?? '';
+    return aTs.localeCompare(bTs);
+  });
   return candidates[0];
 }
 

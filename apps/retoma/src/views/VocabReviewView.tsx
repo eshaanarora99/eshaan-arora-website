@@ -15,6 +15,7 @@ import {
 } from '../engine/spanishText';
 import { analyzeSpanishText } from '../engine/errorAnalyzer';
 import { speakSpanish } from '../speech/speechService';
+import { SpanishAccentBar } from '../components/SpanishAccentBar';
 
 const RATING_LABELS: Array<{ value: FsrsRatingValue; label: string; hint: string }> = [
   { value: 1, label: 'Again', hint: 'Missed / lapsed' },
@@ -354,6 +355,7 @@ export const VocabReviewView: React.FC = () => {
                     className="retoma-input w-full text-base"
                     autoComplete="off"
                   />
+                  <SpanishAccentBar onInsert={(ch) => setTypedAnswer((prev) => prev + ch)} />
                   <div className="flex flex-wrap gap-2.5">
                     <button
                       id="vocab-check-btn"
@@ -412,8 +414,9 @@ export const VocabReviewView: React.FC = () => {
                     value={typedAnswer}
                     onChange={(e) => setTypedAnswer(e.target.value)}
                     placeholder={`Write an original Spanish sentence (≥ 6 words) using "${activeLexeme.lemma}"...`}
-                    className="retoma-input w-full text-sm sm:text-base"
+                    className="retoma-input w-full text-base"
                   />
+                  <SpanishAccentBar onInsert={(ch) => setTypedAnswer((prev) => prev + ch)} />
                   <div className="flex flex-wrap gap-2.5">
                     <button
                       id="vocab-check-btn"
@@ -520,6 +523,9 @@ export const VocabReviewView: React.FC = () => {
                     className="retoma-input w-full text-base disabled:opacity-50"
                     autoComplete="off"
                   />
+                  {audioPlayedCount > 0 && (
+                    <SpanishAccentBar onInsert={(ch) => setTypedAnswer((prev) => prev + ch)} />
+                  )}
                   <button
                     id="vocab-check-btn"
                     type="submit"

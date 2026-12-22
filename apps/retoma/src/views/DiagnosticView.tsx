@@ -2,17 +2,19 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
+  Info,
   Mic,
   Pause,
   RotateCcw,
   Volume2,
 } from 'lucide-react';
 import { useRetoma } from '../context/RetomaContext';
-import type { DiagnosticRunRecord } from '../types/domain';
+import type { DiagnosticMode, DiagnosticRunRecord } from '../types/domain';
 import {
   applyDiagnosticResponse,
   createDiagnosticRun,
   finalizeDiagnosticRun,
+  getDiagnosticTargetCount,
   selectNextDiagnosticItem,
 } from '../engine/diagnostic';
 import { summarizeReceptiveVsProductive } from '../engine/learnerModel';
@@ -22,6 +24,7 @@ import {
   startSpanishDictation,
   type RecognitionHandle,
 } from '../speech/speechService';
+import { SpanishAccentBar } from '../components/SpanishAccentBar';
 
 const SELF_ASSESSMENT_OPTIONS: Array<{ value: 1 | 2 | 3 | 4; label: string }> = [
   { value: 1, label: '1 · Struggled to express the idea' },
@@ -52,12 +55,20 @@ export const DiagnosticView: React.FC = () => {
   );
 
   const [activeRun, setActiveRun] = useState<DiagnosticRunRecord | null>(existingOpenRun);
+  const [selectedMode, setSelectedMode] = useState<DiagnosticMode>(
+    existingOpenRun?.mode ?? 'quick',
+  );
   const [includeSpeaking, setIncludeSpeaking] = useState(true);
   const [answer, setAnswer] = useState('');
   const [selfAssessment, setSelfAssessment] = useState<1 | 2 | 3 | 4 | undefined>(undefined);
   const [audioPlayedCount, setAudioPlayedCount] = useState(0);
   const [showTranscriptFallback, setShowTranscriptFallback] = useState(false);
-  const [lastFeedback, setLastFeedback] = useState<{ correct: boolean; text: string } | null>(null);
+  // Sticky for the ENTIRE listening attempt even if the learner toggles "Hide transcript"!
+  const [transcriptEverExposed, setTranscriptEverExposed] = useState(false);
+  const [lastFeedback, setLastFeedback] = useState<{
+    status: 'correct' | 'incorrect' | 'descriptive';
+    text: string;
+  } | null>(null);
   const [isListeningMic, setIsListeningMic] = useState(false);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const itemStartRef = useRef<number>(Date.now());
@@ -65,22 +76,35 @@ export const DiagnosticView: React.FC = () => {
 
   if (!curriculum || !profile) return null;
 
+  const effectiveMode: DiagnosticMode = activeRun?.mode ?? selectedMode;
   const currentItem =
     activeRun && activeRun.status === 'in_progress'
-      ? selectNextDiagnosticItem(activeRun, curriculum.diagnosticItems, includeSpeaking)
+      ? selectNextDiagnosticItem(activeRun, curriculum.diagnosticItems, includeSpeaking, diagnosticRuns)
       : null;
 
-  const totalTargetItems = includeSpeaking ? 12 : 11;
+  const totalTargetItems = getDiagnosticTargetCount(effectiveMode, includeSpeaking);
   const isListeningItem = Boolean(currentItem?.audioTextEs);
-  const listeningUnlocked = !isListeningItem || audioPlayedCount > 0 || showTranscriptFallback;
+  const listeningUnlocked = !isListeningItem || audioPlayedCount > 0 || transcriptEverExposed;
 
   const resetItemUi = () => {
     setAnswer('');
     setSelfAssessment(undefined);
     setAudioPlayedCount(0);
     setShowTranscriptFallback(false);
+    setTranscriptEverExposed(false);
     setSpeechNotice(null);
     itemStartRef.current = Date.now();
+  };
+
+  const handleToggleTranscript = () => {
+    setShowTranscriptFallback((prev) => {
+      const next = !prev;
+      if (next) {
+        // Persist exposure for the entire attempt, even if hidden later!
+        setTranscriptEverExposed(true);
+      }
+      return next;
+    });
   };
 
   const handleStartOrResume = async () => {
@@ -98,7 +122,7 @@ export const DiagnosticView: React.FC = () => {
       return;
     }
 
-    const fresh = createDiagnosticRun(repo.ownerId, 'initial_diagnostic');
+    const fresh = createDiagnosticRun(repo.ownerId, 'initial_diagnostic', new Date(), selectedMode);
     await repo.putDiagnosticRun(fresh);
     setActiveRun(fresh);
     setLastFeedback(null);
@@ -107,7 +131,7 @@ export const DiagnosticView: React.FC = () => {
   };
 
   const handleStartFresh = async () => {
-    const fresh = createDiagnosticRun(repo.ownerId, 'initial_diagnostic');
+    const fresh = createDiagnosticRun(repo.ownerId, 'initial_diagnostic', new Date(), selectedMode);
     await repo.putDiagnosticRun(fresh);
     setActiveRun(fresh);
     setLastFeedback(null);
@@ -155,7 +179,8 @@ export const DiagnosticView: React.FC = () => {
       latencyMs,
       new Date(),
       {
-        transcriptUsed: isListeningItem && showTranscriptFallback,
+        // Sticky: stays true for the entire listening attempt even if transcript was hidden before submit
+        transcriptUsed: isListeningItem && transcriptEverExposed,
         selfAssessment,
       },
     );
@@ -167,6 +192,7 @@ export const DiagnosticView: React.FC = () => {
       updatedRun,
       curriculum.diagnosticItems,
       includeSpeaking,
+      diagnosticRuns,
     );
 
     if (!nextCandidate) {
@@ -183,7 +209,13 @@ export const DiagnosticView: React.FC = () => {
       setActiveRun(updatedRun);
     }
 
-    setLastFeedback({ correct: event.correct, text: feedbackEn });
+    const feedbackStatus: 'correct' | 'incorrect' | 'descriptive' =
+      event.evidenceType === 'limited_heuristic'
+        ? 'descriptive'
+        : event.correct
+          ? 'correct'
+          : 'incorrect';
+    setLastFeedback({ status: feedbackStatus, text: feedbackEn });
     resetItemUi();
     await refreshAll();
   };
@@ -257,6 +289,59 @@ export const DiagnosticView: React.FC = () => {
             </p>
           </div>
 
+          {/* Diagnostic Mode Selector (Quick vs Comprehensive) */}
+          {!activeRun && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Diagnostic mode">
+              <button
+                id="diag-mode-quick"
+                type="button"
+                role="radio"
+                aria-checked={selectedMode === 'quick'}
+                onClick={() => setSelectedMode('quick')}
+                className={`p-4 rounded-xl border text-left space-y-1 cursor-pointer ${
+                  selectedMode === 'quick'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
+                    : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)]/50'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-sm">Quick Diagnostic</span>
+                  <span className="font-stat text-xs px-2 py-0.5 rounded bg-[var(--surface)] text-[var(--ink-muted)]">
+                    {getDiagnosticTargetCount('quick', includeSpeaking)} items · ~5 min
+                  </span>
+                </div>
+                <p className="text-xs text-[var(--ink-muted)]">
+                  Fast initial B1-centered placement across all skills with wider provisional
+                  credible intervals.
+                </p>
+              </button>
+
+              <button
+                id="diag-mode-comprehensive"
+                type="button"
+                role="radio"
+                aria-checked={selectedMode === 'comprehensive'}
+                onClick={() => setSelectedMode('comprehensive')}
+                className={`p-4 rounded-xl border text-left space-y-1 cursor-pointer ${
+                  selectedMode === 'comprehensive'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
+                    : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)]/50'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-sm">Comprehensive Diagnostic</span>
+                  <span className="font-stat text-xs px-2 py-0.5 rounded bg-[var(--surface)] text-[var(--ink-muted)]">
+                    {getDiagnosticTargetCount('comprehensive', includeSpeaking)} items · ~20–25 min
+                  </span>
+                </div>
+                <p className="text-xs text-[var(--ink-muted)]">
+                  Deep adaptive assessment (9 verified items per core skill) for much tighter
+                  posterior SD &amp; 95% credible intervals. Pausable anytime.
+                </p>
+              </button>
+            </div>
+          )}
+
           <label className="flex items-center gap-2.5 text-sm cursor-pointer">
             <input
               type="checkbox"
@@ -278,8 +363,8 @@ export const DiagnosticView: React.FC = () => {
               className="retoma-btn-primary px-5 py-2.5 text-sm"
             >
               {activeRun?.status === 'paused'
-                ? `Resume Diagnostic (${activeRun.responses.length}/${totalTargetItems} answered)`
-                : 'Begin Adaptive Diagnostic'}
+                ? `Resume ${effectiveMode === 'comprehensive' ? 'Comprehensive' : 'Quick'} Diagnostic (${activeRun.responses.length}/${totalTargetItems} answered)`
+                : `Begin ${selectedMode === 'comprehensive' ? 'Comprehensive' : 'Quick'} Diagnostic`}
             </button>
             {lastCompletedRun && (
               <button
@@ -288,7 +373,7 @@ export const DiagnosticView: React.FC = () => {
                 className="retoma-btn-secondary px-4 py-2.5 text-sm inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Start Fresh Reassessment</span>
+                <span>Start Fresh Reassessment (Unseen Items First)</span>
               </button>
             )}
           </div>
@@ -345,7 +430,7 @@ export const DiagnosticView: React.FC = () => {
                   <button
                     id="diag-transcript-fallback-btn"
                     type="button"
-                    onClick={() => setShowTranscriptFallback((v) => !v)}
+                    onClick={handleToggleTranscript}
                     className="text-xs text-[var(--accent)] hover:underline px-2 min-h-[36px] cursor-pointer"
                   >
                     {showTranscriptFallback
@@ -362,8 +447,18 @@ export const DiagnosticView: React.FC = () => {
                   <p className="font-editorial text-base italic border-t border-[var(--border)] pt-2">
                     «{currentItem.audioTextEs}»{' '}
                     <span className="not-italic text-xs text-[var(--warn)] block mt-1">
-                      Transcript fallback active: response will be recorded with reduced listening weight.
+                      Transcript exposed: this listening attempt is permanently marked as
+                      limited_heuristic evidence even if you hide the transcript.
                     </span>
+                  </p>
+                )}
+                {!showTranscriptFallback && transcriptEverExposed && (
+                  <p
+                    id="diag-transcript-sticky-notice"
+                    className="text-xs text-[var(--warn)] border-t border-[var(--border)] pt-2"
+                  >
+                    Transcript was revealed earlier on this item — this attempt remains logged as
+                    limited listening evidence.
                   </p>
                 )}
               </div>
@@ -407,6 +502,7 @@ export const DiagnosticView: React.FC = () => {
                     placeholder="Escribe 2–3 oraciones completas y variadas en español..."
                     className="retoma-input w-full text-base"
                   />
+                  <SpanishAccentBar onInsert={(ch) => setAnswer((prev) => prev + ch)} />
                   <div className="retoma-subtle p-3.5 space-y-2">
                     <div className="text-xs text-[var(--ink-muted)]">
                       <strong>Offline self-assessment (optional):</strong> Because offline rules
@@ -433,15 +529,18 @@ export const DiagnosticView: React.FC = () => {
                   </div>
                 </>
               ) : (
-                <input
-                  id="diagnostic-short-input"
-                  type="text"
-                  value={answer}
-                  onChange={(e) => setAnswer(e.target.value)}
-                  placeholder="Type your Spanish answer (ñ is distinct from n)..."
-                  className="retoma-input w-full text-base"
-                  autoComplete="off"
-                />
+                <>
+                  <input
+                    id="diagnostic-short-input"
+                    type="text"
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    placeholder="Type your Spanish answer (ñ is distinct from n)..."
+                    className="retoma-input w-full text-base"
+                    autoComplete="off"
+                  />
+                  <SpanishAccentBar onInsert={(ch) => setAnswer((prev) => prev + ch)} />
+                </>
               )}
 
               <div className="flex flex-wrap items-center gap-2.5">
@@ -476,13 +575,27 @@ export const DiagnosticView: React.FC = () => {
 
           {lastFeedback && (
             <div
-              className={`p-3.5 rounded-xl text-sm border ${
-                lastFeedback.correct
+              id="diagnostic-last-feedback"
+              data-feedback-status={lastFeedback.status}
+              className={`p-3.5 rounded-xl text-sm border flex items-start gap-2.5 ${
+                lastFeedback.status === 'correct'
                   ? 'bg-[var(--accent-soft)] border-[var(--accent)]/30 text-[var(--ink)]'
-                  : 'bg-[var(--warn-soft)] border-[var(--warn)]/30 text-[var(--ink)]'
+                  : lastFeedback.status === 'descriptive'
+                    ? 'bg-[var(--surface-subtle)] border-[var(--border)] text-[var(--ink)]'
+                    : 'bg-[var(--warn-soft)] border-[var(--warn)]/30 text-[var(--ink)]'
               }`}
             >
-              <strong>Previous item:</strong> {lastFeedback.text}
+              {lastFeedback.status === 'descriptive' && (
+                <Info className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+              )}
+              <div>
+                <strong>
+                  {lastFeedback.status === 'descriptive'
+                    ? 'Descriptive feedback (unverified offline):'
+                    : 'Previous item:'}
+                </strong>{' '}
+                {lastFeedback.text}
+              </div>
             </div>
           )}
         </section>

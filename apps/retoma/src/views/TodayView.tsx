@@ -34,6 +34,7 @@ export const TodayView: React.FC = () => {
   const {
     profile,
     curriculum,
+    events,
     allLexemes,
     vocabCards,
     grammarMastery,
@@ -41,11 +42,14 @@ export const TodayView: React.FC = () => {
     skillEstimates,
     diagnosticRuns,
     inactivityStatus,
+    activeDailySession,
+    startDailySession,
     updateProfile,
     setActiveTab,
     setPracticeSubmode,
     setSelectedConceptId,
     setSelectedPassageId,
+    setSelectedListeningId,
     setSelectedScenarioId,
   } = useRetoma();
 
@@ -53,6 +57,14 @@ export const TodayView: React.FC = () => {
     profile?.defaultDurationMinutes ?? 10,
   );
   const [energy, setEnergy] = useState<EnergyMode>(profile?.defaultEnergy ?? 'normal');
+  const [onboardingDismissed, setOnboardingDismissed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem('retoma_onboarding_dismissed_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   const pausedDiagnostic = useMemo(
     () => diagnosticRuns.find((r) => r.status === 'paused' || r.status === 'in_progress'),
@@ -79,6 +91,7 @@ export const TodayView: React.FC = () => {
       recentErrors: errors,
       skillEstimates,
       daysInactive: inactivityStatus.daysInactive,
+      learningEvents: events,
       durationMinutes: duration,
       energy,
     });
@@ -91,6 +104,7 @@ export const TodayView: React.FC = () => {
     errors,
     skillEstimates,
     inactivityStatus.daysInactive,
+    events,
     duration,
     energy,
   ]);
@@ -106,8 +120,20 @@ export const TodayView: React.FC = () => {
   };
 
   const launchDailySession = () => {
+    if (!activeDailySession && sessionPlan) {
+      startDailySession(sessionPlan);
+    }
     setActiveTab('practice');
     setPracticeSubmode('daily_session');
+  };
+
+  const dismissOnboarding = () => {
+    setOnboardingDismissed(true);
+    try {
+      window.localStorage.setItem('retoma_onboarding_dismissed_v1', '1');
+    } catch {
+      // ignore
+    }
   };
 
   const launchDiagnostic = () => {
@@ -189,7 +215,9 @@ export const TodayView: React.FC = () => {
           >
             <Play className="w-4 h-4" />
             <span>
-              Begin Session (~{Math.max(1, Math.round(sessionPlan.totalEstimatedMinutes))} min)
+              {activeDailySession
+                ? `Resume Session (Step ${activeDailySession.stepIndex + 1}/${activeDailySession.plan.items.length})`
+                : `Begin Session (~${Math.max(1, Math.round(sessionPlan.totalEstimatedMinutes))} min)`}
             </span>
           </button>
         </div>
@@ -338,6 +366,10 @@ export const TodayView: React.FC = () => {
                       setSelectedPassageId(item.passageId ?? null);
                       setActiveTab('practice');
                       setPracticeSubmode('reading_studio');
+                    } else if (item.kind === 'listening_activity') {
+                      setSelectedListeningId(item.listeningActivityId ?? null);
+                      setActiveTab('practice');
+                      setPracticeSubmode('listening_studio');
                     } else if (item.kind === 'conversation_prompt') {
                       setSelectedScenarioId(item.scenarioId ?? null);
                       setActiveTab('conversation');
@@ -352,6 +384,44 @@ export const TodayView: React.FC = () => {
           </ul>
         </div>
       </section>
+
+      {/* Returning Intermediate Orientation (dismissible, non-blocking, shown before first event) */}
+      {events.length === 0 && !onboardingDismissed && (
+        <section
+          id="returning-onboarding-card"
+          className="retoma-card p-5 space-y-3 border-l-4 border-l-[var(--accent)]"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-stat uppercase tracking-wider text-[var(--accent)]">
+                Built for Returning Intermediate Learners (B1 → B2/C1)
+              </p>
+              <h2 className="text-lg font-semibold mt-0.5">How Retoma works without streaks or reset gates</h2>
+            </div>
+            <button
+              type="button"
+              onClick={dismissOnboarding}
+              className="text-xs text-[var(--ink-muted)] hover:text-[var(--ink)] px-2 py-1 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[var(--ink-muted)]">
+            <li className="p-3 rounded-lg bg-[var(--surface-subtle)] space-y-1">
+              <strong className="text-[var(--ink)] block">1. Start immediately or map baseline</strong>
+              Tap <em>Begin Session</em> above right away, or run the Quick (12-item) / Comprehensive (49-item) adaptive diagnostic below.
+            </li>
+            <li className="p-3 rounded-lg bg-[var(--surface-subtle)] space-y-1">
+              <strong className="text-[var(--ink)] block">2. Exposure-aware variety</strong>
+              Your daily queue rotates across 500 lemmas, 300 grammar drills, 50 passages, 50 listening clips, and 30 dialogues with zero streak penalties.
+            </li>
+            <li className="p-3 rounded-lg bg-[var(--surface-subtle)] space-y-1">
+              <strong className="text-[var(--ink)] block">3. Offline &amp; private by default</strong>
+              All progress lives in local IndexedDB with full JSON backup/restore in Progress. Optional AI remains off unless you enable it.
+            </li>
+          </ul>
+        </section>
+      )}
 
       {/* Diagnostic Prompt Card (below primary session CTA so returning learners start in 1–2 taps) */}
       {(!hasCompletedDiagnostic || pausedDiagnostic) && (
@@ -374,8 +444,8 @@ export const TodayView: React.FC = () => {
                 : 'Map your receptive vs. productive baseline'}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--ink-muted)] max-w-2xl">
-              Adapts from B1 across reading, listening, vocabulary, grammar, writing, and optional
-              speech. Pause and resume anytime.
+              Choose Quick (~5 min, 12 items) or Comprehensive (~20 min, 49 items for tighter
+              uncertainty intervals). Pause and resume anytime.
             </p>
           </div>
           <button

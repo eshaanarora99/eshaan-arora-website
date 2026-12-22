@@ -13,11 +13,18 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/lab/retoma/');
 
-    // 1. Today shell & adaptive session composer
+    // 1. Today shell, returning onboarding & adaptive session composer
     await expect(
       page.getByRole('heading', { name: /Pick up where your fluency left off/i }),
     ).toBeVisible();
+    await expect(page.locator('#returning-onboarding-card')).toBeVisible();
     await expect(page.getByText(/Why this plan:/i)).toBeVisible();
+
+    const shotDir = process.env.RETOMA_SHOT_DIR;
+    const snap = async (name: string) => {
+      if (shotDir) await page.screenshot({ path: `${shotDir}/${name}`, fullPage: false });
+    };
+    await snap('desktop-today.png');
 
     // Theme toggle works and persists data-theme
     await page.locator('#theme-toggle-btn').click();
@@ -25,21 +32,57 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     await page.locator('#theme-toggle-btn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-    // 2. Start Diagnostic, answer 1 item, Pause & Save, reload, Resume
+    // 1b. Daily Session progress preservation when navigating to a specialized workspace & back + SpanishAccentBar
+    await page.locator('#start-daily-session-btn').click();
+    await expect(page.locator('#daily-session-step-counter')).toContainText('Step 1 /');
+    await snap('desktop-daily-session.png');
+    // Test accessible Spanish accent bar inserts ñ into input
+    const vocabInput = page.locator('#session-vocab-input');
+    if (await vocabInput.isVisible()) {
+      await page.getByRole('button', { name: 'Insert ñ' }).click();
+      await expect(vocabInput).toHaveValue('ñ');
+      await vocabInput.fill('');
+      await page.getByRole('button', { name: /Reveal \(Self-Rate Only\)/i }).click();
+      await page.locator('#session-fsrs-3').click();
+    }
+    await expect(page.locator('#daily-session-step-counter')).toContainText('Step 2 /');
+    // Navigate away to Reading Studio -> resume banner must appear and preserve Step 2!
+    await page.locator('#nav-desktop-practice').click();
+    await page.locator('#practice-module-reading_studio').click();
+    await expect(page.locator('#resume-daily-session-banner')).toContainText('Step 2 of');
+    await page.locator('#return-to-daily-session-btn').click();
+    await expect(page.locator('#daily-session-step-counter')).toContainText('Step 2 /');
+
+    // 2. Diagnostic Modes (Quick vs Comprehensive), Sticky Transcript Exposure, Neutral Descriptive Feedback, Pause & Resume
+    await page.locator('#nav-desktop-today').click();
     await page.locator('#start-diagnostic-btn').click();
+    await expect(page.locator('#diag-mode-quick')).toBeVisible();
+    await expect(page.locator('#diag-mode-comprehensive')).toContainText('49 items');
+    await snap('desktop-diagnostic-modes.png');
+
     await page.locator('#diagnostic-begin-btn').click();
-    await expect(page.getByText(/Item 1 of/i)).toBeVisible();
+    await expect(page.getByText(/Item 1 of 12/i)).toBeVisible();
     await page.locator('#diag-option-1').click();
-    await expect(page.getByText(/Item 2 of/i)).toBeVisible();
-    // Item 2 is listening — options must be disabled until audio played or fallback toggled
+    await expect(page.getByText(/Item 2 of 12/i)).toBeVisible();
+    // Item 2 is listening — options must be disabled until audio played or transcript exposed
     await expect(page.locator('#diag-option-0')).toBeDisabled();
+    // Expose transcript, then HIDE transcript -> sticky notice must persist & answer logs as descriptive limited_heuristic!
+    await page.locator('#diag-transcript-fallback-btn').click();
+    await expect(page.getByText(/permanently marked as limited_heuristic/i)).toBeVisible();
+    await page.locator('#diag-transcript-fallback-btn').click();
+    await expect(page.locator('#diag-transcript-sticky-notice')).toBeVisible();
+    await page.locator('#diag-option-0').click();
+    await expect(page.locator('#diagnostic-last-feedback')).toHaveAttribute(
+      'data-feedback-status',
+      'descriptive',
+    );
     await page.locator('#diagnostic-pause-btn').click();
     await expect(page.getByText(/Diagnostic Paused/i)).toBeVisible();
 
     // Reload page and confirm persisted pause state in IndexedDB
     await page.reload();
     await page.locator('#nav-desktop-today').click();
-    await expect(page.getByText(/Paused Diagnostic \(1 items answered\)/i)).toBeVisible();
+    await expect(page.getByText(/Paused Diagnostic \(2 items answered\)/i)).toBeVisible();
 
     // 3. FSRS Vocabulary Review (verified check vs self-rated)
     await page.locator('#nav-desktop-practice').click();
@@ -58,7 +101,7 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     await page.locator('#grammar-drill-submit-gex-conj-1').click();
     await expect(page.getByText(/Correct\./i)).toBeVisible();
 
-    // 5. Reading & Listening Studio + clickable vocab extraction
+    // 5. Reading Studio + clickable vocab extraction
     await page.locator('#nav-desktop-practice').click();
     await page.locator('#practice-module-reading_studio').click();
     await page.locator('#reading-toggle-translations-btn').click();
@@ -108,6 +151,7 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     await expect(page.getByText(/Historical θ/i)).toBeVisible();
     await expect(page.getByText(/rasch-1pl-v2\.0/i)).toBeVisible();
     await expect(page.getByText(/Persistent Error History/i)).toBeVisible();
+    await snap('desktop-progress.png');
     await page.locator('#simulate-inactivity-btn').click();
     await expect(page.locator('#rust-recovery-banner')).toBeVisible();
     await page.locator('#launch-recovery-btn').click();
@@ -122,8 +166,14 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
+    const shotDir = process.env.RETOMA_SHOT_DIR;
+    const snap = async (name: string) => {
+      if (shotDir) await page.screenshot({ path: `${shotDir}/${name}`, fullPage: false });
+    };
+
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/lab/retoma/', { waitUntil: 'networkidle' });
+    await snap('mobile-today.png');
 
     // Returning learner can begin meaningful Spanish practice within 1–2 interactions above the fold
     const startBtn = page.locator('#start-daily-session-btn');
@@ -149,6 +199,11 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
       );
       expect(tabOverflow, `Horizontal overflow detected on mobile tab: ${tab}`).toBe(false);
     }
+
+    // Capture Mobile Listening Studio screenshot
+    await page.locator('#nav-mobile-practice').click();
+    await page.locator('#practice-module-listening_studio').click();
+    await snap('mobile-listening.png');
 
     expect(errors).toEqual([]);
   });

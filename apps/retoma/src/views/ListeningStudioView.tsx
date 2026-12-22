@@ -18,6 +18,7 @@ import type { CefrLevel, ListeningActivity } from '../types/domain';
 import { speakSpanish, stopSpeaking } from '../speech/speechService';
 import { normalizeSpanish, tokenizeSpanish } from '../engine/spanishText';
 import { analyzeSpanishText } from '../engine/errorAnalyzer';
+import { SpanishAccentBar } from '../components/SpanishAccentBar';
 
 type StudioTab = 'comprehension' | 'dictation' | 'shadowing' | 'oral_summary';
 
@@ -52,6 +53,7 @@ export const ListeningStudioView: React.FC = () => {
   const {
     curriculum,
     profile,
+    selectedListeningId,
     setPracticeSubmode,
     recordLearningEvent,
     recordError,
@@ -60,7 +62,15 @@ export const ListeningStudioView: React.FC = () => {
   const activities = curriculum?.listeningActivities ?? [];
   const [cefrFilter, setCefrFilter] = useState<'ALL' | CefrLevel>('ALL');
   const [formatFilter, setFormatFilter] = useState<'ALL' | ListeningActivity['format']>('ALL');
-  const [selectedId, setSelectedId] = useState<string>(activities[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState<string>(
+    selectedListeningId ?? activities[0]?.id ?? '',
+  );
+
+  useEffect(() => {
+    if (selectedListeningId) {
+      setSelectedId(selectedListeningId);
+    }
+  }, [selectedListeningId]);
   const [tab, setTab] = useState<StudioTab>('comprehension');
   const [rate, setRate] = useState(0.95);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -616,8 +626,9 @@ export const ListeningStudioView: React.FC = () => {
               value={dictationInput}
               onChange={(e) => setDictationInput(e.target.value)}
               placeholder="Escribe exactamente lo que escuchas..."
-              className="retoma-input w-full text-sm"
+              className="retoma-input w-full text-base"
             />
+            <SpanishAccentBar onInsert={(ch) => setDictationInput((prev) => prev + ch)} />
             <div className="flex items-center gap-2">
               <button
                 id="dictation-submit-btn"

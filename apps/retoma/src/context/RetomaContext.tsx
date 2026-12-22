@@ -34,6 +34,7 @@ import {
 import { detectInactivity, type InactivityStatus } from '../engine/recovery';
 import { computeAnalyticsSnapshot, type AnalyticsSnapshot } from '../engine/analytics';
 import { normalizeSpanish, sanitizeUntrustedText } from '../engine/spanishText';
+import type { AdaptiveSessionPlan } from '../engine/sessionPlanner';
 
 export type NavTab = 'today' | 'practice' | 'conversation' | 'library' | 'progress';
 export type PracticeSubmode =
@@ -46,6 +47,31 @@ export type PracticeSubmode =
   | 'fluency_studio'
   | 'diagnostic'
   | 'recovery';
+
+export interface ActiveDailySessionState {
+  plan: AdaptiveSessionPlan;
+  stepIndex: number;
+  completedCount: number;
+  gradedCount: number;
+  gradedCorrectCount: number;
+  startedAt: string;
+  startedAtMs: number;
+}
+
+const DAILY_SESSION_STORAGE_KEY = 'retoma_active_daily_session_v1';
+
+function loadStoredDailySession(): ActiveDailySessionState | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(DAILY_SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as ActiveDailySessionState;
+    if (!parsed?.plan?.items || !Array.isArray(parsed.plan.items)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 interface RetomaContextValue {
   ready: boolean;
@@ -76,8 +102,16 @@ interface RetomaContextValue {
   setSelectedConceptId: (id: string | null) => void;
   selectedPassageId: string | null;
   setSelectedPassageId: (id: string | null) => void;
+  selectedListeningId: string | null;
+  setSelectedListeningId: (id: string | null) => void;
   selectedScenarioId: string | null;
   setSelectedScenarioId: (id: string | null) => void;
+  activeDailySession: ActiveDailySessionState | null;
+  startDailySession: (plan: AdaptiveSessionPlan) => void;
+  updateActiveDailySession: (
+    updater: (prev: ActiveDailySessionState) => ActiveDailySessionState | null,
+  ) => void;
+  clearActiveDailySession: () => void;
   sessionApiKey: string;
   setSessionApiKey: (key: string) => void;
   refreshAll: () => Promise<void>;
@@ -154,12 +188,60 @@ export const RetomaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [practiceSubmode, setPracticeSubmode] = useState<PracticeSubmode>('hub');
   const [selectedConceptId, setSelectedConceptId] = useState<string | null>(null);
   const [selectedPassageId, setSelectedPassageId] = useState<string | null>(null);
+  const [selectedListeningId, setSelectedListeningId] = useState<string | null>(null);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(null);
+  const [activeDailySession, setActiveDailySession] = useState<ActiveDailySessionState | null>(
+    loadStoredDailySession,
+  );
   // Volatile in-memory only; never written to IndexedDB or backups
   const [sessionApiKey, setSessionApiKey] = useState<string>('');
   const [isOffline, setIsOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
   );
+
+  const persistDailySession = useCallback((next: ActiveDailySessionState | null) => {
+    if (typeof window === 'undefined') return;
+    try {
+      if (next) window.sessionStorage.setItem(DAILY_SESSION_STORAGE_KEY, JSON.stringify(next));
+      else window.sessionStorage.removeItem(DAILY_SESSION_STORAGE_KEY);
+    } catch {
+      // Ignore storage quota / private mode restrictions
+    }
+  }, []);
+
+  const startDailySession = useCallback(
+    (plan: AdaptiveSessionPlan) => {
+      const next: ActiveDailySessionState = {
+        plan,
+        stepIndex: 0,
+        completedCount: 0,
+        gradedCount: 0,
+        gradedCorrectCount: 0,
+        startedAt: new Date().toISOString(),
+        startedAtMs: Date.now(),
+      };
+      setActiveDailySession(next);
+      persistDailySession(next);
+    },
+    [persistDailySession],
+  );
+
+  const updateActiveDailySession = useCallback(
+    (updater: (prev: ActiveDailySessionState) => ActiveDailySessionState | null) => {
+      setActiveDailySession((prev) => {
+        if (!prev) return null;
+        const next = updater(prev);
+        persistDailySession(next);
+        return next;
+      });
+    },
+    [persistDailySession],
+  );
+
+  const clearActiveDailySession = useCallback(() => {
+    setActiveDailySession(null);
+    persistDailySession(null);
+  }, [persistDailySession]);
 
   const setActiveTab = useCallback((tab: NavTab) => {
     setActiveTabState(tab);
@@ -636,8 +718,14 @@ export const RetomaProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setSelectedConceptId,
     selectedPassageId,
     setSelectedPassageId,
+    selectedListeningId,
+    setSelectedListeningId,
     selectedScenarioId,
     setSelectedScenarioId,
+    activeDailySession,
+    startDailySession,
+    updateActiveDailySession,
+    clearActiveDailySession,
     sessionApiKey,
     setSessionApiKey,
     refreshAll,

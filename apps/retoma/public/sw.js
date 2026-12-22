@@ -16,6 +16,7 @@ const CORE_ASSETS = (
         'content/vocabulary.json',
         'content/grammar.json',
         'content/passages.json',
+        'content/listening.json',
         'content/diagnostic-items.json',
         'content/conversation-scenarios.json',
         'content/benchmark-spanish.json',

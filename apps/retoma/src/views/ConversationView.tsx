@@ -24,6 +24,7 @@ import {
   startSpanishDictation,
   type RecognitionHandle,
 } from '../speech/speechService';
+import { SpanishAccentBar } from '../components/SpanishAccentBar';
 
 const CORRECTION_MODES: Array<{ id: CorrectionMode; label: string; desc: string }> = [
   { id: 'immersion', label: 'Immersion', desc: 'Protect flow; feedback only in end summary' },
@@ -478,7 +479,7 @@ export const ConversationView: React.FC = () => {
                   setInputChannel('text');
                 }}
                 placeholder="Escribe tu respuesta en español..."
-                className="retoma-input flex-1 text-sm sm:text-base"
+                className="retoma-input flex-1 text-base"
                 disabled={sending}
               />
               <button
@@ -506,6 +507,12 @@ export const ConversationView: React.FC = () => {
                 <span className="hidden sm:inline">Send</span>
               </button>
             </div>
+            <SpanishAccentBar
+              onInsert={(ch) => {
+                setInputText((prev) => prev + ch);
+                setInputChannel('text');
+              }}
+            />
 
             {learnerTurnCount > 0 && !activeSummary && (
               <div className="flex justify-end">

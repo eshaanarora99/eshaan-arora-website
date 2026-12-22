@@ -1,11 +1,11 @@
-const CACHE_VERSION = 'retoma-v2-122fcca53acc';
+const CACHE_VERSION = 'retoma-v2-0df80d0dc62c';
 const BASE_PATH = new URL('./', self.location).pathname;
 
 const RELATIVE_PRECACHE_ASSETS = [
   "",
   "assets/charts-DktA9dI3.js",
-  "assets/index-By8UN7QQ.js",
-  "assets/index-DEMds_-N.css",
+  "assets/index-CmCdmWL9.css",
+  "assets/index-DJR4_rXT.js",
   "assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
   "assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
   "assets/newsreader-latin-400-normal-BFBkh4jY.woff2",
@@ -39,6 +39,7 @@ const CORE_ASSETS = (
         'content/vocabulary.json',
         'content/grammar.json',
         'content/passages.json',
+        'content/listening.json',
         'content/diagnostic-items.json',
         'content/conversation-scenarios.json',
         'content/benchmark-spanish.json',
