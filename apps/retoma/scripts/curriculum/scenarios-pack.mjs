@@ -1,0 +1,1115 @@
+/**
+ * Phase 2 Conversation Scenarios Pack (`scen-p2-01` through `scen-p2-22`).
+ *
+ * 22 multi-turn scenarios spanning all 8 ConversationModes, CEFR A2 (3), B1 (9),
+ * B2 (8), C1 (2), everyday life, and all 10 learner interest domains.
+ */
+
+export const extraScenarios = [
+  {
+    id: 'scen-p2-01',
+    mode: 'everyday',
+    title: 'Compras en el mercado del barrio',
+    cefr: 'A2',
+    topics: ['travel_daily'],
+    settingEs: 'Estás en un mercado local comprando frutas y verduras frescas para preparar la cena.',
+    settingEn: 'You are at a local neighborhood market buying fresh produce to cook dinner.',
+    rolePartner: 'Don Ernesto (vendedor de frutas y verduras)',
+    roleLearner: 'Cliente del barrio',
+    openingEs: '¡Buenos días! Hoy llegaron mangos muy dulces y tomates recién cosechados. ¿Qué vas a preparar para cenar hoy?',
+    openingEnHint: 'He greets you, mentions fresh mangoes and tomatoes, and asks what you plan to cook tonight.',
+    suggestedOpeners: [
+      'Buenos días, quiero preparar una ensalada fresca y algo sencillo con pasta.',
+      'Hola, hoy busco verduras para hacer una sopa y un poco de fruta para el desayuno.',
+    ],
+    turns: [
+      {
+        partnerEs: '¡Qué buena idea! Para eso te recomiendo estos tomates rojos y un aguacate que ya está listo para hoy. ¿Cuántos kilos necesitas?',
+        partnerEnHint: 'He recommends ripe tomatoes and an avocado ready for today, and asks how much you need.',
+        focusGoalEn: 'State quantities politely and ask about the price per kilo or piece.',
+        suggestedExpressions: [
+          'Deme medio kilo de tomates y dos aguacates, por favor.',
+          '¿A cuánto está el kilo de mangos hoy?',
+        ],
+      },
+      {
+        partnerEs: 'Los mangos están a buen precio esta semana porque es temporada. ¿También necesitas cilantro, limón o alguna hierba fresca?',
+        partnerEnHint: 'He says mangoes are affordable in season and asks if you need cilantro, limes, or herbs.',
+        focusGoalEn: 'Add one or two small items or politely decline and ask for the total.',
+        suggestedExpressions: [
+          'Sí, por favor, también llevo unos limones y un manojo de cilantro.',
+          'Con eso está bien, gracias. ¿Cuánto sería en total?',
+        ],
+      },
+      {
+        partnerEs: 'Son ciento veinte pesos en total. ¿Pagas en efectivo o con tarjeta? Si traes tu bolsa reutilizable, te lo acomodo aquí.',
+        partnerEnHint: 'He gives the total, asks cash or card, and offers to pack your reusable bag.',
+        focusGoalEn: 'Confirm payment method and thank him warmly.',
+        suggestedExpressions: [
+          'Pago con tarjeta, por favor, y aquí tengo mi bolsa.',
+          'Aquí tiene en efectivo. ¡Muchas gracias por la recomendación!',
+        ],
+      },
+    ],
+    closingEs: '¡A ti! Que te quede deliciosa la cena y nos vemos la próxima semana.',
+  },
+  {
+    id: 'scen-p2-02',
+    mode: 'everyday',
+    title: 'Conocer a un vecino nuevo en el edificio',
+    cefr: 'A2',
+    topics: ['travel_daily', 'urban_housing'],
+    settingEs: 'Te acabas de mudar a un edificio tranquilo y te encuentras con tu vecina en el vestíbulo.',
+    settingEn: 'You just moved into a quiet apartment building and meet your neighbor in the lobby.',
+    rolePartner: 'Lucía (vecina del tercer piso)',
+    roleLearner: 'Nuevo residente del edificio',
+    openingEs: '¡Hola! Creo que eres el vecino nuevo del cuarto piso, ¿verdad? Yo soy Lucía, vivo en el tercero. ¿Cómo te ha ido con la mudanza?',
+    openingEnHint: 'Lucía introduces herself from the third floor and asks how your move has been going.',
+    suggestedOpeners: [
+      '¡Hola, Lucía! Mucho gusto. Todavía tengo varias cajas, pero el departamento me encanta.',
+      '¡Qué gusto conocerte! La mudanza fue un poco cansada, pero ya casi termino de acomodar todo.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Al principio siempre hay mil cajas por todas partes. Si necesitas recomendaciones del barrio, conozco una panadería excelente y un parque muy bonito cerca.',
+        partnerEnHint: 'She offers neighborhood recommendations like a bakery and a nearby park.',
+        focusGoalEn: 'Ask a simple follow-up question about where those places are or about everyday services nearby.',
+        suggestedExpressions: [
+          '¡Qué bien! ¿Dónde queda esa panadería exactamente?',
+          'Me vendría muy bien saber dónde hay una farmacia o un supermercado cercano.',
+        ],
+      },
+      {
+        partnerEs: 'Está a solo tres cuadras hacia el sur, justo frente a la plaza. Por cierto, ¿sabes ya qué días pasa el camión de reciclaje en el edificio?',
+        partnerEnHint: 'She gives directions and asks if you already know the building’s recycling schedule.',
+        focusGoalEn: 'Say you do not know yet and ask how building routines work.',
+        suggestedExpressions: [
+          'Todavía no lo sé, ¿me podrías decir qué días y a qué hora?',
+          'No me lo explicaron al llegar; ¿dónde se dejan las bolsas de reciclaje?',
+        ],
+      },
+      {
+        partnerEs: 'Los martes y jueves por la noche bajamos las bolsas al patio interior. Si algún día necesitas una herramienta o algo, toca mi puerta sin pena.',
+        partnerEnHint: 'She explains recycling is Tuesday and Thursday evenings and offers help anytime.',
+        focusGoalEn: 'Thank her sincerely and reciprocate the friendly offer.',
+        suggestedExpressions: [
+          'Muchas gracias por el dato, Lucía. Lo voy a anotar ahora mismo.',
+          'Qué amable eres; cualquier cosa que necesites, también estoy en el cuarto piso.',
+        ],
+      },
+    ],
+    closingEs: '¡Bienvenido al edificio! Nos vamos viendo por los pasillos.',
+  },
+  {
+    id: 'scen-p2-03',
+    mode: 'travel',
+    title: 'Comprar boletos en la estación de tren',
+    cefr: 'A2',
+    topics: ['travel_daily'],
+    settingEs: 'Estás en la taquilla de una estación de tren comprando un boleto de ida y vuelta para una excursión de un día.',
+    settingEn: 'You are at a train station ticket counter buying a round-trip ticket for a day trip.',
+    rolePartner: 'Empleado de taquilla',
+    roleLearner: 'Viajero comprando un boleto',
+    openingEs: 'Buenas tardes, bienvenido a la estación central. ¿A qué ciudad viaja y para qué día necesita su boleto?',
+    openingEnHint: 'The clerk asks where you are traveling and for which day you need a ticket.',
+    suggestedOpeners: [
+      'Buenas tardes, quiero un boleto de ida y vuelta a Toledo para mañana por la mañana.',
+      'Hola, necesito viajar a Puebla mañana temprano y regresar por la tarde.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Tenemos salidas a las ocho y media y a las diez de la mañana. El tren de las ocho y media es directo y tarda solo cuarenta minutos. ¿Cuál prefiere?',
+        partnerEnHint: 'He offers 8:30 AM (direct, 40 minutes) or 10:00 AM and asks your preference.',
+        focusGoalEn: 'Choose a departure time and state when you want to return.',
+        suggestedExpressions: [
+          'Prefiero el tren directo de las ocho y media, por favor.',
+          'Para el regreso, ¿hay algún tren alrededor de las seis de la tarde?',
+        ],
+      },
+      {
+        partnerEs: 'Sí, hay un tren de regreso a las seis y cuarto. ¿Prefiere asiento junto a la ventanilla o en el pasillo?',
+        partnerEnHint: 'He confirms a 6:15 PM return train and asks whether you prefer a window or aisle seat.',
+        focusGoalEn: 'State your seat preference and ask about platform number or boarding time.',
+        suggestedExpressions: [
+          'Junto a la ventanilla, por favor. ¿Con cuánto tiempo debo llegar?',
+          'En el pasillo está bien. ¿De qué andén sale el tren mañana?',
+        ],
+      },
+      {
+        partnerEs: 'El andén se anuncia quince minutos antes en las pantallas principales, así que conviene llegar veinte minutos antes. ¿Quiere el boleto impreso o en el teléfono?',
+        partnerEnHint: 'He explains platform announcements and asks if you want a printed or mobile ticket.',
+        focusGoalEn: 'Confirm ticket format and close the transaction politely.',
+        suggestedExpressions: [
+          'Impreso, por favor, para tenerlo a la mano.',
+          'Prefiero recibirlo en el teléfono si es posible. Muchas gracias.',
+        ],
+      },
+    ],
+    closingEs: 'Aquí tiene su boleto confirmado. ¡Que disfrute mucho el viaje mañana!',
+  },
+  {
+    id: 'scen-p2-04',
+    mode: 'everyday',
+    title: 'Llevar el auto al taller mecánico',
+    cefr: 'B1',
+    topics: ['automobiles', 'travel_daily'],
+    settingEs: 'Dejas tu automóvil en un taller de confianza para un servicio preventivo y revisar un ruido en los frenos.',
+    settingEn: 'You are dropping off your car at a trusted mechanic shop for routine maintenance and a brake noise.',
+    rolePartner: 'Carlos (jefe de taller)',
+    roleLearner: 'Dueño del automóvil',
+    openingEs: 'Buenos días, pasa por aquí. Vi tu cita para el servicio de los sesenta mil kilómetros. Además del cambio de aceite, ¿has notado algún ruido o detalle raro al manejar?',
+    openingEnHint: 'Carlos sees your 60,000 km service appointment and asks if you noticed any unusual noise or issue.',
+    suggestedOpeners: [
+      'Buenos días, Carlos. Desde hace una semana escucho un chirrido suave al frenar en bajada.',
+      'En general anda bien, pero siento una ligera vibración en el volante cuando voy en carretera.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Qué bueno que me avisas. Vamos a revisar las pastillas de freno, los discos y la alineación. ¿Necesitas el auto hoy mismo o podrías recogerlo mañana por la mañana?',
+        partnerEnHint: 'He will inspect brake pads, rotors, and alignment, and asks if you need the car today or tomorrow morning.',
+        focusGoalEn: 'Explain your schedule and ask for a cost estimate before major repairs.',
+        suggestedExpressions: [
+          'Si fuera posible, me ayudaría mucho recogerlo hoy antes de las seis.',
+          'Puedo pasar mañana, pero antes de cambiar piezas prefiero recibir un presupuesto.',
+        ],
+      },
+      {
+        partnerEs: 'Por supuesto, siempre llamamos antes de autorizar cualquier trabajo extra. Si solo son pastillas delanteras y el servicio básico, estaría listo a las cinco.',
+        partnerEnHint: 'He promises to call before extra work and says basic service plus front pads would be ready by 5 PM.',
+        focusGoalEn: 'Ask about warranty on parts or whether tire rotation is included in the basic service.',
+        suggestedExpressions: [
+          'Perfecto. ¿El servicio básico incluye la rotación de llantas y revisión de batería?',
+          '¿Las refacciones que instalan tienen garantía en caso de que siga el ruido?',
+        ],
+      },
+      {
+        partnerEs: 'Sí, la rotación y el diagnóstico de batería están incluidos, y damos seis meses de garantía en mano de obra y piezas. ¿A qué número prefieres que te mande el presupuesto?',
+        partnerEnHint: 'He confirms rotation, battery check, and 6-month warranty, and asks how to send the quote.',
+        focusGoalEn: 'Confirm preferred contact method and wrap up cleanly.',
+        suggestedExpressions: [
+          'Mándamelo por mensaje al mismo número de la cita, por favor.',
+          'Prefiero que me llames al celular después del mediodía. ¡Gracias, Carlos!',
+        ],
+      },
+    ],
+    closingEs: 'Quedó todo anotado. En cuanto revisemos los frenos te contacto para confirmarte.',
+  },
+  {
+    id: 'scen-p2-05',
+    mode: 'travel',
+    title: 'Organizar una excursión cultural en Oaxaca',
+    cefr: 'B1',
+    topics: ['travel_daily', 'history_politics'],
+    settingEs: 'Conversas con una guía local en Oaxaca para planear una visita a Monte Albán y talleres artesanales.',
+    settingEn: 'You are talking with a local guide in Oaxaca to plan a visit to Monte Albán and artisan workshops.',
+    rolePartner: 'Marisol (guía cultural independiente)',
+    roleLearner: 'Viajero interesado en historia y cultura local',
+    openingEs: '¡Bienvenidos a Oaxaca! Me da mucho gusto ayudarte a armar tu recorrido. ¿Te interesa enfocarte más en la historia prehispánica, en la gastronomía o en una combinación de ambas?',
+    openingEnHint: 'Marisol welcomes you to Oaxaca and asks whether you want to focus on pre-Hispanic history, food, or both.',
+    suggestedOpeners: [
+      'Me encantaría combinar la historia zapoteca de Monte Albán con una parada para probar cocina tradicional.',
+      'Principalmente me interesa entender la historia política de la región, aunque también quiero visitar un taller artesanal.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Excelente elección. Si salimos a las ocho de la mañana, evitamos el calor fuerte en Monte Albán y tenemos tiempo para explicar con calma la arquitectura de la Gran Plaza.',
+        partnerEnHint: 'She suggests departing at 8 AM to beat the heat at Monte Albán and explore the Great Plaza.',
+        focusGoalEn: 'Agree or adjust the timing and ask what you should bring or prepare.',
+        suggestedExpressions: [
+          'Salir a las ocho me parece ideal para caminar con calma.',
+          '¿Recomiendas llevar efectivo para las entradas y el almuerzo?',
+        ],
+      },
+      {
+        partnerEs: 'Sí, conviene traer sombrero, agua y algo de efectivo porque algunos talleres familiares no aceptan tarjeta. Por la tarde podemos ir a Teotitlán del Valle para ver tintes naturales.',
+        partnerEnHint: 'She advises bringing a hat, water, and cash, and proposes visiting Teotitlán del Valle for natural dyes.',
+        focusGoalEn: 'Express enthusiasm and ask a question about the artisans or historical continuity of the craft.',
+        suggestedExpressions: [
+          'Me llama mucho la atención cómo conservan técnicas tradicionales desde hace siglos.',
+          '¿Cuánto tiempo dura el trayecto hasta Teotitlán y a qué hora regresaríamos al centro?',
+        ],
+      },
+      {
+        partnerEs: 'El trayecto toma unos cuarenta minutos y estaríamos de vuelta alrededor de las cinco y media. ¿Te paso el itinerario completo y el costo por mensaje?',
+        partnerEnHint: 'She says it takes 40 minutes, returning around 5:30 PM, and offers to text the full itinerary and price.',
+        focusGoalEn: 'Confirm the booking details and thank her.',
+        suggestedExpressions: [
+          'Sí, por favor, envíamelo para confirmar hoy mismo el horario.',
+          'Suena un día muy completo; te confirmo en cuanto revise los detalles.',
+        ],
+      },
+    ],
+    closingEs: '¡Listo! Ya verás que vas a disfrutar muchísimo la historia y la gente de Oaxaca.',
+  },
+  {
+    id: 'scen-p2-06',
+    mode: 'travel',
+    title: 'Alquilar un vehículo para recorrer la Patagonia',
+    cefr: 'B1',
+    topics: ['travel_daily', 'automobiles'],
+    settingEs: 'Estás en una agencia de alquiler de autos en Bariloche eligiendo un vehículo apto para rutas de montaña y ripio.',
+    settingEn: 'You are at a car rental desk in Bariloche choosing a vehicle suited for mountain and gravel roads.',
+    rolePartner: 'Martín (asesor de agencia en Bariloche)',
+    roleLearner: 'Viajero planeando una ruta escénica',
+    openingEs: '¡Hola, bienvenido! Veo tu reserva para cinco días. Antes de asignarte el auto, contame un poco qué rutas pensás hacer para ver si un sedán alcanza o conviene algo más alto.',
+    openingEnHint: 'Martín checks your 5-day booking and asks about your planned routes to see if a sedan suffices or a higher-clearance vehicle is better.',
+    suggestedOpeners: [
+      'Hola, quiero hacer la Ruta de los Siete Lagos y también entrar a algunos miradores con camino de ripio.',
+      'Pensaba manejar hasta San Martín de los Andes y recorrer varios parques nacionales con dos maletas grandes.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Para la Ruta de los Siete Lagos el asfalto está muy bien, pero si vas a entrar a caminos de ripio te conviene una camioneta compacta con mejor despeje. ¿Preferís caja automática o manual?',
+        partnerEnHint: 'He notes paved roads are fine, but recommends a compact SUV for gravel roads, and asks automatic or manual.',
+        focusGoalEn: 'State your transmission preference and ask about the price difference and insurance coverage.',
+        suggestedExpressions: [
+          'Prefiero transmisión automática si tienen disponible. ¿Cuánto cambia la tarifa diaria?',
+          '¿El seguro básico cubre daños en el parabrisas o en las llantas por piedras de ripio?',
+        ],
+      },
+      {
+        partnerEs: 'El seguro básico no cubre cristales ni cubiertas en ripio, pero tenemos una cobertura intermedia que sí los incluye por un cargo moderado. Además, ¿pensás cruzar la frontera hacia Chile?',
+        partnerEnHint: 'He explains basic insurance excludes glass/tires on gravel, offers mid-tier coverage, and asks if you plan to cross into Chile.',
+        focusGoalEn: 'Clarify your itinerary and decide on the insurance option.',
+        suggestedExpressions: [
+          'No vamos a cruzar a Chile esta vez, así que solo circularemos dentro de Argentina.',
+          'Prefiero agregar la cobertura intermedia para manejar más tranquilo en caminos de tierra.',
+        ],
+      },
+      {
+        partnerEs: 'Muy buena decisión. El tanque se entrega lleno y se devuelve lleno, y te recomiendo descargar los mapas sin conexión porque hay tramos sin señal. ¿Revisamos el auto juntos afuera?',
+        partnerEnHint: 'He explains the full-to-full fuel policy, recommends offline maps, and invites you to inspect the car outside.',
+        focusGoalEn: 'Agree to the inspection and mention checking the spare tire or existing scratches.',
+        suggestedExpressions: [
+          'Claro, vamos a revisarlo juntos y anotar cualquier rayón previo en el formulario.',
+          'También me gustaría comprobar que lleve rueda de auxilio y chaleco reflectante.',
+        ],
+      },
+    ],
+    closingEs: 'Perfecto, ahí afuera ya lo tienen preparado. ¡Buen viaje por los lagos!',
+  },
+  {
+    id: 'scen-p2-07',
+    mode: 'role_play',
+    title: 'Reportar una fuga de agua a la administración',
+    cefr: 'B1',
+    topics: ['urban_housing', 'travel_daily'],
+    settingEs: 'Llamas a la administración de tu edificio porque detectaste una fuga debajo del fregadero de la cocina.',
+    settingEn: 'You call your building management office because you spotted a leak under the kitchen sink.',
+    rolePartner: 'Sra. Delgado (administradora del edificio)',
+    roleLearner: 'Inquilino reportando un problema urgente',
+    openingEs: 'Administración del edificio Robles, buenas tardes. Habla la señora Delgado. ¿En qué le puedo ayudar?',
+    openingEnHint: 'Mrs. Delgado answers for building management and asks how she can help.',
+    suggestedOpeners: [
+      'Buenas tardes, señora Delgado. Llamo del departamento 5B porque hay una fuga de agua debajo del fregadero.',
+      'Hola, quería reportar una filtración en la cocina que empezó hoy por la mañana y ya está mojando el mueble.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Entiendo, qué molestia. ¿Ya pudo cerrar la llave de paso debajo del fregadero para evitar que siga saliendo agua?',
+        partnerEnHint: 'She sympathizes and asks if you already shut off the valve under the sink.',
+        focusGoalEn: 'Describe what you already did to contain the water and explain how urgent it is.',
+        suggestedExpressions: [
+          'Sí, ya cerré la llave de paso y puse una cubeta, pero sigue goteando un poco.',
+          'Todavía no encuentro la llave exacta, aunque puse toallas para proteger el piso.',
+        ],
+      },
+      {
+        partnerEs: 'Hizo muy bien en avisar de inmediato. Nuestro plomero puede pasar hoy entre las cuatro y las seis de la tarde. ¿Habrá alguien en casa en ese horario?',
+        partnerEnHint: 'She says the plumber can come today between 4 and 6 PM and asks if someone will be home.',
+        focusGoalEn: 'Confirm availability or negotiate an alternative access arrangement.',
+        suggestedExpressions: [
+          'Sí, hoy trabajo desde casa y puedo abrirle sin problema entre las cuatro y las seis.',
+          'Salgo de una reunión a las cuatro y media; ¿podría pedirle que llegue después de esa hora?',
+        ],
+      },
+      {
+        partnerEs: 'Le paso esa nota al plomero para que llegue a partir de las cuatro y media. Si el mueble sufrió humedad, tomaremos fotos para que el propietario cubra la reparación. ¿Algún otro detalle?',
+        partnerEnHint: 'She notes the timing and assures you the owner covers moisture damage; asks if anything else is needed.',
+        focusGoalEn: 'Confirm follow-up communication and ask for a quick heads-up call.',
+        suggestedExpressions: [
+          'Le agradecería mucho si me avisa por teléfono diez minutos antes de que suba.',
+          'Muchas gracias por atenderlo tan rápido; quedo pendiente esta tarde.',
+        ],
+      },
+    ],
+    closingEs: 'Con mucho gusto. En cuanto el técnico salga hacia allá, le llamo para confirmarle.',
+  },
+  {
+    id: 'scen-p2-08',
+    mode: 'role_play',
+    title: 'Aclarar un cargo duplicado de internet residencial',
+    cefr: 'B1',
+    topics: ['technology_ai', 'travel_daily'],
+    settingEs: 'Contactas a soporte de tu proveedor de internet porque apareció un cargo duplicado y la velocidad bajó esta semana.',
+    settingEn: 'You contact your internet provider’s support because of a duplicate charge and slow speeds this week.',
+    rolePartner: 'Diego (agente de atención al cliente)',
+    roleLearner: 'Cliente solicitando aclaración y soporte técnico',
+    openingEs: 'Gracias por comunicarse con soporte de FibraNorte, le atiende Diego. ¿Con qué número de cuenta nos contacta y cuál es el motivo de su llamada?',
+    openingEnHint: 'Diego greets you and asks for your account details and reason for calling.',
+    suggestedOpeners: [
+      'Hola, Diego. Llamo porque en mi estado de cuenta de este mes aparece un cobro duplicado del plan de internet.',
+      'Buenas tardes, tengo dos asuntos: me cobraron dos veces la mensualidad y además la conexión ha estado muy inestable.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Permítame revisar el historial... En efecto, veo dos cargos el día cinco por un error del sistema de cobro automático. Podemos reembolsar uno o aplicarlo como saldo a favor el próximo mes. ¿Qué prefiere?',
+        partnerEnHint: 'He confirms the duplicate charge and asks whether you want a refund or credit toward next month.',
+        focusGoalEn: 'State your preference clearly and ask for a confirmation number and timeline.',
+        suggestedExpressions: [
+          'Prefiero que me hagan el reembolso directo a la tarjeta, por favor. ¿Cuántos días tarda?',
+          'Me sirve el saldo a favor siempre y cuando me envíen un comprobante por correo.',
+        ],
+      },
+      {
+        partnerEs: 'El reembolso tarda entre tres y cinco días hábiles y le envío el folio por correo en este momento. Respecto a la velocidad, ¿ha notado caídas en todos los dispositivos o solo por wifi?',
+        partnerEnHint: 'He gives a 3–5 business day timeline and asks whether slowdowns happen on all devices or just Wi-Fi.',
+        focusGoalEn: 'Describe the technical symptom concisely and mention what troubleshooting you already tried.',
+        suggestedExpressions: [
+          'Pasa tanto por cable como por wifi, sobre todo durante mis videollamadas por la mañana.',
+          'Ya reinicié el módem dos veces, pero la velocidad de subida sigue muy por debajo de lo contratado.',
+        ],
+      },
+      {
+        partnerEs: 'Aquí veo una pérdida intermitente de señal en la línea externa. Puedo agendar la visita de un técnico mañana por la mañana sin costo adicional. ¿Le queda bien entre nueve y once?',
+        partnerEnHint: 'He detects external line signal loss and offers a free technician visit tomorrow 9–11 AM.',
+        focusGoalEn: 'Confirm the appointment window and verify there will be no extra charge.',
+        suggestedExpressions: [
+          'Sí, de nueve a once me funciona perfecto. Solo confirmo que la visita no tiene costo, ¿cierto?',
+          'Excelente, anoté el folio de reembolso y espero al técnico mañana temprano.',
+        ],
+      },
+    ],
+    closingEs: 'Confirmado sin ningún costo adicional. En breve recibirá ambos folios en su correo electrónico.',
+  },
+  {
+    id: 'scen-p2-09',
+    mode: 'storytelling',
+    title: 'La noche del eclipse total en el desierto',
+    cefr: 'B1',
+    topics: ['astronomy', 'travel_daily'],
+    settingEs: 'Cuentas a una amiga cómo organizaste un viaje espontáneo al desierto para observar un eclipse y cielos despejados.',
+    settingEn: 'You tell a friend how you organized a trip to the desert to watch an eclipse and clear night skies.',
+    rolePartner: 'Elena (amiga aficionada a la fotografía)',
+    roleLearner: 'Narrador compartiendo la experiencia',
+    openingEs: '¡Por fin me cuentas! Vi tus fotos del cielo estrellado y del eclipse y me parecieron increíbles. ¿Cómo decidieron irse hasta el desierto?',
+    openingEnHint: 'Elena loved your sky and eclipse photos and asks how you decided to travel to the desert.',
+    suggestedOpeners: [
+      'Todo empezó cuando revisamos el pronóstico de nubes dos días antes y vimos que en la costa iba a estar nublado.',
+      'Llevaba años queriendo ver un eclipse en un lugar sin contaminación lumínica, así que manejamos cuatro horas hacia el interior.',
+    ],
+    turns: [
+      {
+        partnerEs: '¡Qué aventura! Me imagino que hacía bastante frío allá afuera. ¿Qué pasó justo en los minutos antes de la totalidad?',
+        partnerEnHint: 'She imagines it was chilly and asks what happened right before totality.',
+        focusGoalEn: 'Contrast background atmosphere (imperfect) with sudden events (preterite).',
+        suggestedExpressions: [
+          'Mientras bajaba la temperatura, el viento cambió de repente y el cielo tomó un tono plateado.',
+          'Todos estábamos en silencio cuando de pronto aparecieron las primeras estrellas en pleno día.',
+        ],
+      },
+      {
+        partnerEs: 'Se me pone la piel de gallina solo de escucharlo. ¿Pudiste tomar fotos o preferiste disfrutarlo sin la cámara?',
+        partnerEnHint: 'She gets goosebumps and asks whether you took photos or just watched without a camera.',
+        focusGoalEn: 'Explain your choice and describe a small funny or memorable detail.',
+        suggestedExpressions: [
+          'Al principio intenté ajustar el trípode, pero luego dejé la cámara para no perderme el momento.',
+          'Solo tomé dos fotos rápidas y después me dediqué a mirar la corona solar con binoculares.',
+        ],
+      },
+      {
+        partnerEs: 'Hiciste muy bien en vivir el momento. Después de esa experiencia, ¿ya tienes en mente algún otro evento astronómico para ver?',
+        partnerEnHint: 'She agrees you made the right call and asks if you have another astronomical event in mind.',
+        focusGoalEn: 'Share a future plan using future tense or expressions of hope/intention.',
+        suggestedExpressions: [
+          'Me gustaría planear un viaje para ver una lluvia de meteoros desde un observatorio.',
+          'El próximo año quiero visitar el norte de Chile para conocer sus cielos nocturnos.',
+        ],
+      },
+    ],
+    closingEs: 'Si armas otro viaje de estrellas, avísame con tiempo que esta vez sí me apunto.',
+  },
+  {
+    id: 'scen-p2-10',
+    mode: 'storytelling',
+    title: 'Recomendar tu saga de ciencia ficción favorita',
+    cefr: 'B1',
+    topics: ['scifi_fantasy'],
+    settingEs: 'En un club de lectura informal, explicas por qué una novela o saga de ciencia ficción te atrapó sin arruinar el final.',
+    settingEn: 'At an informal book club, you explain why a sci-fi or fantasy series hooked you without spoiling the ending.',
+    rolePartner: 'Andrés (compañero del club de lectura)',
+    roleLearner: 'Lector recomendando una obra',
+    openingEs: 'Oye, la semana pasada mencionaste una novela de ciencia ficción que no podías soltar. Estoy buscando algo nuevo para leer este mes. ¿De qué trata más o menos?',
+    openingEnHint: 'Andrés is looking for a new book this month and asks what your sci-fi recommendation is about.',
+    suggestedOpeners: [
+      'Trata sobre una expedición científica que recibe una señal misteriosa y debe tomar decisiones difíciles lejos de la Tierra.',
+      'Es una saga que mezcla política galáctica, ecología y dilemas éticos muy humanos, sin depender solo de batallas espaciales.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Suena justo al estilo que me gusta. ¿Qué hace que el mundo de esa historia se sienta creíble y no exagerado?',
+        partnerEnHint: 'He likes that style and asks what makes the worldbuilding feel believable.',
+        focusGoalEn: 'Explain two concrete strengths of the worldbuilding or character development.',
+        suggestedExpressions: [
+          'Lo que más me convenció es que la tecnología tiene límites reales y consecuencias sociales.',
+          'Además, los personajes cometen errores creíbles en lugar de tener siempre la respuesta perfecta.',
+        ],
+      },
+      {
+        partnerEs: 'Me encanta cuando un autor cuida esos detalles. Sin contarme spoilers, ¿hay algún giro en la trama que te sorprendió especialmente?',
+        partnerEnHint: 'He asks about a surprising plot turn without giving away spoilers.',
+        focusGoalEn: 'Hint at a turning point using narrative tenses and cautious phrasing.',
+        suggestedExpressions: [
+          'Sin arruinarte nada, hacia la mitad del libro cambia por completo la perspectiva sobre el conflicto principal.',
+          'Al comienzo parecía una historia de supervivencia, pero luego descubres que hay un misterio mucho más profundo.',
+        ],
+      },
+      {
+        partnerEs: 'Me convenciste por completo. ¿El ritmo es rápido desde el primer capítulo o conviene tenerle paciencia al inicio?',
+        partnerEnHint: 'He is sold and asks if the pacing starts fast or takes patience at the beginning.',
+        focusGoalEn: 'Give an honest pacing tip and wrap up your recommendation.',
+        suggestedExpressions: [
+          'Los primeros capítulos son un poco lentos porque presentan el escenario, pero después no puedes parar.',
+          'Arranca con mucho ritmo desde la primera escena, así que te atrapa enseguida.',
+        ],
+      },
+    ],
+    closingEs: 'Hoy mismo lo busco en la librería. Cuando termine el primer tomo, lo comentamos.',
+  },
+  {
+    id: 'scen-p2-11',
+    mode: 'open_ended',
+    title: 'Movilidad urbana: eléctricos, bicicletas y tránsito',
+    cefr: 'B1',
+    topics: ['automobiles', 'urban_housing'],
+    settingEs: 'Charlas con un colega sobre cómo se mueven en la ciudad y si los autos eléctricos realmente resuelven el tráfico.',
+    settingEn: 'You chat with a colleague about urban commuting and whether electric cars actually solve traffic congestion.',
+    rolePartner: 'Gabriel (compañero de trabajo)',
+    roleLearner: 'Colega compartiendo perspectivas sobre movilidad',
+    openingEs: 'Hoy tardé casi una hora en llegar por el tráfico de la avenida. A veces pienso en cambiar a un auto eléctrico, aunque igual me quedaría atascado. ¿Tú cómo ves el futuro del transporte en la ciudad?',
+    openingEnHint: 'Gabriel had a long commute, wonders about electric cars vs. congestion, and asks how you see urban transport evolving.',
+    suggestedOpeners: [
+      'Los autos eléctricos reducen emisiones y ruido, pero ocupan el mismo espacio en la calle que cualquier otro coche.',
+      'Creo que necesitamos combinar transporte público rápido con ciclovías seguras y vehículos eléctricos solo donde hagan falta.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Buen punto. En tu barrio, ¿qué falta para que más gente deje el auto en casa entre semana?',
+        partnerEnHint: 'He asks what is missing in your neighborhood for more people to leave their cars at home on weekdays.',
+        focusGoalEn: 'Identify practical barriers and propose realistic improvements.',
+        suggestedExpressions: [
+          'Falta mayor frecuencia en los autobuses y conexiones más directas con el metro.',
+          'Si hubiera estaciones de carga y estacionamientos cerca del tren, más personas combinarían ambos medios.',
+        ],
+      },
+      {
+        partnerEs: 'También influye dónde construimos viviendas. Si los departamentos accesibles están lejísimos del trabajo, la gente depende del coche casi por obligación, ¿no crees?',
+        partnerEnHint: 'He connects housing distance to car dependence and asks for your opinion.',
+        focusGoalEn: 'Agree or add nuance connecting housing location with daily commuting.',
+        suggestedExpressions: [
+          'Totalmente de acuerdo: la vivienda y el transporte son dos caras del mismo problema.',
+          'Por eso es tan importante tener barrios mixtos donde puedas caminar a tiendas, escuelas y oficinas.',
+        ],
+      },
+      {
+        partnerEs: 'Y para viajes fuera de la ciudad, ¿crees que los híbridos enchufables siguen siendo la opción más práctica hoy en día?',
+        partnerEnHint: 'He asks whether plug-in hybrids are still the most practical choice for out-of-town trips.',
+        focusGoalEn: 'Compare pros and cons briefly using contrastive connectors.',
+        suggestedExpressions: [
+          'Por ahora sí, porque te dan autonomía en carretera mientras la red de carga rápida termina de crecer.',
+          'Depende de cuánto viajes; para distancias medias, los eléctricos puros ya ofrecen bastante autonomía.',
+        ],
+      },
+    ],
+    closingEs: 'Qué buena plática. Ojalá pronto veamos más trenes frecuentes y menos embotellamientos.',
+  },
+  {
+    id: 'scen-p2-12',
+    mode: 'professional',
+    title: 'Entrevista para un puesto de analista de producto',
+    cefr: 'B1',
+    topics: ['business_strategy', 'technology_ai'],
+    settingEs: 'Participas en una entrevista profesional en español para un rol de analítica y estrategia de producto.',
+    settingEn: 'You are in a Spanish-language job interview for a product analytics and strategy role.',
+    rolePartner: 'Laura Mendoza (gerente de producto)',
+    roleLearner: 'Candidato al puesto de analista de producto',
+    openingEs: 'Mucho gusto, gracias por tomarte el tiempo de conversar con nosotros. Para empezar, cuéntame brevemente tu trayectoria y qué te atrajo de este puesto de analítica de producto.',
+    openingEnHint: 'Laura welcomes you and asks for a brief overview of your background and what drew you to this role.',
+    suggestedOpeners: [
+      'Muchas gracias por la oportunidad. He trabajado en analítica de datos y estrategia, y me entusiasma aplicar esos métodos directamente a decisiones de producto.',
+      'Mi experiencia combina modelos cuantitativos con trabajo cercano a equipos técnicos; busco un rol donde el análisis guíe mejoras reales para los usuarios.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Muy interesante ese perfil híbrido. ¿Podrías darme un ejemplo de una ocasión en la que los datos contradijeron la intuición del equipo y cómo lo comunicaste?',
+        partnerEnHint: 'She asks for an example where data contradicted team intuition and how you communicated it.',
+        focusGoalEn: 'Structure a concise professional story (situation, action, outcome).',
+        suggestedExpressions: [
+          'En un lanzamiento anterior, todos pensábamos que el precio era el freno principal, pero el análisis mostró otro problema.',
+          'Preparé una visualización clara con ejemplos concretos para que el equipo entendiera el hallazgo sin ponerse a la defensiva.',
+        ],
+      },
+      {
+        partnerEs: 'Me gusta cómo manejaste la comunicación. En nuestro equipo usamos herramientas de IA para acelerar consultas, pero cuidamos mucho la calidad. ¿Cómo equilibras rapidez y rigor?',
+        partnerEnHint: 'She asks how you balance speed and rigor when using AI tools in analytics.',
+        focusGoalEn: 'Describe a clear workflow habit combining speed with verification.',
+        suggestedExpressions: [
+          'Uso esas herramientas para explorar hipótesis rápido, pero siempre valido las consultas y los casos extremos manualmente.',
+          'Prefiero entregar una estimación preliminar bien documentada antes que un número exacto sin revisar.',
+        ],
+      },
+      {
+        partnerEs: 'Excelente enfoque. Antes de cerrar, ¿qué preguntas tienes sobre el equipo, la hoja de ruta o los retos de los próximos seis meses?',
+        partnerEnHint: 'She invites you to ask thoughtful questions about the team, roadmap, or upcoming challenges.',
+        focusGoalEn: 'Ask one or two sharp, professional questions showing genuine interest.',
+        suggestedExpressions: [
+          '¿Cuál sería la prioridad principal para quien ocupe este puesto durante los primeros noventa días?',
+          '¿Cómo colabora el área de analítica con ingeniería y diseño al priorizar experimentos?',
+        ],
+      },
+    ],
+    closingEs: 'Muy buenas preguntas. Te mantendremos al tanto esta misma semana sobre los siguientes pasos.',
+  },
+  {
+    id: 'scen-p2-13',
+    mode: 'role_play',
+    title: 'Negociar la compra de un híbrido seminuevo',
+    cefr: 'B2',
+    topics: ['automobiles', 'economics'],
+    settingEs: 'Estás en un concesionario evaluando un automóvil híbrido seminuevo y negocias precio, tasa de financiamiento y garantía.',
+    settingEn: 'You are at a dealership evaluating a certified pre-owned hybrid car and negotiating price, financing rate, and warranty.',
+    rolePartner: 'Roberto (asesor de ventas)',
+    roleLearner: 'Comprador informado y analítico',
+    openingEs: 'Qué tal, gracias por volver después de la prueba de manejo. Como viste, este híbrido tiene solo treinta y cinco mil kilómetros y un historial impecable. ¿Qué impresión te dejó?',
+    openingEnHint: 'Roberto highlights the low mileage and clean history after your test drive and asks your impression.',
+    suggestedOpeners: [
+      'El manejo me gustó bastante y el rendimiento es excelente, pero el precio publicado está por encima del promedio del mercado.',
+      'El auto se siente muy bien cuidado; antes de hablar de cifras, me gustaría revisar el informe completo de mantenimiento y el estado de la batería híbrida.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Claro, aquí tienes el diagnóstico reciente de la batería: conserva noventa y seis por ciento de capacidad. Respecto al precio, ya incluimos la inspección certificada y dos años de garantía en el tren motriz.',
+        partnerEnHint: 'He shows 96% battery health and justifies the price with certified inspection and a 2-year powertrain warranty.',
+        focusGoalEn: 'Acknowledge the documentation while making a grounded counteroffer.',
+        suggestedExpressions: [
+          'Valoro mucho que la batería esté en tan buen estado; aun así, he comparado tres unidades similares por menos.',
+          'Si ajustamos el precio final en un cinco por ciento, estaría dispuesto a cerrar la compra esta semana.',
+        ],
+      },
+      {
+        partnerEs: 'Un cinco por ciento directo se me complica, pero puedo reducir un tres por ciento y eliminar el cargo administrativo si financias al menos la mitad con nuestra financiera.',
+        partnerEnHint: 'He counters with 3% off plus waived admin fee if you finance half through their lender.',
+        focusGoalEn: 'Scrutinize the financing terms (APR, prepayment penalties, total cost) before accepting.',
+        suggestedExpressions: [
+          'Depende de la tasa anual efectiva y de si existe penalización por pago anticipado.',
+          'Si la tasa es más alta que la de mi banco, el descuento inicial se diluye en los intereses.',
+        ],
+      },
+      {
+        partnerEs: 'Buena observación. La tasa es del nueve coma cinco por ciento sin penalización después del tercer mes, o bien podemos mantener el pago de contado con dos servicios de mantenimiento incluidos.',
+        partnerEnHint: 'He gives a 9.5% rate with no penalty after 3 months, or cash price with two free maintenance services.',
+        focusGoalEn: 'Compare both options transparently and ask for an itemized written breakdown.',
+        suggestedExpressions: [
+          'Prefiero comparar el costo total de ambas opciones en una cotización desglosada por escrito.',
+          'Si me incluyes los dos servicios y el descuento del dos por ciento de contado, podemos avanzar.',
+        ],
+      },
+      {
+        partnerEs: 'Déjame consultarlo dos minutos con el gerente, pero creo que podemos aprobarlo si firmamos hoy el apartado. ¿Te preparo el desglose completo mientras tanto?',
+        partnerEnHint: 'He offers to check with his manager and prepare the full itemized breakdown.',
+        focusGoalEn: 'Confirm calmly without rushing into an unverified commitment.',
+        suggestedExpressions: [
+          'Sí, prepárame el desglose con todos los impuestos y cargos; lo reviso con calma antes de firmar nada.',
+          'Perfecto, en cuanto vea el total final por escrito te confirmo.',
+        ],
+      },
+    ],
+    closingEs: 'Excelente, en cinco minutos vuelvo con la cotización desglosada y la respuesta del gerente.',
+  },
+  {
+    id: 'scen-p2-14',
+    mode: 'storytelling',
+    title: 'Historia alternativa de la carrera espacial',
+    cefr: 'B2',
+    topics: ['history_politics', 'scifi_fantasy'],
+    settingEs: 'En una charla creativa con un amigo historiador, construyen una historia contrafactual sobre qué habría pasado si la cooperación espacial hubiera comenzado en los años setenta.',
+    settingEn: 'In a creative conversation with a historian friend, you build an alternate history of what might have happened if space cooperation began in the 1970s.',
+    rolePartner: 'Tomás (historiador y escritor aficionado)',
+    roleLearner: 'Creador narrando un escenario alternativo',
+    openingEs: 'Estaba pensando en una premisa para un cuento de historia alternativa: ¿qué habría pasado si, tras las misiones Apolo, las potencias hubieran creado una agencia lunar conjunta en 1975 en lugar de recortar presupuestos?',
+    openingEnHint: 'Tomás proposes an alternate-history premise: a joint lunar agency in 1975 instead of budget cuts.',
+    suggestedOpeners: [
+      'Si hubieran mantenido una inversión constante y compartida, probablemente habríamos visto una base científica permanente en la Luna antes del año noventa.',
+      'Más allá de la ingeniería, el cambio más grande habría sido diplomático: la cooperación espacial habría servido como canal de distensión durante la Guerra Fría.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Me encanta ese ángulo diplomático. Pero en la práctica política, ¿qué obstáculo habría puesto en peligro esa alianza durante los años ochenta?',
+        partnerEnHint: 'He likes the diplomatic angle and asks what political obstacle could have threatened the alliance in the 1980s.',
+        focusGoalEn: 'Use counterfactual conditionals (pluperfect subjunctive + conditional) to narrate tension.',
+        suggestedExpressions: [
+          'Seguramente habría surgido una crisis por el control de tecnologías de doble uso y telecomunicaciones.',
+          'Si hubiera estallado una recesión fuerte, varios parlamentos habrían cuestionado el gasto en órbita.',
+        ],
+      },
+      {
+        partnerEs: 'Eso le da un realismo tremendo al relato. ¿Y cómo imaginas la vida cotidiana de los primeros ingenieros e investigadores en esa estación lunar?',
+        partnerEnHint: 'He asks you to paint daily life for the first engineers and researchers on that lunar station.',
+        focusGoalEn: 'Describe vivid sensory and human details rather than only technical milestones.',
+        suggestedExpressions: [
+          'Habrían convivido equipos multiculturales lidiando con el polvo lunar, el aislamiento y rutinas muy estrictas.',
+          'Me imagino que las tradiciones de cada país habrían mezclado idiomas, comidas y horarios en un mismo módulo.',
+        ],
+      },
+      {
+        partnerEs: 'Qué gran escena para abrir el cuento. ¿Cómo cerrarías esa historia alternativa conectándola con nuestro presente?',
+        partnerEnHint: 'He asks how you would close the alternate history by connecting it to the present day.',
+        focusGoalEn: 'Deliver a reflective narrative conclusion tying scientific progress to human institutions.',
+        suggestedExpressions: [
+          'La cerraría mostrando cómo la tecnología solar y el reciclaje de agua diseñados para la Luna habrían transformado nuestras ciudades.',
+          'Al final, la lección sería que los grandes saltos científicos dependen tanto de la cooperación como de los cohetes.',
+        ],
+      },
+    ],
+    closingEs: '¡Qué buena premisa nos quedó! Me dan ganas de escribir el primer borrador esta misma noche.',
+  },
+  {
+    id: 'scen-p2-15',
+    mode: 'open_ended',
+    title: 'Misiones tripuladas vs. exploración robótica',
+    cefr: 'B2',
+    topics: ['astronomy', 'scifi_fantasy'],
+    settingEs: 'Conversación profunda con una ingeniera aeroespacial sobre si conviene priorizar astronautas en Marte o sondas robóticas hacia lunas oceánicas.',
+    settingEn: 'In-depth conversation with an aerospace engineer on prioritizing human Mars missions versus robotic probes to ocean moons.',
+    rolePartner: 'Clara (ingeniera de sistemas espaciales)',
+    roleLearner: 'Interlocutor informado',
+    openingEs: 'Siempre que sale el tema de Marte surge el mismo dilema: con el presupuesto de una sola misión tripulada podríamos financiar decenas de sondas robóticas a Europa, Encélado y telescopios espaciales. ¿Dónde invertirías tú?',
+    openingEnHint: 'Clara frames the budget trade-off between human Mars missions and multiple robotic probes/telescopes, and asks where you would invest.',
+    suggestedOpeners: [
+      'Desde el punto de vista estrictamente científico, las sondas robóticas ofrecen un retorno mucho mayor por cada dólar invertido.',
+      'Creo que no tiene por qué ser una oposición absoluta: los robots abren camino, pero la presencia humana sostiene el apoyo público y político.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Es cierto que la ciencia por dólar favorece a los robots, sobre todo con el avance de la autonomía. Sin embargo, un geólogo humano en el terreno puede improvisar en minutos lo que a un róver le toma semanas. ¿Cuánto pesa esa flexibilidad?',
+        partnerEnHint: 'She notes human geologists can improvise in minutes what takes a rover weeks, and asks how much that matters.',
+        focusGoalEn: 'Weigh human adaptability against radiation risk, life-support cost, and planetary protection.',
+        suggestedExpressions: [
+          'Esa agilidad es real, pero mantener con vida a una tripulación consume casi toda la masa y el presupuesto.',
+          'Además, enviar humanos a zonas potencialmente habitables complica evitar la contaminación biológica.',
+        ],
+      },
+      {
+        partnerEs: 'Gran punto sobre la protección planetaria. Por otro lado, la ciencia ficción lleva un siglo alimentando el deseo de explorar otros mundos en persona. ¿Crees que sin astronautas perderíamos esa inspiración colectiva?',
+        partnerEnHint: 'She asks whether human exploration is necessary to sustain collective inspiration shaped by sci-fi.',
+        focusGoalEn: 'Discuss cultural motivation with nuance using subjunctive or hedged opinion.',
+        suggestedExpressions: [
+          'No dudo que las misiones tripuladas inspiren a generaciones enteras, aunque telescopios como el James Webb también despiertan enorme asombro.',
+          'Lo importante es que las historias que contamos no oculten los desafíos técnicos reales.',
+        ],
+      },
+      {
+        partnerEs: 'Si tuvieras que diseñar una hoja de ruta para los próximos veinte años, ¿qué misión robótica pondrías en primer lugar?',
+        partnerEnHint: 'She asks which robotic mission you would put first over the next twenty years.',
+        focusGoalEn: 'Propose a concrete scientific priority and justify why it is compelling.',
+        suggestedExpressions: [
+          'Priorizaría analizar las plumas de agua de Encélado o perforar el hielo de Europa para buscar química prebiótica.',
+          'Invertiría primero en observatorios interferométricos capaces de obtener espectros nítidos de planetas terrestres cercanos.',
+        ],
+      },
+      {
+        partnerEs: 'Coincido totalmente: responder si existe vida en otro mundo cambiaría nuestra perspectiva histórica. ¿Te imaginas el impacto cultural de un hallazgo así?',
+        partnerEnHint: 'She agrees finding extraterrestrial life would transform history and asks how you imagine the cultural impact.',
+        focusGoalEn: 'Speculate thoughtfully using conditional clauses.',
+        suggestedExpressions: [
+          'Incluso si solo halláramos microorganismos, confirmaría que la vida no es una anomalía única en el universo.',
+          'Al principio habría un debate intenso, pero a largo plazo cambiaría cómo entendemos nuestro lugar en el cosmos.',
+        ],
+      },
+    ],
+    closingEs: 'Qué conversación tan estimulante. Da gusto discutir exploración espacial con argumentos técnicos y culturales a la vez.',
+  },
+  {
+    id: 'scen-p2-16',
+    mode: 'open_ended',
+    title: 'Tasas de interés, inflación y acceso a la vivienda',
+    cefr: 'B2',
+    topics: ['economics', 'urban_housing'],
+    settingEs: 'Conversas con un economista amigo sobre cómo las tasas hipotecarias altas y la oferta limitada afectan a quienes buscan comprar su primera vivienda.',
+    settingEn: 'You discuss with an economist friend how high mortgage rates and constrained supply affect first-time homebuyers.',
+    rolePartner: 'Daniel (economista especializado en mercados urbanos)',
+    roleLearner: 'Interlocutor analizando vivienda y economía',
+    openingEs: 'Muchos pensaban que al subir las tasas de interés los precios de la vivienda caerían con fuerza, pero en varias ciudades apenas se movieron. ¿Por qué crees que ocurrió eso?',
+    openingEnHint: 'Daniel asks why home prices barely dropped in many cities even after interest rates rose sharply.',
+    suggestedOpeners: [
+      'Porque quienes ya tenían hipotecas a tasas muy bajas prefirieron no vender, lo que redujo todavía más la oferta disponible.',
+      'Además del efecto de las tasas, llevamos años construyendo menos viviendas de las que exige el crecimiento demográfico en zonas con empleo.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Exactamente, ese efecto de anclaje congeló el mercado secundario. En ese escenario, ¿qué le recomendarías considerar a alguien que duda entre seguir alquilando o comprar ahora?',
+        partnerEnHint: 'He notes that lock-in froze inventory and asks what a buyer deciding between renting and buying should weigh.',
+        focusGoalEn: 'Compare renting vs. buying analytically (horizon, opportunity cost, liquidity).',
+        suggestedExpressions: [
+          'Más que mirar solo la cuota mensual, conviene calcular el horizonte de permanencia y el costo de oportunidad del enganche.',
+          'Si alguien planea mudarse en menos de cinco años, alquilar e invertir la diferencia suele ofrecer mayor flexibilidad.',
+        ],
+      },
+      {
+        partnerEs: 'Es un análisis muy sensato. Ahora bien, desde la política pública, algunos proponen subsidios a la compra y otros piden agilizar permisos de construcción. ¿Cuál medida crees que tiene mejor efecto neto?',
+        partnerEnHint: 'He contrasts buyer subsidies with streamlined construction permitting and asks which has the better net effect.',
+        focusGoalEn: 'Evaluate economic trade-offs clearly using cause-and-effect connectors.',
+        suggestedExpressions: [
+          'Subsidiar la demanda cuando la oferta es rígida tiende a trasladarse casi directamente a precios más altos.',
+          'Por consiguiente, simplificar permisos y permitir mayor oferta cerca del empleo ataca la raíz del problema.',
+        ],
+      },
+      {
+        partnerEs: 'Claro, aunque construir toma años y la gente siente la presión hoy mismo. ¿Qué medidas temporales ves razonables mientras madura la nueva oferta?',
+        partnerEnHint: 'He notes construction takes years and asks what interim measures make sense in the meantime.',
+        focusGoalEn: 'Propose balanced short-term policies without losing sight of long-term incentives.',
+        suggestedExpressions: [
+          'Mientras tanto, se pueden ampliar apoyos focalizados al alquiler para hogares de ingresos bajos y fomentar contratos transparentes.',
+          'También ayuda reconvertir oficinas subutilizadas en vivienda donde la infraestructura ya existe.',
+        ],
+      },
+      {
+        partnerEs: 'Me parece una combinación muy pragmática. ¿Crees que el trabajo remoto cambiará permanentemente la geografía de precios o que las grandes capitales recuperarán todo su atractivo?',
+        partnerEnHint: 'He asks whether remote work permanently shifts price geography or big cities regain full pull.',
+        focusGoalEn: 'Offer a nuanced forecast balancing agglomeration effects with hybrid work.',
+        suggestedExpressions: [
+          'El trabajo híbrido ya amplió el radio aceptable, pero las ciudades con mercados laborales profundos siguen concentrando oportunidades.',
+          'Probablemente veremos un equilibrio intermedio: menos demanda en oficinas centrales y mayor interés en barrios bien conectados.',
+        ],
+      },
+    ],
+    closingEs: 'Excelente análisis. Se nota que sigues muy de cerca tanto la macroeconomía como la dinámica urbana.',
+  },
+  {
+    id: 'scen-p2-17',
+    mode: 'professional',
+    title: 'Revisión de retención y diseño de pruebas A/B',
+    cefr: 'B2',
+    topics: ['business_strategy', 'math_statistics'],
+    settingEs: 'Sesión técnica con el líder de crecimiento para diagnosticar una caída en retención y evitar errores estadísticos en un experimento.',
+    settingEn: 'Technical meeting with the head of growth to diagnose a retention dip and prevent statistical pitfalls in an A/B test.',
+    rolePartner: 'Héctor (director de crecimiento)',
+    roleLearner: 'Científico de datos / estratega analítico',
+    openingEs: 'Gracias por revisar el tablero de cohortes. El equipo de marketing quiere dar por ganador el nuevo flujo de bienvenida porque tras cuatro días la conversión subió un seis por ciento. ¿Tú ya aprobarías el lanzamiento global?',
+    openingEnHint: 'Héctor says marketing wants to ship a new onboarding flow after 4 days showing +6% conversion, and asks if you would approve a full rollout.',
+    suggestedOpeners: [
+      'Todavía no lo aprobaría: cuatro días es un plazo demasiado corto para capturar ciclos semanales y el efecto de novedad.',
+      'Antes de decidir, necesitamos verificar si alcanzamos el tamaño de muestra calculado y revisar la retención a catorce días, no solo la conversión inicial.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Tiene sentido no precipitarnos. El problema es que dirección presiona para mostrar resultados este trimestre. ¿Cómo explicamos el riesgo de detener el experimento antes de tiempo sin sonar demasiado académicos?',
+        partnerEnHint: 'He asks how to explain peeking/early-stopping risk to executives without sounding overly academic.',
+        focusGoalEn: 'Translate a statistical concept (false positives / peeking) into clear business risk.',
+        suggestedExpressions: [
+          'Podemos explicarlo como un seguro contra malas decisiones: cerrar antes dispara la probabilidad de lanzar un cambio que en realidad no aporta nada.',
+          'En términos de negocio, esperar diez días más cuesta mucho menos que revertir un flujo que dañe la retención mensual.',
+        ],
+      },
+      {
+        partnerEs: 'Buen argumento ejecutivo. También noté que un segmento pequeño de usuarios muy activos mueve bastante el promedio de ingresos. ¿Qué métrica secundaria o ajuste estadístico propones?',
+        partnerEnHint: 'He mentions outliers skewing mean revenue and asks what secondary metric or statistical adjustment you propose.',
+        focusGoalEn: 'Suggest robust statistical safeguards (median, winsorization, guardrails, or CUPED).',
+        suggestedExpressions: [
+          'Conviene acompañar la media con la mediana o acotar valores extremos para que unos pocos usuarios no distorsionen la lectura.',
+          'Además, definiría métricas de resguardo como cancelaciones y tickets de soporte para asegurar que no empeoramos la experiencia.',
+        ],
+      },
+      {
+        partnerEs: 'Me convenciste. Si al final de las dos semanas el efecto en conversión es positivo pero la retención a treinta días queda neutra, ¿qué recomendarías hacer?',
+        partnerEnHint: 'He asks what you would recommend if conversion rises at 2 weeks while 30-day retention is flat.',
+        focusGoalEn: 'Give a structured decision rule weighing net lifetime value and complexity.',
+        suggestedExpressions: [
+          'Si las métricas de resguardo no empeoran y el costo de mantenimiento es bajo, lanzarlo genera una ganancia neta de usuarios activos.',
+          'Aun así, investigaría por qué esos nuevos usuarios no retienen mejor para diseñar una segunda iteración enfocada en el valor real.',
+        ],
+      },
+      {
+        partnerEs: 'Perfecto. ¿Puedes resumir los criterios de decisión en una página para alinear a marketing y producto antes de mañana?',
+        partnerEnHint: 'He asks for a one-page summary of decision criteria to align marketing and product by tomorrow.',
+        focusGoalEn: 'Confirm deliverable scope and next step professionally.',
+        suggestedExpressions: [
+          'Con gusto: hoy por la tarde comparto el documento con la duración mínima, el tamaño de muestra y las reglas de lanzamiento.',
+          'Claro, incluiré también el desglose por cohorte para que todos partamos de las mismas definiciones.',
+        ],
+      },
+    ],
+    closingEs: 'Muchísimas gracias. Con esos criterios claros evitaremos discusiones subjetivas la próxima semana.',
+  },
+  {
+    id: 'scen-p2-18',
+    mode: 'professional',
+    title: 'Adoptar agentes de IA en atención al cliente',
+    cefr: 'B2',
+    topics: ['technology_ai', 'business_strategy'],
+    settingEs: 'Comité interno evaluando si desplegar un asistente conversacional con IA para soporte técnico y facturación.',
+    settingEn: 'Internal committee evaluating whether to deploy an AI conversational assistant for technical support and billing.',
+    rolePartner: 'Patricia (directora de operaciones)',
+    roleLearner: 'Líder de evaluación de IA y producto',
+    openingEs: 'El proveedor nos promete automatizar el setenta por ciento de las consultas en dos meses, pero me preocupa que un error en facturación o un tono frío aleje a clientes valiosos. ¿Cómo estructurarías un piloto seguro?',
+    openingEnHint: 'Patricia worries about billing errors or alienating customers despite the vendor’s 70% automation pitch, and asks how to structure a safe pilot.',
+    suggestedOpeners: [
+      'Empezaría en modo copiloto para los agentes humanos antes de exponer respuestas automáticas directamente a los clientes.',
+      'Limitaría la primera fase a consultas informativas de bajo riesgo y exigiría escalamiento inmediato a un humano ante cualquier tema de cobros o reclamos.',
+    ],
+    turns: [
+      {
+        partnerEs: 'La idea del copiloto reduce mucho el riesgo reputacional. ¿Qué controles concretos pondrías para evitar alucinaciones sobre políticas de reembolso o privacidad?',
+        partnerEnHint: 'She asks what concrete guardrails you would put in place against hallucinations on refund policies or privacy.',
+        focusGoalEn: 'Specify practical governance controls (grounding, citations, red-teaming, audit logs).',
+        suggestedExpressions: [
+          'El sistema solo debería responder citando documentos internos vigentes y abstenerse cuando la confianza sea baja.',
+          'Además, auditaríamos una muestra aleatoria diaria de conversaciones y bloquearíamos cualquier acción irreversible sin confirmación.',
+        ],
+      },
+      {
+        partnerEs: 'Muy sólido. Desde el punto de vista financiero, si invertimos en integración y monitoreo continuo, ¿cómo mediríamos si el retorno realmente compensa el costo?',
+        partnerEnHint: 'She asks how to measure whether ROI truly justifies integration and ongoing monitoring costs.',
+        focusGoalEn: 'Define balanced operational and customer-satisfaction metrics rather than deflection alone.',
+        suggestedExpressions: [
+          'No mediría solo tasa de desvío, sino resolución en el primer contacto, tiempo medio de atención y satisfacción del cliente.',
+          'Si el asistente desvía chats rápido pero obliga a los usuarios a llamar después, el ahorro es ilusorio.',
+        ],
+      },
+      {
+        partnerEs: 'Ese es exactamente el error que cometió otra empresa del sector. ¿Cómo prepararíamos al equipo de soporte actual para que vea la herramienta como un apoyo y no como una amenaza?',
+        partnerEnHint: 'She asks how to bring the support team on board so they view the tool as assistance rather than a threat.',
+        focusGoalEn: 'Address change management empathetically and concretely.',
+        suggestedExpressions: [
+          'Involucraría a los agentes con más experiencia desde el diseño para que definan qué tareas repetitivas quieren delegar.',
+          'También dejaría claro que el objetivo es liberar tiempo para casos complejos donde el criterio humano marca la diferencia.',
+        ],
+      },
+      {
+        partnerEs: 'Me gusta esa hoja de ruta por fases. ¿Cuál sería el criterio objetivo para decidir, tras seis semanas, si ampliamos el piloto o lo detenemos?',
+        partnerEnHint: 'She asks for an objective go/no-go criterion after six weeks.',
+        focusGoalEn: 'Propose explicit quantitative thresholds for expanding or pausing.',
+        suggestedExpressions: [
+          'Ampliaríamos solo si bajamos el tiempo de resolución sin caída en satisfacción y con una tasa de errores graves cercana a cero.',
+          'Si los agentes reportan que corregir borradores les toma más tiempo que escribir desde cero, ajustaríamos el enfoque antes de escalar.',
+        ],
+      },
+    ],
+    closingEs: 'Excelente propuesta. Presentemos este plan escalonado al comité ejecutivo el jueves.',
+  },
+  {
+    id: 'scen-p2-19',
+    mode: 'debate',
+    title: 'Debate: Regulación de la IA vs. innovación abierta',
+    cefr: 'B2',
+    topics: ['technology_ai', 'history_politics'],
+    settingEs: 'Foro universitario sobre si los gobiernos deben imponer licencias previas a modelos avanzados de IA o fomentar ecosistemas de código abierto.',
+    settingEn: 'University forum debating whether governments should require pre-deployment licenses for frontier AI models or protect open-weight ecosystems.',
+    rolePartner: 'Moderadora del panel tecnológico',
+    roleLearner: 'Panelista defendiendo una regulación equilibrada',
+    openingEs: 'Algunos expertos piden licencias estrictas antes de entrenar modelos grandes para prevenir abusos, mientras que investigadores independientes advierten que eso consolidaría un monopolio de unas pocas corporaciones. ¿Dónde trazas tú la línea?',
+    openingEnHint: 'The moderator frames the tension between strict licensing for safety and preventing corporate monopolies, and asks where you draw the line.',
+    suggestedOpeners: [
+      'Creo que conviene regular los usos de alto riesgo y la rendición de cuentas en lugar de prohibir la investigación abierta.',
+      'Aunque ciertos riesgos biológicos o cibernéticos exigen evaluación previa, imponer licencias costosas a cualquier modelo frenaría la auditoría independiente.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Pero quienes defienden los controles previos argumentan que, una vez publicados los pesos de un modelo abierto, ya no es posible retirarlo si aparece una vulnerabilidad grave. ¿Cómo respondes a esa inquietud?',
+        partnerEnHint: 'She raises the irreversibility of open-weight release if a serious vulnerability is found.',
+        focusGoalEn: 'Concede the real risk while defending proportionate safeguards using concession connectors.',
+        suggestedExpressions: [
+          'Reconozco que la irreversibilidad plantea un reto real; no obstante, también permite que miles de investigadores detecten fallas más rápido.',
+          'La clave está en evaluar capacidades críticas antes de publicar modelos de frontera, sin ahogar a modelos medianos de uso académico.',
+        ],
+      },
+      {
+        partnerEs: 'Hablemos también de derechos de autor y datos de entrenamiento. ¿Es justo que empresas comerciales entrenen con obras periodísticas y libros sin compensación ni transparencia?',
+        partnerEnHint: 'She asks whether commercial training on journalism and books without compensation or transparency is fair.',
+        focusGoalEn: 'Articulate a principled balance between fair compensation, transparency, and research access.',
+        suggestedExpressions: [
+          'Es fundamental que exista mayor transparencia sobre las fuentes utilizadas y mecanismos claros de licencia o exclusión.',
+          'Al mismo tiempo, convendría proteger excepciones para investigación sin fines de lucro que garanticen diversidad lingüística.',
+        ],
+      },
+      {
+        partnerEs: 'Históricamente, tecnologías como la aviación o los medicamentos combinaron estándares públicos rigurosos con muchísima innovación privada. ¿Sirve esa analogía para la inteligencia artificial?',
+        partnerEnHint: 'She asks whether aviation or pharmaceutical regulation is a useful analogy for AI.',
+        focusGoalEn: 'Evaluate the strengths and limits of the historical analogy.',
+        suggestedExpressions: [
+          'La analogía sirve para exigir reportes de incidentes y pruebas de seguridad en sectores críticos como salud o finanzas.',
+          'Sin embargo, el software evoluciona mucho más rápido que un fármaco, así que las normas deben centrarse en resultados y no en recetas técnicas rígidas.',
+        ],
+      },
+      {
+        partnerEs: 'Para cerrar el panel, ¿qué medida concreta de gobernanza consideras más urgente a nivel internacional?',
+        partnerEnHint: 'She asks for your closing priority for international AI governance.',
+        focusGoalEn: 'Deliver a crisp, persuasive closing statement.',
+        suggestedExpressions: [
+          'Lo más urgente es establecer evaluaciones independientes comunes y requisitos de transparencia para sistemas usados en decisiones públicas.',
+          'En síntesis, necesitamos instituciones técnicas capaces de auditar riesgos reales sin concentrar el futuro de la tecnología en pocas manos.',
+        ],
+      },
+    ],
+    closingEs: 'Muchas gracias por una participación tan equilibrada y rigurosa. El público se lleva excelentes ideas.',
+  },
+  {
+    id: 'scen-p2-20',
+    mode: 'academic',
+    title: 'Sesgo de selección y causalidad en políticas públicas',
+    cefr: 'B2',
+    topics: ['math_statistics', 'economics'],
+    settingEs: 'Seminario de métodos cuantitativos donde analizas por qué una correlación positiva en un programa educativo no prueba causalidad.',
+    settingEn: 'Quantitative methods seminar analyzing why a positive correlation in an education or job program does not prove causality.',
+    rolePartner: 'Prof. Herrera (catedrático de econometría)',
+    roleLearner: 'Estudiante de posgrado presentando un comentario crítico',
+    openingEs: 'Acabamos de leer un informe municipal que celebra que los graduados de un taller voluntario de programación ganan un treinta por ciento más que el promedio local. ¿Qué problema metodológico ves de inmediato?',
+    openingEnHint: 'Prof. Herrera cites a report claiming voluntary coding bootcamp graduates earn 30% more and asks what methodological flaw stands out.',
+    suggestedOpeners: [
+      'El problema principal es el sesgo de autoselección: quienes se inscriben voluntariamente suelen tener mayor motivación o formación previa.',
+      'Sin un grupo de control comparable, es imposible distinguir el efecto real del taller de las características iniciales de los participantes.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Precisamente. Ahora supongamos que el municipio no puede rechazar a nadie por motivos políticos, pero tiene cupos limitados y muchos solicitantes. ¿Cómo diseñarías una evaluación más rigurosa?',
+        partnerEnHint: 'He asks how to design a rigorous evaluation when seats are limited and applicants exceed capacity.',
+        focusGoalEn: 'Propose a credible quasi-experimental or randomized design (lottery, regression discontinuity, diff-in-diff).',
+        suggestedExpressions: [
+          'Si hay exceso de demanda, asignar los cupos mediante sorteo crea un grupo de control ético y estadísticamente equivalente.',
+          'Otra alternativa sería aprovechar un umbral de puntaje o comparar tendencias previas mediante diferencias en diferencias.',
+        ],
+      },
+      {
+        partnerEs: 'La asignación por sorteo con lista de espera es una solución clásica y muy limpia. Aun así, ¿qué amenaza interna podría distorsionar los resultados si un cuarto de los admitidos abandona el curso?',
+        partnerEnHint: 'He asks what internal validity threat arises if 25% of admitted participants drop out.',
+        focusGoalEn: 'Discuss attrition bias and intent-to-treat vs. local average treatment effect clearly.',
+        suggestedExpressions: [
+          'La deserción diferencial puede reintroducir sesgo si quienes abandonan tienen menor estabilidad económica o menos tiempo.',
+          'Por eso conviene reportar primero el efecto por intención de tratar y luego estimar el efecto sobre quienes completaron el taller.',
+        ],
+      },
+      {
+        partnerEs: 'Muy bien planteado. Por último, si el estudio resulta sólido en esta ciudad, ¿qué cautela tendrías antes de replicar el programa en otra región del país?',
+        partnerEnHint: 'He asks what caution is needed regarding external validity before replicating the program elsewhere.',
+        focusGoalEn: 'Explain external validity and local labor-market constraints in formal academic Spanish.',
+        suggestedExpressions: [
+          'La validez externa depende de la estructura del mercado laboral local y de la disponibilidad de docentes calificados.',
+          'Antes de escalar a nivel nacional, convendría evaluar si el efecto se mantiene en economías con menor demanda tecnológica.',
+        ],
+      },
+    ],
+    closingEs: 'Excelente intervención crítica. Dominas muy bien tanto la intuición estadística como las restricciones reales de las políticas públicas.',
+  },
+  {
+    id: 'scen-p2-21',
+    mode: 'debate',
+    title: 'Mesa redonda: Política industrial verde y comercio global',
+    cefr: 'C1',
+    topics: ['economics', 'history_politics'],
+    settingEs: 'Mesa redonda de economía política sobre subsidios a energías limpias, aranceles a vehículos eléctricos y cadenas de suministro.',
+    settingEn: 'Political economy roundtable on clean-energy subsidies, electric-vehicle tariffs, and global supply chains.',
+    rolePartner: 'Dra. Salgado (analista de comercio internacional)',
+    roleLearner: 'Especialista en política económica',
+    openingEs: 'Vivimos un giro histórico: durante décadas predominó el discurso del libre comercio, pero hoy las principales potencias combinan subsidios verdes con aranceles estratégicos. ¿Estamos ante una corrección necesaria o ante un proteccionismo costoso?',
+    openingEnHint: 'Dr. Salgado asks whether the global shift toward green subsidies and strategic tariffs is a necessary correction or costly protectionism.',
+    suggestedOpeners: [
+      'A mi juicio, coexisten ambos fenómenos: diversificar cadenas críticas responde a vulnerabilidades reales, pero el proteccionismo indiscriminado encarece la transición energética.',
+      'El dilema no es mercado puro frente a intervención estatal, sino si los instrumentos elegidos aceleran la descarbonización o simplemente blindan a empresas poco competitivas.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Precisamente ahí surge una paradoja: si un país impone aranceles elevados a paneles solares o vehículos eléctricos importados más baratos, protege empleos locales pero retrasa la reducción de emisiones. ¿Cómo resolverías esa tensión?',
+        partnerEnHint: 'She highlights the paradox between protecting domestic jobs via tariffs and slowing decarbonization via higher prices.',
+        focusGoalEn: 'Articulate a nuanced policy hierarchy distinguishing R&D subsidies from broad tariffs.',
+        suggestedExpressions: [
+          'Resulta más eficiente subsidiar la innovación, la red eléctrica y la capacitación técnica que encarecer insumos limpios mediante aranceles permanentes.',
+          'En todo caso, cualquier medida temporal debería sujetarse a metas verificables de productividad y a una cláusula de expiración.',
+        ],
+      },
+      {
+        partnerEs: 'También conviene mirar el efecto sobre América Latina y otras economías emergentes que poseen minerales críticos como el litio o el cobre, pero menos capacidad fiscal para subsidiar fábricas. ¿Quedan relegadas a exportar materias primas?',
+        partnerEnHint: 'She asks whether emerging economies rich in lithium and copper risk staying trapped as raw-material exporters.',
+        focusGoalEn: 'Discuss comparative advantage, value chains, and regional integration at C1 register.',
+        suggestedExpressions: [
+          'No necesariamente, siempre y cuando aprovechen su ventaja en energía renovable barata para avanzar hacia la refinación y componentes intermedios.',
+          'Sin coordinación regional e inversión en infraestructura logística, sin embargo, les costará competir frente a los paquetes fiscales de las grandes economías.',
+        ],
+      },
+      {
+        partnerEs: 'Desde una perspectiva histórica, las políticas industriales del siglo XX dejaron tanto éxitos notables en Asia Oriental como fracasos costosos en industrias cautivas. ¿Qué lección institucional sigue vigente?',
+        partnerEnHint: 'She invokes 20th-century industrial policy successes and failures and asks what institutional lesson endures.',
+        focusGoalEn: 'Synthesize historical evidence with precise formal vocabulary and subjunctive structures.',
+        suggestedExpressions: [
+          'La diferencia decisiva radicó en la disciplina exportadora: los apoyos funcionaron cuando se exigió competir afuera y se retiraron cuando no hubo resultados.',
+          'Sin instituciones técnicas independientes que evalúen el desempeño, el subsidio tiende a convertirse en una renta política difícil de desmontar.',
+        ],
+      },
+      {
+        partnerEs: 'Para concluir la mesa, ¿qué principio debería guiar un nuevo acuerdo multilateral sobre comercio y transición climática?',
+        partnerEnHint: 'She asks for a closing principle for a multilateral framework on trade and climate transition.',
+        focusGoalEn: 'Deliver a poised, formal C1 synthesis.',
+        suggestedExpressions: [
+          'Debería distinguir claramente entre subsidios que generan bienes públicos globales, como bajar el costo de tecnologías limpias, y barreras puramente discriminatorias.',
+          'En definitiva, una transición viable exige combinar resiliencia estratégica con apertura suficiente para que la tecnología limpia llegue rápido a todo el mundo.',
+        ],
+      },
+    ],
+    closingEs: 'Una intervención magistral. Has articulado con enorme claridad las dimensiones económica, geopolítica e histórica del debate.',
+  },
+  {
+    id: 'scen-p2-22',
+    mode: 'academic',
+    title: 'Coloquio: Inferencia bayesiana y cosmología observacional',
+    cefr: 'C1',
+    topics: ['astronomy', 'math_statistics'],
+    settingEs: 'Coloquio de astrofísica y estadística sobre la tensión de Hubble, la elección de distribuciones a priori y el control de errores sistemáticos.',
+    settingEn: 'Astrophysics and statistics colloquium on the Hubble tension, prior selection, and controlling systematic errors.',
+    rolePartner: 'Dra. Villalobos (investigadora en cosmología)',
+    roleLearner: 'Ponente invitado dialogando en el coloquio',
+    openingEs: 'La discrepancia entre las mediciones locales de la constante de Hubble y las inferidas del fondo cósmico de microondas lleva años intrigando a la comunidad. Desde el punto de vista estadístico, ¿qué hace tan difícil decidir si hay física nueva o un error sistemático oculto?',
+    openingEnHint: 'Dr. Villalobos asks why it is statistically hard to tell whether the Hubble tension reflects new physics or hidden systematic errors.',
+    suggestedOpeners: [
+      'El núcleo del problema es que los intervalos de credibilidad dependen tanto del modelo cosmológico asumido como de la calibración en cadena de la escalera de distancias.',
+      'Aunque la significancia nominal supere varios sigmas, una pequeña covarianza subestimada en los sistemáticos instrumentales puede inflar artificialmente la tensión.',
+    ],
+    turns: [
+      {
+        partnerEs: 'Totalmente de acuerdo sobre la estructura de covarianzas. En análisis bayesianos con múltiples conjuntos de datos, ¿hasta qué punto la elección de distribuciones a priori poco informativas puede introducir sesgos inesperados en espacios de alta dimensión?',
+        partnerEnHint: 'She asks how seemingly uninformative priors can introduce unexpected biases in high-dimensional Bayesian models.',
+        focusGoalEn: 'Explain prior volume effects and sensitivity analyses in precise academic Spanish.',
+        suggestedExpressions: [
+          'En espacios de muchos parámetros, un a priori plano en una parametrización deja de serlo tras una transformación no lineal y puede dominar la posterior por efecto de volumen.',
+          'Por ello resulta imprescindible ejecutar análisis de sensibilidad y comparar factores de Bayes junto con comprobaciones predictivas posteriores.',
+        ],
+      },
+      {
+        partnerEs: 'Y cuando se combinan sondas independientes —como supernovas, lentes gravitacionales y oscilaciones acústicas bariónicas—, ¿qué criterios usas antes de fusionar sus verosimilitudes en un ajuste conjunto?',
+        partnerEnHint: 'She asks what criteria you apply before combining likelihoods from independent cosmological probes.',
+        focusGoalEn: 'Discuss tension metrics and model checking before pooling heterogeneous datasets.',
+        suggestedExpressions: [
+          'Antes de combinar verosimilitudes, hay que cuantificar la consistencia mutua; mezclar conjuntos incompatibles produce un compromiso que no describe bien a ninguno.',
+          'Conviene analizar cada sonda por separado y emplear modelos jerárquicos que permitan absorber posibles desplazamientos sistemáticos.',
+        ],
+      },
+      {
+        partnerEs: 'Algunos colegas proponen realizar análisis a ciegas, ocultando el valor central de la constante hasta congelar todo el procesamiento. ¿Crees que esa práctica debería volverse estándar en cosmología?',
+        partnerEnHint: 'She asks whether blinded analysis should become standard across observational cosmology.',
+        focusGoalEn: 'Argue for methodological rigor while recognizing practical nuances.',
+        suggestedExpressions: [
+          'Sin duda debería generalizarse, ya que mitiga el sesgo de confirmación inconsciente al ajustar cortes de datos y correcciones instrumentales.',
+          'Claro está que el análisis a ciegas no elimina errores físicos reales, pero obliga a validar cada paso con simulaciones antes de mirar el resultado final.',
+        ],
+      },
+      {
+        partnerEs: 'Para cerrar el coloquio, ¿qué nueva observación en la próxima década crees que tendrá mayor poder discriminatorio para zanjar esta tensión?',
+        partnerEnHint: 'She asks which upcoming observation will best discriminate between hypotheses in the next decade.',
+        focusGoalEn: 'Deliver a concise, forward-looking scientific conclusion.',
+        suggestedExpressions: [
+          'Las sirenas estándar mediante ondas gravitacionales ofrecen una calibración independiente de la escalera tradicional, siempre que acumulemos suficientes eventos bien localizados.',
+          'Combinar esa señal independiente con mejores observaciones del Telescopio Espacial James Webb y futuros cartografiados reducirá drásticamente el margen de ambigüedad.',
+        ],
+      },
+    ],
+    closingEs: 'Ha sido un coloquio fascinante. Ese nivel de precisión estadística y claridad expositiva enriquece muchísimo la discusión.',
+  },
+];

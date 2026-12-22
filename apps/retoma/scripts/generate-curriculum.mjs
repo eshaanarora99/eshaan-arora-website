@@ -16,6 +16,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { existingVocabExtraExamples } from './curriculum/vocab-existing-extras.mjs';
+import { vocabPack1 } from './curriculum/vocab-pack1-everyday-a1-b1.mjs';
+import { vocabPack2 } from './curriculum/vocab-pack2-econ-business-urban.mjs';
+import { vocabPack3 } from './curriculum/vocab-pack3-stem-auto-astro.mjs';
+import { vocabPack4 } from './curriculum/vocab-pack4-history-scifi-discourse.mjs';
+import { existingGrammarExtraExercises } from './curriculum/grammar-existing-extras.mjs';
+import { grammarPack1 } from './curriculum/grammar-pack1-a1-b1.mjs';
+import { grammarPack2 } from './curriculum/grammar-pack2-b2-c1.mjs';
+import { readingPack1 } from './curriculum/reading-pack1.mjs';
+import { readingPack2 } from './curriculum/reading-pack2.mjs';
+import { listeningPack1 } from './curriculum/listening-pack1.mjs';
+import { listeningPack2 } from './curriculum/listening-pack2.mjs';
+import { extraScenarios } from './curriculum/scenarios-pack.mjs';
+import { extraDiagnosticItems } from './curriculum/diagnostic-pack.mjs';
+import { extraBenchmarkCases } from './curriculum/benchmark-pack.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2245,6 +2260,12 @@ const scenarios = [
         focusGoalEn: 'Confirm the rebooking, ask about hotel/transport voucher and baggage transfer.',
         suggestedExpressions: ['Sí, por favor, ¿la aerolínea cubre el alojamiento y el traslado?', '¿Mi maleta pasará automáticamente al vuelo de mañana?'],
       },
+      {
+        partnerEs: 'Sí, incluimos hotel con desayuno y transporte desde la salida cuatro. ¿Prefiere asiento de pasillo o ventana, y necesita algún comprobante de demora para su empresa?',
+        partnerEnHint: 'She confirms hotel/breakfast/shuttle and asks your seat preference and whether you need a delay certificate.',
+        focusGoalEn: 'State your seat preference and politely request a delay confirmation email.',
+        suggestedExpressions: ['Prefiero pasillo, gracias, y sí me serviría un comprobante por correo.', '¿A qué hora conviene volver al aeropuerto mañana?'],
+      },
     ],
     closingEs: 'Listo, aquí tiene su nuevo pase de abordar y el vale de hotel. Su equipaje ya quedó asignado al vuelo de las siete.',
   },
@@ -2271,6 +2292,12 @@ const scenarios = [
         focusGoalEn: 'Discuss signal-to-noise ratio, false positives, or uncertainty in formal Spanish.',
         suggestedExpressions: ['Porque la señal es muy débil y el margen de incertidumbre es alto...', 'Antes de concluir algo extraordinario, debemos descartar procesos geológicos...'],
       },
+      {
+        partnerEs: 'Totalmente de acuerdo. Si tuvieras que priorizar tiempo de telescopio el próximo año, ¿observarías muchos planetas pocos minutos o pocos planetas durante docenas de tránsitos?',
+        partnerEnHint: 'He asks whether you would allocate telescope time broadly across many targets or deeply across repeated transits of a few.',
+        focusGoalEn: 'Weigh statistical power versus sample breadth using conditional or concessive clauses.',
+        suggestedExpressions: ['Si bien una muestra amplia ayuda a clasificar poblaciones...', 'Concentraría varios tránsitos en los candidatos más prometedores para reducir el ruido.'],
+      },
     ],
     closingEs: 'Una explicación rigurosa y accesible. Ese equilibrio entre entusiasmo y cautela estadística es clave en astrofísica.',
   },
@@ -2296,6 +2323,12 @@ const scenarios = [
         partnerEnHint: 'She remarks how nice it is to unplug and asks about your plans for the rest of the weekend.',
         focusGoalEn: 'Share casual weekend plans naturally using ir a + infinitivo or future.',
         suggestedExpressions: ['Voy a aprovechar la tarde para salir a caminar...', 'Mañana pienso cocinar algo tranquilo y practicar un rato de español.'],
+      },
+      {
+        partnerEs: 'Oye, antes de que nos vayamos: ¿me recomiendas esa novela si normalmente leo más historia que ciencia ficción?',
+        partnerEnHint: 'She asks if you would recommend the sci-fi novel to someone who usually reads history.',
+        focusGoalEn: 'Give a nuanced recommendation with a friendly condition or comparison.',
+        suggestedExpressions: ['Sí, porque se enfoca más en las instituciones y la política que en la tecnología.', 'Te la presto apenas la termine para que me digas qué te parece.'],
       },
     ],
     closingEs: 'Suena como un fin de semana ideal. ¡Avísame cuando termines el libro para comentarlo!',
@@ -3044,6 +3077,44 @@ benchmark.push(
   },
 );
 
+// ============================================================================
+// PHASE 2 MODULAR CURRICULUM ASSEMBLY
+// ============================================================================
+// 1. Vocabulary: attach 2 extra examples to each of the 40 Phase 1 lexemes + append 460 new lexemes (500 total, 1,500 sentences)
+for (const lex of vocabulary) {
+  const extras = existingVocabExtraExamples[lex.id] ?? [];
+  lex.examples = [{ es: lex.exampleEs, en: lex.exampleEn }, ...extras];
+}
+for (const rawLex of [...vocabPack1, ...vocabPack2, ...vocabPack3, ...vocabPack4]) {
+  vocabulary.push({
+    ...rawLex,
+    normalizedLemma: normalizeSpanish(rawLex.lemma),
+    source: 'curriculum',
+  });
+}
+
+// 2. Grammar: append 60 extra exercises to existing 13 lessons + append 37 new lessons (50 lessons, 300 exercises)
+for (const concept of grammar) {
+  const extraEx = existingGrammarExtraExercises[concept.id] ?? [];
+  concept.exercises.push(...extraEx);
+}
+grammar.push(...grammarPack1, ...grammarPack2);
+
+// 3. Reading passages: 8 existing + 42 new = 50 passages
+passages.push(...readingPack1, ...readingPack2);
+
+// 4. Listening activities: 50 audio-first activities
+const listeningActivities = [...listeningPack1, ...listeningPack2];
+
+// 5. Scenarios: 8 existing + 22 new = 30 multi-turn scenarios
+scenarios.push(...extraScenarios);
+
+// 6. Diagnostic items: 23 existing + 127 new = 150 strictly disjoint assessment items
+diagnosticItems.push(...extraDiagnosticItems);
+
+// 7. Benchmark cases: 48 existing untouched + 152 new = 200 cases
+benchmark.push(...extraBenchmarkCases);
+
 validateCurriculum();
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -3051,19 +3122,22 @@ const files = [
   writeJson('vocabulary.json', vocabulary),
   writeJson('grammar.json', grammar),
   writeJson('passages.json', passages),
+  writeJson('listening.json', listeningActivities),
   writeJson('diagnostic-items.json', diagnosticItems),
   writeJson('conversation-scenarios.json', scenarios),
   writeJson('benchmark-spanish.json', benchmark),
 ];
 
 const manifest = {
-  version: '1.0.0',
-  generatedAt: '2026-12-20T00:00:00.000Z',
+  version: '2.0.0',
+  generatedAt: '2026-12-22T00:00:00.000Z',
   counts: {
     vocabulary: vocabulary.length,
+    vocabularySentences: vocabulary.reduce((acc, v) => acc + (v.examples?.length ?? 1), 0),
     grammarConcepts: grammar.length,
     grammarExercises: grammar.reduce((acc, g) => acc + g.exercises.length, 0),
     passages: passages.length,
+    listeningActivities: listeningActivities.length,
     diagnosticItems: diagnosticItems.length,
     scenarios: scenarios.length,
     benchmarkCases: benchmark.length,
@@ -3072,4 +3146,4 @@ const manifest = {
 };
 
 writeJson('curriculum-manifest.json', manifest);
-console.log('Generated & validated Retoma static curriculum:', JSON.stringify(manifest.counts));
+console.log('Generated & validated Retoma Phase 2 static curriculum:', JSON.stringify(manifest.counts));

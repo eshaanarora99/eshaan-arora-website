@@ -8,6 +8,8 @@ import type {
   SkillEstimate,
 } from '../types/domain';
 
+export const LEARNER_MODEL_VERSION = 'rasch-1pl-v2.0';
+
 export const ALL_SKILLS: Array<{
   skill: SkillDomain;
   label: string;
@@ -22,7 +24,7 @@ export const ALL_SKILLS: Array<{
   { skill: 'speaking', label: 'Spoken Production', receptiveOrProductive: 'productive' },
 ];
 
-// Documented Bayesian Rasch (1PL IRT) prior & grid constants
+// Documented Bayesian Rasch (1PL IRT) prior & quadrature grid constants
 export const RASCH_PRIOR_MEAN = 0.0; // B1 returning-learner prior center
 export const RASCH_PRIOR_SD = 1.15; // Weakly informative regularizing prior
 const GRID_MIN = -3.5;
@@ -35,8 +37,8 @@ for (let x = GRID_MIN; x <= GRID_MAX + 1e-9; x += GRID_STEP) {
 
 /**
  * Provisional, uncalibrated Rasch item difficulty parameters b_i by CEFR band.
- * Explicitly disclosed as provisional heuristics until calibrated empirically
- * against external DELE/SIELE performance data.
+ * Explicitly disclosed as provisional heuristics until empirical calibration
+ * against external DELE/SIELE performance data becomes available.
  */
 export function cefrToDifficulty(cefr: CefrLevel): number {
   switch (cefr) {
@@ -71,8 +73,20 @@ export function thetaToPct(theta: number): number {
 
 export interface RaschObservation {
   difficulty: number; // Provisional item difficulty b_i
-  outcome: number; // y_i in [0, 1] (0 = incorrect, 1 = correct, or fractional graded score)
-  weight: number; // Evidence reliability weight w_i >= 0
+  /**
+   * Dichotomous verified outcome y_i in {0, 1}.
+   *
+   * IMPORTANT MATHEMATICAL INVARIANT (Phase 2):
+   * In a binary 1PL Rasch log-likelihood, d/dtheta log L_i(theta) = y_i - p_i(theta).
+   * If fractional partial credit 0 < y_i < 1 were fed directly on an INCORRECT verdict
+   * (e.g., y_i = 0.25 on a hard C1 item where p_i(0) = 0.154), then y_i - p_i > 0,
+   * which would paradoxically INCREASE theta after an incorrect answer!
+   * Therefore, dichotomous verified estimation strictly uses y_i in {0, 1}, while
+   * fractional partial credit remains preserved in raw LearningEvents for UI feedback
+   * and future polytomous Graded Response Model (GRM) / Partial Credit Model (PCM) work.
+   */
+  outcome: 0 | 1;
+  weight: number; // Non-negative reliability / de-correlation weight w_i >= 0
 }
 
 export interface RaschPosterior {
@@ -80,7 +94,7 @@ export interface RaschPosterior {
   sd: number; // Posterior standard deviation (uncertainty incorporating Fisher info + prior)
   ciLow: number; // 2.5th percentile of posterior (95% credible interval lower bound)
   ciHigh: number; // 97.5th percentile of posterior (95% credible interval upper bound)
-  effectiveInformation: number; // Posterior precision minus prior precision
+  effectiveInformation: number; // Fisher information at posterior mean
 }
 
 function sigmoid(z: number): number {
@@ -94,18 +108,7 @@ function sigmoid(z: number): number {
 
 /**
  * Exact numerical Bayesian 1PL (Rasch) posterior estimation over a fine grid.
- *
- * Model:
- *   Prior:       theta ~ N(priorMean, priorSd^2)
- *   Likelihood:  log L_i(theta) = w_i * [ y_i * log(sigmoid(theta - b_i))
- *                                       + (1 - y_i) * log(1 - sigmoid(theta - b_i)) ]
- *
- * Monotonicity theorem (Monotone Likelihood Ratio):
- *   Because d/dtheta log(sigmoid(theta - b)) = 1 - p > 0 everywhere and
- *   d/dtheta log(1 - sigmoid(theta - b)) = -p < 0 everywhere, adding any
- *   correct observation (y = 1, w > 0) STRICTLY increases the posterior mean
- *   and adding any incorrect observation (y = 0, w > 0) STRICTLY decreases it,
- *   regardless of item difficulty b_i.
+ * Strictly monotone under dichotomous y in {0, 1} for every item difficulty b_i.
  */
 export function estimateRaschPosterior(
   observations: RaschObservation[],
@@ -119,21 +122,19 @@ export function estimateRaschPosterior(
 
   for (let k = 0; k < THETA_GRID.length; k += 1) {
     const theta = THETA_GRID[k];
-    // Gaussian log prior (up to additive constant)
     let lp = -0.5 * (theta - priorMean) * (theta - priorMean) * invPriorVar;
 
     for (let i = 0; i < validObs.length; i += 1) {
       const obs = validObs[i];
-      const y = Math.max(0, Math.min(1, obs.outcome));
+      const y = obs.outcome === 1 ? 1 : 0;
       const p = Math.min(1 - 1e-12, Math.max(1e-12, sigmoid(theta - obs.difficulty)));
-      lp += obs.weight * (y * Math.log(p) + (1 - y) * Math.log(1 - p));
+      lp += obs.weight * (y === 1 ? Math.log(p) : Math.log(1 - p));
     }
 
     logUnnorm[k] = lp;
     if (lp > maxLog) maxLog = lp;
   }
 
-  // Log-sum-exp normalization
   const weights = new Array<number>(THETA_GRID.length);
   let sumW = 0;
   for (let k = 0; k < THETA_GRID.length; k += 1) {
@@ -142,14 +143,12 @@ export function estimateRaschPosterior(
     sumW += w;
   }
 
-  // Posterior mean (EAP)
   let mean = 0;
   for (let k = 0; k < THETA_GRID.length; k += 1) {
     weights[k] /= sumW;
     mean += THETA_GRID[k] * weights[k];
   }
 
-  // Posterior variance & SD + 95% credible interval from CDF
   let variance = 0;
   let cdf = 0;
   let ciLow = THETA_GRID[0];
@@ -204,107 +203,201 @@ export function inferEvidenceType(ev: LearningEvent): LearningEvidenceType {
   return 'verified_response';
 }
 
-function evidenceWeightForEvent(ev: LearningEvent): number {
+/**
+ * Base evidence weight for Rasch proficiency estimation.
+ *
+ * Phase 2 Assessment Integrity:
+ *  - `verified_response` (objective choice/cloze/grammar/audio-listening): 1.0 (assessment) / 0.85 (practice)
+ *  - `limited_heuristic` (offline free-form writing/speaking/transcript fallback): 0.0
+ *      -> NEVER awards verified proficiency credit based solely on keyword coverage or TTR!
+ *         Preserved in raw events and displayed separately as descriptive/self-rated evidence.
+ *  - `self_rated_fsrs`: 0.0 for verified proficiency (tracked in FSRS scheduling & selfRatedCount).
+ *  - `activity_completion`: 0.0 (completion != proficiency).
+ */
+function baseProficiencyWeight(ev: LearningEvent): number {
   const type = inferEvidenceType(ev);
-  switch (type) {
-    case 'activity_completion':
-      // Completing an ungraded activity NEVER counts as evidence of ability
-      return 0;
-    case 'verified_response':
-      return ev.isAssessmentItem ? 1.0 : 0.85;
-    case 'limited_heuristic':
-      // Offline open-ended heuristics have limited semantic visibility -> lower information weight
-      return 0.35;
-    case 'self_rated_fsrs':
-      // Self-rated recall informs SRS scheduling primarily; modest weight in proficiency estimate
-      return 0.3;
+  if (type !== 'verified_response') return 0;
+  return ev.isAssessmentItem ? 1.0 : 0.85;
+}
+
+/**
+ * Computes de-correlated observation weights accounting for:
+ *  1. Repeated exposure to the exact same `itemId` (most recent attempt gets full weight,
+ *     older repeats decay geometrically by 0.45^k so drilling 1 item 20x cannot collapse SD).
+ *  2. Correlated same-day/same-session cluster items on the same `conceptId` (0.85^clusterRank).
+ *  3. Optional recency/inactivity decay for `currentTheta` vs `historicalTheta`.
+ */
+function buildRaschObservations(
+  verifiedEventsNewestFirst: LearningEvent[],
+  options: { applyRecencyDecay: boolean; now: Date },
+): RaschObservation[] {
+  const itemRepeatCount = new Map<string, number>();
+  const clusterCount = new Map<string, number>();
+  const observations: RaschObservation[] = [];
+
+  for (const ev of verifiedEventsNewestFirst) {
+    const baseW = baseProficiencyWeight(ev);
+    if (baseW <= 0) continue;
+
+    // 1. Repeated-item diminishing exposure weight (newest attempt k=0 gets 1.0, older gets 0.45^k)
+    const itemKey = ev.itemId;
+    const repIdx = itemRepeatCount.get(itemKey) ?? 0;
+    itemRepeatCount.set(itemKey, repIdx + 1);
+    const repeatFactor = Math.pow(0.45, repIdx);
+
+    // 2. Correlated evidence dampening within same day + conceptId / sessionId
+    const dayKey = ev.timestamp.slice(0, 10);
+    const clusterKey = ev.conceptId
+      ? `${dayKey}:concept:${ev.conceptId}`
+      : ev.sessionId
+        ? `${ev.sessionId}:${ev.skill}`
+        : `${dayKey}:${ev.kind}`;
+    const clusterIdx = clusterCount.get(clusterKey) ?? 0;
+    clusterCount.set(clusterKey, clusterIdx + 1);
+    const clusterFactor = Math.pow(0.88, Math.min(clusterIdx, 6));
+
+    // 3. Optional recency/accessibility decay for CURRENT accessible proficiency
+    let recencyFactor = 1.0;
+    if (options.applyRecencyDecay) {
+      const ageDays = Math.max(
+        0,
+        (options.now.getTime() - new Date(ev.timestamp).getTime()) / (1000 * 60 * 60 * 24),
+      );
+      // Graceful decay after 14 days (half-life ~75 days for current accessibility; floor 0.15)
+      recencyFactor = ageDays <= 14 ? 1.0 : Math.max(0.15, Math.exp(-(ageDays - 14) / 108));
+    }
+
+    const dichotomousOutcome: 0 | 1 =
+      ev.verifiedCorrect !== undefined && ev.verifiedCorrect !== null
+        ? ev.verifiedCorrect
+          ? 1
+          : 0
+        : ev.correct
+          ? 1
+          : 0;
+
+    observations.push({
+      difficulty: typeof ev.difficulty === 'number' ? ev.difficulty : cefrToDifficulty(ev.cefr),
+      outcome: dichotomousOutcome,
+      weight: Number((baseW * repeatFactor * clusterFactor * recencyFactor).toFixed(4)),
+    });
   }
+
+  return observations;
 }
 
 export function confidenceFromPosterior(
-  verifiedN: number,
-  totalContributingN: number,
+  verifiedUniqueItems: number,
   posteriorSd: number,
 ): SkillEstimate['confidence'] {
-  if (totalContributingN === 0) return 'insufficient';
-  if (verifiedN === 0 && totalContributingN > 0) return 'low';
-  if (verifiedN < 3 || posteriorSd > 0.78) return 'low';
-  if (verifiedN < 8 || posteriorSd > 0.48) return 'moderate';
+  if (verifiedUniqueItems === 0) return 'insufficient';
+  if (verifiedUniqueItems < 3 || posteriorSd > 0.78) return 'low';
+  if (verifiedUniqueItems < 8 || posteriorSd > 0.48) return 'moderate';
   return 'high';
 }
 
 /**
- * Event-sourced skill estimation powered by Bayesian 1PL (Rasch) numerical integration.
- * Recomputes every skill estimate purely from immutable LearningEvents.
+ * Event-sourced skill estimation (model version `rasch-1pl-v2.0`).
+ *
+ * Separates:
+ *  - `historicalTheta`: All-time demonstrated proficiency (storage strength baseline)
+ *  - `theta` (current accessible proficiency): Recency-weighted posterior that widens
+ *    uncertainty and gently softens accessibility after prolonged inactivity (>14 days)
+ *    without erasing historical evidence.
  */
 export function computeSkillEstimatesFromEvents(
   events: LearningEvent[],
-  _now: Date = new Date(),
+  now: Date = new Date(),
 ): SkillEstimate[] {
   return ALL_SKILLS.map(({ skill, receptiveOrProductive }) => {
     const skillEvents = events
       .filter((e) => e.skill === skill)
-      .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()); // newest first
 
-    const contributingEvents = skillEvents.filter((e) => evidenceWeightForEvent(e) > 0);
-    const verifiedEvents = contributingEvents.filter(
-      (e) => inferEvidenceType(e) === 'verified_response',
-    );
-    const limitedEvents = contributingEvents.filter(
-      (e) => inferEvidenceType(e) !== 'verified_response',
-    );
+    const verifiedEvents = skillEvents.filter((e) => inferEvidenceType(e) === 'verified_response');
+    const limitedEvents = skillEvents.filter((e) => inferEvidenceType(e) === 'limited_heuristic');
+    const selfRatedEvents = skillEvents.filter((e) => inferEvidenceType(e) === 'self_rated_fsrs');
+    const uniqueVerifiedItems = new Set(verifiedEvents.map((e) => e.itemId)).size;
 
-    const n = contributingEvents.length;
-    if (n === 0) {
+    if (verifiedEvents.length === 0) {
+      const extraNote =
+        limitedEvents.length > 0 || selfRatedEvents.length > 0
+          ? `Recorded ${limitedEvents.length} offline open-ended response(s) and ${selfRatedEvents.length} self-rated FSRS review(s), which provide descriptive feedback but do not establish verified proficiency.`
+          : 'No verified observations recorded yet (ungraded completions and self-ratings are kept separate).';
+
       return {
         skill,
         receptiveOrProductive,
+        modelVersion: LEARNER_MODEL_VERSION,
         theta: RASCH_PRIOR_MEAN,
         cefrBand: 'B1',
+        historicalTheta: RASCH_PRIOR_MEAN,
+        historicalCefrBand: 'B1',
         scorePct: 50,
         sampleSize: 0,
+        uniqueItemCount: 0,
         verifiedSampleSize: 0,
-        limitedSampleSize: 0,
+        limitedSampleSize: limitedEvents.length,
+        selfRatedCount: selfRatedEvents.length,
         standardError: RASCH_PRIOR_SD,
+        historicalStandardError: RASCH_PRIOR_SD,
         ciLow: Number((RASCH_PRIOR_MEAN - 1.96 * RASCH_PRIOR_SD).toFixed(2)),
         ciHigh: Number((RASCH_PRIOR_MEAN + 1.96 * RASCH_PRIOR_SD).toFixed(2)),
+        daysSinceLastVerified: null,
+        inactivityDecayApplied: false,
         confidence: 'insufficient',
-        evidenceSummary:
-          'No graded evidence recorded yet (ungraded completions are excluded). Run the diagnostic or verified drills to establish an estimate.',
+        evidenceSummary: `${extraNote} Model ${LEARNER_MODEL_VERSION} (provisional uncalibrated CEFR thresholds).`,
       };
     }
 
-    const observations: RaschObservation[] = contributingEvents.map((ev) => ({
-      difficulty: typeof ev.difficulty === 'number' ? ev.difficulty : cefrToDifficulty(ev.cefr),
-      outcome: ev.score,
-      weight: evidenceWeightForEvent(ev),
-    }));
+    const daysSinceLastVerified = Math.max(
+      0,
+      Math.floor(
+        (now.getTime() - new Date(verifiedEvents[0].timestamp).getTime()) / (1000 * 60 * 60 * 24),
+      ),
+    );
+    const inactivityDecayApplied = daysSinceLastVerified > 14;
 
-    const posterior = estimateRaschPosterior(observations);
-    const confidence = confidenceFromPosterior(verifiedEvents.length, n, posterior.sd);
-    const cefrBand = thetaToCefr(posterior.mean);
+    const historicalObs = buildRaschObservations(verifiedEvents, { applyRecencyDecay: false, now });
+    const currentObs = buildRaschObservations(verifiedEvents, { applyRecencyDecay: true, now });
+
+    const historicalPost = estimateRaschPosterior(historicalObs);
+    const currentPost = estimateRaschPosterior(currentObs);
+
+    const confidence = confidenceFromPosterior(uniqueVerifiedItems, currentPost.sd);
     const verifiedCorrectCount = verifiedEvents.filter((e) =>
       e.verifiedCorrect !== undefined && e.verifiedCorrect !== null ? e.verifiedCorrect : e.correct,
     ).length;
 
     const evidenceParts = [
-      `Bayesian Rasch EAP θ=${posterior.mean.toFixed(2)} (95% CI [${posterior.ciLow}, ${posterior.ciHigh}], posterior SD ±${posterior.sd.toFixed(2)}).`,
-      `Verified items: ${verifiedEvents.length} (${verifiedCorrectCount}/${verifiedEvents.length} accurate); limited/self-rated items: ${limitedEvents.length}.`,
-      'Provisional uncalibrated CEFR thresholds — not formal CEFR certification.',
+      `Current accessible θ=${currentPost.mean.toFixed(2)} (95% CI [${currentPost.ciLow}, ${currentPost.ciHigh}], SD ±${currentPost.sd.toFixed(2)})`,
+      inactivityDecayApplied
+        ? `vs. historical baseline θ=${historicalPost.mean.toFixed(2)} (${daysSinceLastVerified}d since last verified item — accessibility uncertainty widened).`
+        : `(historical baseline θ=${historicalPost.mean.toFixed(2)}).`,
+      `Verified: ${verifiedEvents.length} across ${uniqueVerifiedItems} unique item(s) (${verifiedCorrectCount}/${verifiedEvents.length} accurate); open/limited: ${limitedEvents.length}; self-rated FSRS: ${selfRatedEvents.length}.`,
+      `Model ${LEARNER_MODEL_VERSION} · provisional uncalibrated CEFR thresholds.`,
     ];
 
     return {
       skill,
       receptiveOrProductive,
-      theta: posterior.mean,
-      cefrBand,
-      scorePct: thetaToPct(posterior.mean),
-      sampleSize: n,
+      modelVersion: LEARNER_MODEL_VERSION,
+      theta: currentPost.mean,
+      cefrBand: thetaToCefr(currentPost.mean),
+      historicalTheta: historicalPost.mean,
+      historicalCefrBand: thetaToCefr(historicalPost.mean),
+      scorePct: thetaToPct(currentPost.mean),
+      sampleSize: verifiedEvents.length,
+      uniqueItemCount: uniqueVerifiedItems,
       verifiedSampleSize: verifiedEvents.length,
       limitedSampleSize: limitedEvents.length,
-      standardError: posterior.sd,
-      ciLow: posterior.ciLow,
-      ciHigh: posterior.ciHigh,
+      selfRatedCount: selfRatedEvents.length,
+      standardError: currentPost.sd,
+      historicalStandardError: historicalPost.sd,
+      ciLow: currentPost.ciLow,
+      ciHigh: currentPost.ciHigh,
+      daysSinceLastVerified,
+      inactivityDecayApplied,
       confidence,
       evidenceSummary: evidenceParts.join(' '),
     };
@@ -320,13 +413,12 @@ export function summarizeReceptiveVsProductive(estimates: SkillEstimate[]): {
   productiveN: number;
   gapNote: string;
 } {
-  const receptive = estimates.filter((e) => e.receptiveOrProductive === 'receptive' && e.sampleSize > 0);
-  const productive = estimates.filter((e) => e.receptiveOrProductive === 'productive' && e.sampleSize > 0);
+  const receptive = estimates.filter((e) => e.receptiveOrProductive === 'receptive' && e.verifiedSampleSize > 0);
+  const productive = estimates.filter((e) => e.receptiveOrProductive === 'productive' && e.verifiedSampleSize > 0);
 
-  const receptiveN = receptive.reduce((sum, e) => sum + e.sampleSize, 0);
-  const productiveN = productive.reduce((sum, e) => sum + e.sampleSize, 0);
+  const receptiveN = receptive.reduce((sum, e) => sum + e.verifiedSampleSize, 0);
+  const productiveN = productive.reduce((sum, e) => sum + e.verifiedSampleSize, 0);
 
-  // Precision-weighted mean across skills within each modality
   const precisionMean = (list: SkillEstimate[]) => {
     if (list.length === 0) return 0;
     let num = 0;
@@ -343,7 +435,7 @@ export function summarizeReceptiveVsProductive(estimates: SkillEstimate[]): {
   const productiveMeanTheta = precisionMean(productive);
 
   let gapNote =
-    'Complete both receptive and productive items to compare comprehension against spontaneous output.';
+    'Complete verified receptive and productive items to compare comprehension against spontaneous output.';
   if (receptiveN > 0 && productiveN > 0) {
     const diff = receptiveMeanTheta - productiveMeanTheta;
     if (diff >= 0.35) {
@@ -353,7 +445,7 @@ export function summarizeReceptiveVsProductive(estimates: SkillEstimate[]): {
       gapNote =
         'Productive performance is currently stronger than measured receptive input; adding higher-level reading and listening passages will widen lexical range.';
     } else {
-      gapNote = 'Receptive and productive estimates are broadly balanced given current evidence.';
+      gapNote = 'Receptive and productive estimates are broadly balanced given current verified evidence.';
     }
   }
 
@@ -370,7 +462,7 @@ export function summarizeReceptiveVsProductive(estimates: SkillEstimate[]): {
 
 /**
  * Recompute per-concept grammar mastery from immutable verified LearningEvents.
- * Excludes ungraded activity completions.
+ * Applies repeated-item exposure dampening so repeating one drill does not over-inflate certainty.
  */
 export function recomputeGrammarMasteryFromEvents(
   ownerId: string,
@@ -384,9 +476,9 @@ export function recomputeGrammarMasteryFromEvents(
       .filter(
         (e) =>
           e.conceptId === concept.id &&
-          inferEvidenceType(e) !== 'activity_completion',
+          inferEvidenceType(e) === 'verified_response',
       )
-      .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
     const n = related.length;
     if (n === 0) {
@@ -403,19 +495,22 @@ export function recomputeGrammarMasteryFromEvents(
       };
     }
 
-    // Beta-binomial conjugate posterior with weak Beta(1.5, 1.5) prior
     let alpha = 1.5;
     let beta = 1.5;
+    const itemSeen = new Map<string, number>();
     for (const ev of related) {
-      const w = inferEvidenceType(ev) === 'verified_response' ? 1.0 : 0.4;
-      alpha += ev.score * w;
-      beta += (1 - ev.score) * w;
+      const k = itemSeen.get(ev.itemId) ?? 0;
+      itemSeen.set(ev.itemId, k + 1);
+      const w = Math.pow(0.5, k);
+      const y = ev.verifiedCorrect !== undefined && ev.verifiedCorrect !== null ? (ev.verifiedCorrect ? 1 : 0) : ev.correct ? 1 : 0;
+      alpha += y * w;
+      beta += (1 - y) * w;
     }
 
     const mastery = Number((alpha / (alpha + beta)).toFixed(3));
     const variance = (alpha * beta) / ((alpha + beta) ** 2 * (alpha + beta + 1));
     const standardError = Number(Math.sqrt(variance).toFixed(3));
-    const recentSlice = related.slice(-5);
+    const recentSlice = related.slice(0, 5);
     const recentCorrect = recentSlice.filter((e) => e.correct).length;
 
     return {
@@ -427,7 +522,7 @@ export function recomputeGrammarMasteryFromEvents(
       standardError,
       sampleSize: n,
       recentCorrect,
-      lastPracticedAt: related[related.length - 1].timestamp,
+      lastPracticedAt: related[0].timestamp,
       updatedAt: isoNow,
     };
   });

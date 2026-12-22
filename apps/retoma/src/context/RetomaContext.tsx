@@ -42,6 +42,8 @@ export type PracticeSubmode =
   | 'vocab_review'
   | 'grammar_lab'
   | 'reading_studio'
+  | 'listening_studio'
+  | 'fluency_studio'
   | 'diagnostic'
   | 'recovery';
 

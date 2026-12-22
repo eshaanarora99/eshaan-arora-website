@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "generate:curriculum": "node scripts/generate-curriculum.mjs",
+    "validate:curriculum": "node scripts/validate-curriculum.mjs",
     "dev": "vite",
-    "build": "npm run generate:curriculum && tsc --noEmit && vite build",
+    "build": "npm run generate:curriculum && npm run validate:curriculum && tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

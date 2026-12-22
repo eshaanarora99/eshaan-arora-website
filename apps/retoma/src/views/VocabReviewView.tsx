@@ -180,7 +180,6 @@ export const VocabReviewView: React.FC = () => {
       }
     }
 
-    const ok = usedTarget && enoughContext && analysis.objectiveErrorCount === 0;
     const score = !usedTarget
       ? 0
       : !enoughContext
@@ -200,11 +199,13 @@ export const VocabReviewView: React.FC = () => {
           .join(' ')}`,
       );
     } else {
-      notes.push(`Strong contextual production using "${activeLexeme.lemma}" (${tokens.length} words, 0 objective errors flagged).`);
+      notes.push(
+        `Structural check passed: used "${activeLexeme.lemma}" (${tokens.length} words, 0 targeted local grammar errors). Semantic adequacy is self-rated below (not auto-verified offline).`,
+      );
     }
 
     setCheckResult({
-      verifiedCorrect: ok,
+      verifiedCorrect: null,
       verifiedScore: score,
       message: notes.join(' '),
     });

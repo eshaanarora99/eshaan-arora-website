@@ -130,7 +130,11 @@ export function selectNextDiagnosticItem(
     targetDiff = Math.max(-0.3, Math.min(0.4, run.currentTheta));
   } else {
     const skillPosterior = estimateRaschPosterior(
-      skillResponses.map((r) => ({ difficulty: r.difficulty, outcome: r.score, weight: 1.0 })),
+      skillResponses.map((r) => ({
+        difficulty: r.difficulty,
+        outcome: (r.correct ? 1 : 0) as 0 | 1,
+        weight: 1.0,
+      })),
       run.currentTheta,
       0.95,
     );
@@ -246,12 +250,7 @@ export function gradeOpenResponseOffline(
   const matchedKeywords = uniqueKeywords.filter((kw) =>
     containsOrderedSequence(tokens, kw.split(' ')),
   );
-  const relevanceRatio =
-    uniqueKeywords.length > 0 ? Math.min(1, matchedKeywords.length / Math.min(2, uniqueKeywords.length)) : 1;
-
   // Require minimum length AND unique words for task completion
-  const lengthRatio = Math.min(1, totalWords / minWords);
-  const uniqueRatio = Math.min(1, uniqueWords / minUniqueWords);
   const taskCompleted =
     totalWords >= Math.ceil(minWords * 0.75) &&
     uniqueWords >= Math.ceil(minUniqueWords * 0.75) &&
@@ -262,33 +261,32 @@ export function gradeOpenResponseOffline(
   const analysis = analyzeSpanishText(trimmed, {
     inputChannel: item.skill === 'speaking' ? 'voice' : 'text',
   });
-  const errorPenalty = Math.min(0.5, analysis.objectiveErrorCount * 0.18);
 
-  // Offline heuristic is explicitly capped at 0.85 (never 1.00) because semantic & pragmatic
-  // adequacy cannot be definitively verified offline without a human tutor or calibrated rubric.
-  let heuristicScore =
-    lengthRatio * 0.25 + uniqueRatio * 0.35 + relevanceRatio * 0.4 - errorPenalty;
-  heuristicScore = Math.max(0, Math.min(0.85, heuristicScore));
-
-  // If learner provided an honest self-assessment (1..4), blend gently while keeping cap <= 0.90
-  if (selfAssessment) {
-    const selfNorm = (selfAssessment - 1) / 3; // 0, 0.33, 0.67, 1.0
-    heuristicScore = Math.min(0.9, heuristicScore * 0.65 + selfNorm * 0.35);
-  }
-
-  const score = Number(Math.max(0, Math.min(0.9, heuristicScore)).toFixed(2));
-  const correct = taskCompleted && analysis.objectiveErrorCount === 0 && score >= 0.6;
-
-  const parts: string[] = [
-    `Task completion: ${taskCompleted ? 'Completed' : 'Incomplete'} (${totalWords} words, ${uniqueWords} unique, TTR ${Math.round(ttr * 100)}%, ${matchedKeywords.length} on-topic marker(s)).`,
+  // Phase 2 Assessment Integrity:
+  // Offline open-ended responses NEVER award verified semantic correctness (`correct: false`,
+  // `verifiedCorrect: null`) based solely on keyword coverage or lexical diversity.
+  // Instead, they report communicative task completion, descriptive structural observations,
+  // and invite optional learner self-assessment.
+  const structuralObservations: string[] = [
+    `Length & lexical diversity: ${totalWords} words, ${uniqueWords} unique (TTR ${Math.round(ttr * 100)}%).`,
+    `Topic markers matched: ${matchedKeywords.length} on-topic term(s) via whole-word matching.`,
     analysis.objectiveErrorCount === 0
-      ? 'No objective morphosyntactic errors detected by local rules.'
-      : `Detected ${analysis.objectiveErrorCount} objective error(s): ${analysis.issues
+      ? 'Targeted local grammar checks: 0 objective errors detected.'
+      : `Targeted local grammar checks: ${analysis.objectiveErrorCount} objective error(s) — ${analysis.issues
           .filter((i) => i.penalized)
           .map((i) => i.explanationEn)
           .join(' ')}`,
-    'Limited offline evidence: semantic and pragmatic adequacy cannot be definitively verified offline; use self-assessment or optional AI review for full proficiency evaluation.',
+    ...(analysis.abstainedRules.length > 0
+      ? [`Abstained on ${analysis.abstainedRules.length} context-dependent construction(s) rather than guessing.`]
+      : []),
+    selfAssessment
+      ? `Learner self-rating recorded: ${selfAssessment}/4.`
+      : 'Semantic & pragmatic adequacy cannot be verified offline; use optional self-assessment or an optional AI/human reviewer.',
   ];
+
+  // Descriptive completion score kept separate from verified proficiency (weight = 0 in Rasch model)
+  const score = 0;
+  const correct = false;
 
   return {
     score,
@@ -296,7 +294,7 @@ export function gradeOpenResponseOffline(
     taskCompleted,
     evidenceType: 'limited_heuristic',
     requiresSelfAssessment: true,
-    feedbackEn: parts.join(' '),
+    feedbackEn: `Task completion: ${taskCompleted ? 'Completed' : 'Incomplete'} (unverified offline semantic assessment). ${structuralObservations.join(' ')}`,
   };
 }
 
@@ -342,7 +340,7 @@ export function gradeDiagnosticItem(
     accentSensitive: strategy === 'conjugation_target' && /[áéíóú]/.test(item.expectedAnswer),
   });
 
-  // Listening item answered with text transcript visible does NOT receive full audio-only listening credit
+  // Listening item answered with text transcript visible does NOT receive verified audio-only listening credit
   const isListeningWithTranscript = item.skill === 'listening' && Boolean(options.transcriptUsed);
   const evidenceType: LearningEvidenceType = isListeningWithTranscript
     ? 'limited_heuristic'
@@ -353,7 +351,7 @@ export function gradeDiagnosticItem(
       ? ' Correct, though retrieval took >30s—good candidate for fluency speed drills.'
       : '';
   const transcriptNote = isListeningWithTranscript
-    ? ' (Answered using text transcript fallback — logged with limited listening weight rather than verified audio-only comprehension.)'
+    ? ' (Answered using text transcript fallback — excluded from verified audio-only listening proficiency.)'
     : '';
 
   return {
@@ -407,14 +405,15 @@ export function applyDiagnosticResponse(
   };
 
   const allResponses = [...run.responses, response];
-  // Recompute global diagnostic theta via exact Bayesian Rasch posterior (strictly monotonic!)
-  const posterior = estimateRaschPosterior(
-    allResponses.map((r) => ({
+  // Recompute global diagnostic theta using strictly dichotomous verified outcomes y in {0, 1}
+  const verifiedRaschObs = allResponses
+    .filter((r) => r.evidenceType === 'verified_response')
+    .map((r) => ({
       difficulty: r.difficulty,
-      outcome: r.score,
-      weight: r.evidenceType === 'verified_response' ? 1.0 : 0.35,
-    })),
-  );
+      outcome: (r.correct ? 1 : 0) as 0 | 1,
+      weight: 1.0,
+    }));
+  const posterior = estimateRaschPosterior(verifiedRaschObs);
 
   const updatedRun: DiagnosticRunRecord = {
     ...run,

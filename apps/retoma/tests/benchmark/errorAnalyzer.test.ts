@@ -7,9 +7,9 @@ import { analyzeSpanishText } from '../../src/engine/errorAnalyzer';
 const BENCHMARK_PATH = path.resolve(__dirname, '../../public/content/benchmark-spanish.json');
 const benchmarkCases = JSON.parse(fs.readFileSync(BENCHMARK_PATH, 'utf8')) as BenchmarkCase[];
 
-describe('Independent Spanish Evaluation Benchmark (48 Reference Cases + Minimal Pairs)', () => {
+describe('Independent Spanish Evaluation Benchmark (200 Reference Cases + Minimal Pairs)', () => {
   it('contains all required strata including held-out minimal pairs and abstention cases', () => {
-    expect(benchmarkCases.length).toBeGreaterThanOrEqual(48);
+    expect(benchmarkCases.length).toBeGreaterThanOrEqual(200);
     const strata = new Set(benchmarkCases.map((c) => c.stratum));
     expect(strata.has('correct_standard')).toBe(true);
     expect(strata.has('valid_alternative')).toBe(true);
@@ -54,6 +54,32 @@ describe('Independent Spanish Evaluation Benchmark (48 Reference Cases + Minimal
     expect(amigos.objectiveErrorCount).toBe(1);
     expect(amigos.issues[0].category).toBe('objective_grammar');
     expect(amigos.issues[0].suggestion).toContain('están');
+  });
+
+  it('PHASE 2 REGRESSION: abstains on valid event+estar non-venue idioms and cleanly recasts La fiesta está en casa', () => {
+    const validEventEstar = [
+      'La reunión está en marcha.',
+      'La clase está en silencio.',
+      'La reunión está en mi calendario.',
+      'El concierto está en Spotify.',
+    ];
+    for (const sentence of validEventEstar) {
+      const res = analyzeSpanishText(sentence, { inputChannel: 'text' });
+      expect(
+        res.objectiveErrorCount,
+        `False positive penalty on valid event+estar sentence "${sentence}": ${JSON.stringify(res.issues)}`,
+      ).toBe(0);
+      expect(
+        res.abstainedRules.some((a) => a.ruleId === 'ser-estar-event'),
+        `Expected ser-estar-event abstention on "${sentence}"`,
+      ).toBe(true);
+    }
+
+    const fiesta = analyzeSpanishText('La fiesta está en casa.', { inputChannel: 'text' });
+    expect(fiesta.objectiveErrorCount).toBe(1);
+    expect(fiesta.issues[0].suggestion).toBe('La fiesta es en casa');
+    expect(fiesta.recastEs).toBe('La fiesta es en casa.');
+    expect(fiesta.recastEs).not.toContain('fies ');
   });
 
   it('never penalizes standard Spanish, valid alternatives, regional variants, voice STT slips, or abstention cases', () => {

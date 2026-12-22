@@ -1,10 +1,10 @@
 import type {
-  BenchmarkCase,
   ConversationScenario,
   CurriculumBundle,
   DiagnosticItem,
   GrammarConcept,
   Lexeme,
+  ListeningActivity,
   ReadingPassage,
 } from '../types/domain';
 
@@ -23,15 +23,15 @@ async function fetchJson<T>(relativePath: string): Promise<T> {
 export async function loadCurriculumBundle(): Promise<CurriculumBundle> {
   if (cachedBundle) return cachedBundle;
 
-  const [manifest, vocabulary, grammar, passages, diagnosticItems, scenarios, benchmark] =
+  const [manifest, vocabulary, grammar, passages, listeningActivities, diagnosticItems, scenarios] =
     await Promise.all([
       fetchJson<{ version: string; generatedAt: string }>('content/curriculum-manifest.json'),
       fetchJson<Lexeme[]>('content/vocabulary.json'),
       fetchJson<GrammarConcept[]>('content/grammar.json'),
       fetchJson<ReadingPassage[]>('content/passages.json'),
+      fetchJson<ListeningActivity[]>('content/listening.json'),
       fetchJson<DiagnosticItem[]>('content/diagnostic-items.json'),
       fetchJson<ConversationScenario[]>('content/conversation-scenarios.json'),
-      fetchJson<BenchmarkCase[]>('content/benchmark-spanish.json'),
     ]);
 
   cachedBundle = {
@@ -40,9 +40,11 @@ export async function loadCurriculumBundle(): Promise<CurriculumBundle> {
     vocabulary,
     grammar,
     passages,
+    listeningActivities,
     diagnosticItems,
     scenarios,
-    benchmark,
+    // Benchmark suite is loaded directly by automated tests/QA scripts, not needed on browser boot
+    benchmark: [],
   };
   return cachedBundle;
 }

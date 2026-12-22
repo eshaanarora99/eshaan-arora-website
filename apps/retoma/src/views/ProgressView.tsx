@@ -195,14 +195,17 @@ export const ProgressView: React.FC = () => {
       <section className="retoma-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-xl font-semibold">Skill-Specific Proficiency Estimates (Bayesian Rasch)</h2>
+            <h2 className="text-xl font-semibold">
+              Skill-Specific Proficiency Estimates (Bayesian Rasch v2.0)
+            </h2>
             <p className="text-xs text-[var(--ink-muted)]">
               Receptive:{' '}
               <strong>{recVsProd.receptiveN > 0 ? recVsProd.receptiveCefr : '—'}</strong> (n=
               {recVsProd.receptiveN}) vs. Productive:{' '}
               <strong>{recVsProd.productiveN > 0 ? recVsProd.productiveCefr : '—'}</strong> (n=
-              {recVsProd.productiveN}). Uses provisional, uncalibrated Rasch difficulties and CEFR
-              thresholds — not formal CEFR certification.
+              {recVsProd.productiveN}). Dichotomous verified outcomes only (repeated items &amp;
+              same-session clusters down-weighted; inactivity decay separates current accessibility
+              from historical baseline). Provisional thresholds — not formal CEFR certification.
             </p>
           </div>
           <button
@@ -224,9 +227,10 @@ export const ProgressView: React.FC = () => {
               <tr className="border-b border-[var(--border)] text-xs font-stat uppercase text-[var(--ink-muted)]">
                 <th className="py-2 pr-3">Skill</th>
                 <th className="py-2 pr-3">Modality</th>
-                <th className="py-2 pr-3">Provisional Band</th>
-                <th className="py-2 pr-3">θ (95% CI)</th>
-                <th className="py-2 pr-3">Verified / Lim.</th>
+                <th className="py-2 pr-3">Current Band</th>
+                <th className="py-2 pr-3">Current θ (95% CI)</th>
+                <th className="py-2 pr-3">Historical θ</th>
+                <th className="py-2 pr-3">Verif. (Uniq) / Self / Lim.</th>
                 <th className="py-2 pr-3">Post. SD</th>
                 <th className="py-2">Confidence</th>
               </tr>
@@ -241,13 +245,27 @@ export const ProgressView: React.FC = () => {
                     {s.receptiveOrProductive}
                   </td>
                   <td className="py-2.5 pr-3 font-stat font-semibold text-[var(--accent)]">
-                    {s.sampleSize > 0 ? s.cefrBand : '—'}
+                    {s.verifiedSampleSize > 0 ? s.cefrBand : '—'}
+                    {s.inactivityDecayApplied && (
+                      <span
+                        title={`Inactivity decay applied (${s.daysSinceLastVerified}d since last verified item); historical band: ${s.historicalCefrBand}`}
+                        className="ml-1 text-[10px] font-normal px-1.5 py-0.5 rounded bg-[var(--warning)]/15 text-[var(--warning)]"
+                      >
+                        rust
+                      </span>
+                    )}
                   </td>
                   <td className="py-2.5 pr-3 font-stat text-xs">
-                    {s.sampleSize > 0 ? `${s.theta.toFixed(2)} [${s.ciLow}, ${s.ciHigh}]` : '—'}
+                    {s.verifiedSampleSize > 0 ? `${s.theta.toFixed(2)} [${s.ciLow}, ${s.ciHigh}]` : '—'}
+                  </td>
+                  <td className="py-2.5 pr-3 font-stat text-xs text-[var(--ink-muted)]">
+                    {s.verifiedSampleSize > 0
+                      ? `${s.historicalTheta.toFixed(2)} (${s.historicalCefrBand})`
+                      : '—'}
                   </td>
                   <td className="py-2.5 pr-3 font-stat text-xs">
-                    {s.verifiedSampleSize} / {s.limitedSampleSize}
+                    {s.verifiedSampleSize} ({s.uniqueItemCount}) / {s.selfRatedCount} /{' '}
+                    {s.limitedSampleSize}
                   </td>
                   <td className="py-2.5 pr-3 font-stat text-xs">±{s.standardError.toFixed(2)}</td>
                   <td className="py-2.5 text-xs capitalize">{s.confidence}</td>
@@ -256,6 +274,10 @@ export const ProgressView: React.FC = () => {
             </tbody>
           </table>
         </div>
+        <p className="text-[11px] font-stat text-[var(--ink-muted)]">
+          Model version: {skillEstimates[0]?.modelVersion ?? 'rasch-1pl-v2.0'} · Offline open-ended
+          writing/speaking and FSRS self-ratings are tracked separately and never inflate verified θ.
+        </p>
       </section>
 
       {/* Recharts Visualizations */}

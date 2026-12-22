@@ -17,6 +17,9 @@ const curriculum: CurriculumBundle = {
   vocabulary: JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'vocabulary.json'), 'utf8')),
   grammar: JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'grammar.json'), 'utf8')),
   passages: JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'passages.json'), 'utf8')),
+  listeningActivities: fs.existsSync(path.join(CONTENT_DIR, 'listening.json'))
+    ? JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'listening.json'), 'utf8'))
+    : [],
   diagnosticItems: JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'diagnostic-items.json'), 'utf8')),
   scenarios: JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'conversation-scenarios.json'), 'utf8')),
   benchmark: JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'benchmark-spanish.json'), 'utf8')),

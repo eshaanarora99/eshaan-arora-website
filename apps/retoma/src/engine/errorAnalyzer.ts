@@ -328,20 +328,47 @@ export function analyzeSpanishText(
     });
   }
 
-  // Event location with estar instead of ser
-  const eventLocationRegex = new RegExp(
-    `${WORD_START}(la\\s+(?:reuni[oó]n|fiesta|conferencia|clase|boda|presentaci[oó]n)|el\\s+(?:evento|seminario|concierto|partido))\\s+est[aá]\\s+en${WORD_END}`,
-    'i',
+  // Event location with estar instead of ser:
+  // ONLY flag when the complement after "en" is an unambiguous physical venue/building/place
+  // (e.g., "La fiesta está en casa", "La reunión está en el hotel").
+  // For figurative/state/calendar/media/abstract complements ("en marcha", "en silencio",
+  // "en mi calendario", "en Spotify", "en pausa", "en curso"), semantic context justifies "estar" -> ABSTAIN!
+  const PHYSICAL_VENUE_COMPLEMENT =
+    '(?:(?:mi|tu|su|nuestra|vuestra|la|esta|esa)\\s+casa|casa|(?:el|la|un|una|este|esta|ese|esa)\\s+(?:hotel|auditorio|sala|sal[oó]n|teatro|estadio|museo|restaurante|caf[eé]|edificio|parque|plaza|universidad|campus|oficina|planetario|centro|barrio|gimnasio|iglesia|biblioteca|piso|cuarto|patio|jard[ií]n|calle|avenida))';
+
+  const eventEstarEnRegex = new RegExp(
+    `${WORD_START}(la\\s+(?:reuni[oó]n|fiesta|conferencia|clase|boda|presentaci[oó]n|ceremonia|charla)|el\\s+(?:evento|seminario|concierto|partido|taller|festival))\\s+(est[aá])\\s+en\\s+([^.!?;,]+)`,
+    'ig',
   );
-  const evLoc = cleaned.match(eventLocationRegex);
-  if (evLoc) {
+  const physicalVenueRegex = new RegExp(`^${PHYSICAL_VENUE_COMPLEMENT}${WORD_END}`, 'i');
+
+  for (const evLoc of cleaned.matchAll(eventEstarEnRegex)) {
+    const subjectNp = evLoc[1];
+    const copula = evLoc[2];
+    const complementTail = evLoc[3].trim();
+    const venueMatch = complementTail.match(physicalVenueRegex);
+
+    if (!venueMatch) {
+      abstainedRules.push({
+        ruleId: 'ser-estar-event',
+        span: `${subjectNp} ${copula} en ${complementTail.split(/\s+/).slice(0, 3).join(' ')}`,
+        reasonEn:
+          'Abstained: "[event] está en ..." is grammatical for status/state ("en marcha", "en silencio"), calendar/listing ("en mi calendario"), or recorded media ("en Spotify"); only unambiguous physical venues require "ser".',
+      });
+      continue;
+    }
+
+    const venueSpan = venueMatch[0];
+    const exactSpan = `${subjectNp} ${copula} en ${venueSpan}`;
+    // Construct replacement from explicit capture groups so "fiesta" is NEVER mangled to "fies"!
+    const exactSuggestion = `${subjectNp} es en ${venueSpan}`;
     pushIssue({
       category: 'objective_grammar',
       penalized: true,
-      span: evLoc[0],
-      suggestion: evLoc[0].replace(/est[aá]/i, 'es'),
+      span: exactSpan,
+      suggestion: exactSuggestion,
       explanationEn:
-        'Locations of scheduled events ("takes place in") use "ser" (es en), whereas physical objects/buildings use "estar".',
+        'Physical venues where a scheduled event takes place use "ser" ("es en"), whereas physical buildings themselves or figurative/media states use "estar".',
       conceptId: 'gram-ser-estar',
     });
   }

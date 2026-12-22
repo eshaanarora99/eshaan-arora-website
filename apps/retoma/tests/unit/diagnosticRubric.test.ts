@@ -55,18 +55,19 @@ describe('Anti-Gaming Diagnostic Open-Response Rubric & Listening Integrity', ()
     expect(salad.score).toBeLessThanOrEqual(0.2);
   });
 
-  it('reports limited offline evidence and invites self-assessment for valid writing without awarding 100%', () => {
+  it('reports task completion and structural observations for valid writing without awarding verified semantic correctness', () => {
     const goodWriting = gradeDiagnosticItem(
       getDiag('diag-write-b2'),
       'La inteligencia artificial mejora la productividad en tareas repetitivas; sin embargo, exige supervisión humana para evitar errores graves en los datos.',
       15_000,
     );
     expect(goodWriting.taskCompleted).toBe(true);
+    expect(goodWriting.correct).toBe(false);
+    expect(goodWriting.score).toBe(0);
     expect(goodWriting.evidenceType).toBe('limited_heuristic');
     expect(goodWriting.requiresSelfAssessment).toBe(true);
-    expect(goodWriting.score).toBeGreaterThanOrEqual(0.6);
-    expect(goodWriting.score).toBeLessThan(1.0); // Never claims definitive 100% offline
-    expect(goodWriting.feedbackEn).toContain('Limited offline evidence');
+    expect(goodWriting.feedbackEn).toContain('Task completion: Completed');
+    expect(goodWriting.feedbackEn).toContain('unverified offline semantic assessment');
   });
 
   it('downgrades listening evidence when answered via text transcript fallback', () => {

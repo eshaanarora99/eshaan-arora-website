@@ -25,6 +25,7 @@ export const LibraryView: React.FC = () => {
   const [bulkCsv, setBulkCsv] = useState('');
   const [showBulk, setShowBulk] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [visibleLimit, setVisibleLimit] = useState(24);
 
   const cardsByLexeme = useMemo(() => {
     const map = new Map<string, Map<VocabFacet, (typeof vocabCards)[number]>>();
@@ -38,7 +39,7 @@ export const LibraryView: React.FC = () => {
 
   const filteredLexemes = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return allLexemes.filter((l) => {
+    const matched = allLexemes.filter((l) => {
       if (cefrFilter !== 'ALL' && l.cefr !== cefrFilter) return false;
       if (!q) return true;
       return (
@@ -46,6 +47,11 @@ export const LibraryView: React.FC = () => {
         l.english.toLowerCase().includes(q) ||
         l.topics.some((t) => t.includes(q))
       );
+    });
+    return matched.sort((a, b) => {
+      const aCustom = a.source === 'user_import' ? 0 : 1;
+      const bCustom = b.source === 'user_import' ? 0 : 1;
+      return aCustom - bCustom;
     });
   }, [allLexemes, query, cefrFilter]);
 
@@ -229,18 +235,24 @@ export const LibraryView: React.FC = () => {
           onChange={(e) => setCefrFilter(e.target.value as 'ALL' | CefrLevel)}
           className="retoma-input text-sm sm:w-36"
         >
-          <option value="ALL">All CEFR</option>
+          <option value="ALL">All CEFR ({allLexemes.length})</option>
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
           <option value="B1">B1</option>
           <option value="B2">B2</option>
           <option value="C1">C1</option>
         </select>
       </div>
 
-      {/* Lexeme Grid */}
+      {/* Lexeme Grid (sliced for instant Mobile Safari rendering) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {filteredLexemes.map((lex) => {
+        {filteredLexemes.slice(0, visibleLimit).map((lex) => {
           const facetsMap = cardsByLexeme.get(lex.id);
           const trackedCount = facetsMap?.size ?? 0;
+          const allExamples =
+            lex.examples && lex.examples.length > 0
+              ? lex.examples
+              : [{ es: lex.exampleEs, en: lex.exampleEn }];
 
           return (
             <article key={lex.id} className="retoma-card p-4 space-y-2.5">
@@ -271,7 +283,22 @@ export const LibraryView: React.FC = () => {
                 </button>
               </div>
 
-              <p className="text-xs leading-relaxed">{lex.exampleEs}</p>
+              <p className="text-xs leading-relaxed">{allExamples[0].es}</p>
+              {allExamples.length > 1 && (
+                <details className="text-xs text-[var(--ink-muted)]">
+                  <summary className="cursor-pointer text-[var(--accent)] hover:underline">
+                    +{allExamples.length - 1} more contextual sentences
+                  </summary>
+                  <ul className="mt-1.5 space-y-1.5 pl-2 border-l border-[var(--border)]">
+                    {allExamples.slice(1).map((ex, i) => (
+                      <li key={i}>
+                        <div className="text-[var(--ink)]">{ex.es}</div>
+                        <div className="text-[11px] text-[var(--ink-muted)]">{ex.en}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
               {lex.collocations.length > 0 && (
                 <div className="flex flex-wrap gap-1">
                   {lex.collocations.slice(0, 3).map((c) => (
@@ -323,6 +350,18 @@ export const LibraryView: React.FC = () => {
           );
         })}
       </div>
+
+      {filteredLexemes.length > visibleLimit && (
+        <div className="flex items-center justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleLimit((n) => n + 36)}
+            className="retoma-btn-secondary px-5 py-2.5 text-sm"
+          >
+            Show more ({filteredLexemes.length - visibleLimit} remaining of {filteredLexemes.length})
+          </button>
+        </div>
+      )}
     </div>
   );
 };

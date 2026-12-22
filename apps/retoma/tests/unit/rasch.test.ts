@@ -188,7 +188,8 @@ describe('Bayesian Rasch (1PL IRT) Estimation & Learning-Event Integrity', () =>
 
     // Verified vs. self-rated vocab counts are strictly separated
     expect(vprod.verifiedSampleSize).toBe(1);
-    expect(vprod.limitedSampleSize).toBe(1);
+    expect(vprod.selfRatedCount).toBe(1);
+    expect(vprod.limitedSampleSize).toBe(0);
 
     const analytics = computeAnalyticsSnapshot({
       events,
@@ -203,5 +204,137 @@ describe('Bayesian Rasch (1PL IRT) Estimation & Learning-Event Integrity', () =>
     // Accuracy series includes only the 2 graded events (not the 0-score activity_completion)
     expect(analytics.retentionSeries[0]?.sampleSize).toBe(2);
     expect(analytics.retentionSeries[0]?.empiricalAccuracyPct).toBe(95);
+  });
+
+  it('PHASE 2: never lets fractional partial credit on an incorrect verdict increase theta', () => {
+    const now = new Date('2026-12-21T10:00:00.000Z');
+    // Incorrect C1 answer with partial credit score=0.45 must still map to dichotomous outcome 0
+    // and strictly decrease theta below the 0.0 prior!
+    const events: LearningEvent[] = [
+      {
+        id: 'ev-partial-wrong',
+        ownerId: 'u1',
+        timestamp: now.toISOString(),
+        kind: 'grammar_drill',
+        skill: 'grammar',
+        receptiveOrProductive: 'productive',
+        evidenceType: 'verified_response',
+        completed: true,
+        verifiedCorrect: false,
+        itemId: 'gram-c1-partial',
+        cefr: 'C1',
+        score: 0.45,
+        correct: false,
+      },
+    ];
+    const grammar = computeSkillEstimatesFromEvents(events, now).find((e) => e.skill === 'grammar')!;
+    expect(grammar.theta).toBeLessThan(0);
+    expect(grammar.historicalTheta).toBeLessThan(0);
+  });
+
+  it('PHASE 2: prevents self-rated FSRS or offline open-ended heuristic events from altering verified theta', () => {
+    const now = new Date('2026-12-21T10:00:00.000Z');
+    const events: LearningEvent[] = [
+      {
+        id: 'ev-open-1',
+        ownerId: 'u1',
+        timestamp: now.toISOString(),
+        kind: 'diagnostic',
+        skill: 'writing',
+        receptiveOrProductive: 'productive',
+        evidenceType: 'limited_heuristic',
+        completed: true,
+        verifiedCorrect: null,
+        itemId: 'diag-write-b2',
+        cefr: 'B2',
+        score: 0,
+        correct: false,
+      },
+      {
+        id: 'ev-self-2',
+        ownerId: 'u1',
+        timestamp: now.toISOString(),
+        kind: 'vocab_review',
+        skill: 'vocab_production',
+        receptiveOrProductive: 'productive',
+        evidenceType: 'self_rated_fsrs',
+        completed: true,
+        verifiedCorrect: null,
+        itemId: 'u1:lex-9:recall',
+        cefr: 'C1',
+        score: 1,
+        correct: true,
+        fsrsRating: 4,
+      },
+    ];
+    const estimates = computeSkillEstimatesFromEvents(events, now);
+    const writing = estimates.find((e) => e.skill === 'writing')!;
+    const vprod = estimates.find((e) => e.skill === 'vocab_production')!;
+    expect(writing.verifiedSampleSize).toBe(0);
+    expect(writing.theta).toBe(0);
+    expect(writing.confidence).toBe('insufficient');
+    expect(vprod.verifiedSampleSize).toBe(0);
+    expect(vprod.selfRatedCount).toBe(1);
+    expect(vprod.theta).toBe(0);
+    expect(vprod.confidence).toBe('insufficient');
+  });
+
+  it('PHASE 2: down-weights repeated exposure to the exact same item compared to distinct items', () => {
+    const now = new Date('2026-12-21T10:00:00.000Z');
+    const makeEv = (i: number, itemId: string): LearningEvent => ({
+      id: `ev-rep-${i}`,
+      ownerId: 'u1',
+      timestamp: new Date(now.getTime() - i * 86_400_000).toISOString(),
+      kind: 'grammar_drill',
+      skill: 'grammar',
+      receptiveOrProductive: 'productive',
+      evidenceType: 'verified_response',
+      completed: true,
+      verifiedCorrect: true,
+      itemId,
+      cefr: 'B2',
+      score: 1,
+      correct: true,
+    });
+
+    const repeatedEvents = [0, 1, 2, 3, 4].map((i) => makeEv(i, 'same-item-1'));
+    const distinctEvents = [0, 1, 2, 3, 4].map((i) => makeEv(i, `distinct-item-${i}`));
+
+    const repeatedEst = computeSkillEstimatesFromEvents(repeatedEvents, now).find((e) => e.skill === 'grammar')!;
+    const distinctEst = computeSkillEstimatesFromEvents(distinctEvents, now).find((e) => e.skill === 'grammar')!;
+
+    expect(repeatedEst.uniqueItemCount).toBe(1);
+    expect(distinctEst.uniqueItemCount).toBe(5);
+    // Repeated exposure to 1 item produces less posterior certainty (larger SD) and smaller theta shift than 5 distinct items
+    expect(repeatedEst.standardError).toBeGreaterThan(distinctEst.standardError);
+    expect(repeatedEst.theta).toBeLessThan(distinctEst.theta);
+  });
+
+  it('PHASE 2: separates current accessible proficiency from historical baseline after >14 days inactivity', () => {
+    const past = new Date('2026-10-01T10:00:00.000Z');
+    const now = new Date('2026-12-21T10:00:00.000Z'); // 81 days inactive
+    const events: LearningEvent[] = [0, 1, 2, 3, 4, 5].map((i) => ({
+      id: `ev-hist-${i}`,
+      ownerId: 'u1',
+      timestamp: new Date(past.getTime() - i * 86_400_000).toISOString(),
+      kind: 'grammar_drill',
+      skill: 'grammar',
+      receptiveOrProductive: 'productive',
+      evidenceType: 'verified_response',
+      completed: true,
+      verifiedCorrect: true,
+      itemId: `hist-item-${i}`,
+      cefr: 'B2',
+      score: 1,
+      correct: true,
+    }));
+
+    const est = computeSkillEstimatesFromEvents(events, now).find((e) => e.skill === 'grammar')!;
+    expect(est.inactivityDecayApplied).toBe(true);
+    expect(est.daysSinceLastVerified).toBeGreaterThanOrEqual(80);
+    // Historical baseline remains high; current accessibility decays toward prior & widens uncertainty
+    expect(est.historicalTheta).toBeGreaterThan(est.theta);
+    expect(est.standardError).toBeGreaterThan(est.historicalStandardError);
+    expect(est.modelVersion).toBe('rasch-1pl-v2.0');
   });
 });

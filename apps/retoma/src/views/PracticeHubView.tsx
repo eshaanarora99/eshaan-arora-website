@@ -4,14 +4,18 @@ import {
   Compass,
   Headphones,
   Layers,
+  Mic,
   Play,
   RefreshCw,
+  Volume2,
 } from 'lucide-react';
 import { useRetoma } from '../context/RetomaContext';
 import { DailySessionRunner } from './DailySessionRunner';
 import { VocabReviewView } from './VocabReviewView';
 import { GrammarLabView } from './GrammarLabView';
 import { ReadingStudioView } from './ReadingStudioView';
+import { ListeningStudioView } from './ListeningStudioView';
+import { FluencyStudioView } from './FluencyStudioView';
 import { DiagnosticView } from './DiagnosticView';
 import { RecoveryView } from './RecoveryView';
 import { selectTriagedDueCards } from '../engine/fsrs';
@@ -29,6 +33,8 @@ export const PracticeHubView: React.FC = () => {
   if (practiceSubmode === 'vocab_review') return <VocabReviewView />;
   if (practiceSubmode === 'grammar_lab') return <GrammarLabView />;
   if (practiceSubmode === 'reading_studio') return <ReadingStudioView />;
+  if (practiceSubmode === 'listening_studio') return <ListeningStudioView />;
+  if (practiceSubmode === 'fluency_studio') return <FluencyStudioView />;
   if (practiceSubmode === 'diagnostic') return <DiagnosticView />;
   if (practiceSubmode === 'recovery') return <RecoveryView />;
 
@@ -52,21 +58,35 @@ export const PracticeHubView: React.FC = () => {
     {
       id: 'grammar_lab' as const,
       title: 'Grammar Laboratory',
-      badge: `${curriculum?.grammar.length ?? 13} domains`,
-      desc: 'A1–C1 Spanish taxonomy with explanations, counterexamples, sentence transformations, and free-response checks.',
+      badge: `${curriculum?.grammar.length ?? 50} lessons`,
+      desc: 'A1–C1 Spanish taxonomy with explanations, counterexamples, sentence transformations, and targeted drills.',
       icon: BookOpen,
     },
     {
       id: 'reading_studio' as const,
-      title: 'Reading & Listening Studio',
-      badge: `${curriculum?.passages.length ?? 8} passages`,
-      desc: 'Adult-interest B1–C1 passages with Spanish TTS narration, speed controls, clickable vocabulary, and summaries.',
+      title: 'Reading Studio',
+      badge: `${curriculum?.passages.length ?? 50} passages`,
+      desc: 'Adult-interest A2–C1 passages with Spanish audio, interactive glossary, comprehension, and summaries.',
       icon: Headphones,
+    },
+    {
+      id: 'listening_studio' as const,
+      title: 'Listening & Dictation Lab',
+      badge: `${curriculum?.listeningActivities.length ?? 50} activities`,
+      desc: 'Audio-first comprehension, exact ñ-preserving dictation, cadence shadowing, and no-STT oral summaries.',
+      icon: Volume2,
+    },
+    {
+      id: 'fluency_studio' as const,
+      title: 'Productive Fluency Studio',
+      badge: 'No STT needed',
+      desc: 'Guided timed monologues, 5–8s lexical recall sprints, and constrained contextual sentence production.',
+      icon: Mic,
     },
     {
       id: 'diagnostic' as const,
       title: 'Adaptive Diagnostic',
-      badge: 'B1–C1 CAT',
+      badge: `${curriculum?.diagnosticItems.length ?? 150} items`,
       desc: 'Measure receptive vs. productive baseline on a strictly disjoint item bank. Pause and resume anytime.',
       icon: Compass,
     },

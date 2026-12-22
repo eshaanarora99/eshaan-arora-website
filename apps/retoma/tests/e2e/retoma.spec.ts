@@ -66,6 +66,23 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     await page.locator('#extract-vocab-fsrs-btn').click();
     await expect(page.getByText(/FSRS/i).first()).toBeVisible();
 
+    // 5b. Listening & Dictation Lab (dictation + shadowing + oral summary without STT/API)
+    await page.locator('#nav-desktop-practice').click();
+    await page.locator('#practice-module-listening_studio').click();
+    await expect(page.locator('#listening-activity-select')).toBeVisible();
+    await page.locator('#listening-tab-dictation').click();
+    await page.locator('#dictation-input').fill('Prueba de transcripción en español.');
+    await page.locator('#dictation-submit-btn').click();
+    await expect(page.locator('#dictation-feedback')).toBeVisible();
+    await page.locator('#listening-tab-shadowing').click();
+    await expect(page.getByText(/Segment 1 of/i)).toBeVisible();
+
+    // 5c. Productive Fluency Studio (guided monologue without STT/API)
+    await page.locator('#nav-desktop-practice').click();
+    await page.locator('#practice-module-fluency_studio').click();
+    await page.locator('#monologue-save-btn').click();
+    await expect(page.getByText(/Monologue Session Logged/i)).toBeVisible();
+
     // 6. Offline Conversation Tutor (error detection + non-penalized regional check + abstention)
     await page.locator('#nav-desktop-conversation').click();
     await page
@@ -79,16 +96,17 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
 
     // 7. Library deduplicated word addition
     await page.locator('#nav-desktop-library').click();
-    await page.locator('#lib-add-lemma').fill('paradoja');
-    await page.locator('#lib-add-english').fill('paradox');
-    await page.locator('#lib-add-example').fill('La paradoja de Simpson aparece al agregar subgrupos.');
+    await page.locator('#lib-add-lemma').fill('claroscuro');
+    await page.locator('#lib-add-english').fill('chiaroscuro; contrast of light and shadow');
+    await page.locator('#lib-add-example').fill('El pintor dominaba el claroscuro en sus retratos urbanos.');
     await page.locator('#lib-add-submit').click();
-    await expect(page.getByText(/Added "paradoja"/i)).toBeVisible();
+    await expect(page.getByText(/Added "claroscuro"/i)).toBeVisible();
 
-    // 8. Progress Bayesian Rasch analytics + Rust Recovery simulation
+    // 8. Progress Bayesian Rasch v2.0 analytics + Rust Recovery simulation
     await page.locator('#nav-desktop-progress').click();
-    await expect(page.getByText(/Bayesian Rasch/i)).toBeVisible();
-    await expect(page.getByText(/Verified \/ Lim\./i)).toBeVisible();
+    await expect(page.getByText(/Bayesian Rasch v2\.0/i)).toBeVisible();
+    await expect(page.getByText(/Historical θ/i)).toBeVisible();
+    await expect(page.getByText(/rasch-1pl-v2\.0/i)).toBeVisible();
     await expect(page.getByText(/Persistent Error History/i)).toBeVisible();
     await page.locator('#simulate-inactivity-btn').click();
     await expect(page.locator('#rust-recovery-banner')).toBeVisible();
@@ -98,14 +116,25 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     expect(errors).toEqual([]);
   });
 
-  test('Mobile Safari viewport (390x844): bottom tab navigation, touch targets, no horizontal overflow', async ({
+  test('Mobile Safari viewport (390x844): 1-tap start above the fold, bottom tab nav, no horizontal overflow', async ({
     page,
   }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/lab/retoma/');
+    await page.goto('/lab/retoma/', { waitUntil: 'networkidle' });
+
+    // Returning learner can begin meaningful Spanish practice within 1–2 interactions above the fold
+    const startBtn = page.locator('#start-daily-session-btn');
+    await expect(startBtn).toBeVisible();
+    const box = await startBtn.boundingBox();
+    expect(box).not.toBeNull();
+    expect((box?.y ?? 999) + (box?.height ?? 0)).toBeLessThan(844);
+
+    // 1 tap immediately launches meaningful daily practice!
+    await startBtn.click();
+    await expect(page.getByText(/Step 1 \//i)).toBeVisible();
 
     await expect(page.locator('#nav-mobile-today')).toBeVisible();
     await expect(page.locator('#nav-mobile-practice')).toBeVisible();
@@ -124,7 +153,7 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     expect(errors).toEqual([]);
   });
 
-  test('Offline PWA deployment: precaches JS/CSS/fonts/JSON, survives offline reload, cold restart, cache upgrade, and preserves IndexedDB', async ({
+  test('Offline PWA deployment: precaches JS/CSS/fonts/JSON (incl. listening.json), survives offline reload, cold restart, cache upgrade, and measures load perf', async ({
     context,
     page,
   }) => {
@@ -139,26 +168,41 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
 
     await page.goto('/lab/retoma/', { waitUntil: 'networkidle' });
 
+    const coldPerf = await page.evaluate(() => {
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      return nav ? Math.round(nav.loadEventEnd - nav.startTime) : 0;
+    });
+
     // 1. Wait for SW install & activation, confirm stale cache was purged and all runtime assets are precached
     const swState = await page.evaluate(async () => {
       const reg = await navigator.serviceWorker.ready;
       const keys = await caches.keys();
       const activeKey = keys.find((k) => k.startsWith('retoma-v2-'));
       let cachedUrls: string[] = [];
+      let totalCacheBytes = 0;
       if (activeKey) {
         const cache = await caches.open(activeKey);
         const reqs = await cache.keys();
         cachedUrls = reqs.map((r) => new URL(r.url).pathname);
+        for (const req of reqs) {
+          const resp = await cache.match(req);
+          if (resp) {
+            const buf = await resp.clone().arrayBuffer();
+            totalCacheBytes += buf.byteLength;
+          }
+        }
       }
       return {
         hasActiveSw: Boolean(reg.active),
         stalePurged: !keys.includes('retoma-v0-stale-legacy'),
         activeKey,
         cachedCount: cachedUrls.length,
+        totalCacheBytes,
         hasJs: cachedUrls.some((u) => u.endsWith('.js')),
         hasCss: cachedUrls.some((u) => u.endsWith('.css')),
         hasFonts: cachedUrls.some((u) => u.endsWith('.woff2')),
         hasVocabJson: cachedUrls.some((u) => u.endsWith('/content/vocabulary.json')),
+        hasListeningJson: cachedUrls.some((u) => u.endsWith('/content/listening.json')),
       };
     });
 
@@ -169,14 +213,15 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     expect(swState.hasCss).toBe(true);
     expect(swState.hasFonts).toBe(true);
     expect(swState.hasVocabJson).toBe(true);
+    expect(swState.hasListeningJson).toBe(true);
 
     // 2. Save real learner state in IndexedDB before going offline
     await page.locator('#nav-desktop-library').click();
-    await page.locator('#lib-add-lemma').fill('espejismo');
-    await page.locator('#lib-add-english').fill('mirage');
-    await page.locator('#lib-add-example').fill('El espejismo desapareció al acercarnos a la carretera.');
+    await page.locator('#lib-add-lemma').fill('tragaluz');
+    await page.locator('#lib-add-english').fill('skylight');
+    await page.locator('#lib-add-example').fill('El tragaluz iluminaba toda la biblioteca durante la tarde.');
     await page.locator('#lib-add-submit').click();
-    await expect(page.getByText(/Added "espejismo"/i)).toBeVisible();
+    await expect(page.getByText(/Added "tragaluz"/i)).toBeVisible();
 
     // 3. Switch ENTIRE browser context offline
     await context.setOffline(true);
@@ -184,7 +229,7 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     // 4. Offline reload on the same page
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.getByText(/Offline ready/i)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'espejismo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'tragaluz' })).toBeVisible();
 
     // 5. Cold restart: open a brand-new tab while STILL offline!
     const coldPage = await context.newPage();
@@ -194,13 +239,21 @@ test.describe('Retoma Desktop, Mobile & Offline PWA Journeys (/lab/retoma/)', ()
     coldPage.on('requestfailed', (req) => failedAssetUrls.push(req.url()));
 
     await coldPage.goto('/lab/retoma/', { waitUntil: 'networkidle' });
+    const offlineWarmPerf = await coldPage.evaluate(() => {
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      return nav ? Math.round(nav.loadEventEnd - nav.startTime) : 0;
+    });
     await expect(
       coldPage.getByRole('heading', { name: /Pick up where your fluency left off/i }),
     ).toBeVisible();
 
     // Verify IndexedDB learner state survived cold offline restart
     await coldPage.locator('#nav-desktop-library').click();
-    await expect(coldPage.getByRole('heading', { name: 'espejismo' })).toBeVisible();
+    await expect(coldPage.getByRole('heading', { name: 'tragaluz' })).toBeVisible();
+
+    console.log(
+      `[RETOMA_PERF] coldLoadMs=${coldPerf} offlineColdTabMs=${offlineWarmPerf} cacheFiles=${swState.cachedCount} cacheBytes=${swState.totalCacheBytes}`,
+    );
 
     expect(failedAssetUrls).toEqual([]);
     expect(coldErrors).toEqual([]);

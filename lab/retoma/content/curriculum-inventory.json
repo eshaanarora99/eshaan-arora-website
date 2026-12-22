@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-12-22T00:30:40.426Z",
+  "validationStatus": "passed",
+  "humanLinguisticReviewStatus": "automated_qa_only_pending_native_review",
+  "humanReviewDisclosure": "All content was authored and validated through Retoma automated linguistic, deduplication, and grading QA pipelines. Independent native-speaker human linguistic review has NOT yet been conducted.",
+  "counts": {
+    "vocabularyLemmas": 500,
+    "vocabularyExampleSentences": 1500,
+    "grammarLessons": 50,
+    "grammarExercises": 300,
+    "readingPassages": 50,
+    "listeningActivities": 50,
+    "conversationScenarios": 30,
+    "diagnosticItems": 150,
+    "benchmarkCases": 200
+  },
+  "targets": {
+    "vocabularyLemmas": 500,
+    "vocabularyExampleSentences": 1500,
+    "grammarLessons": 50,
+    "grammarExercises": 300,
+    "readingPassages": 50,
+    "listeningActivities": 50,
+    "conversationScenarios": 30,
+    "diagnosticItems": 150,
+    "benchmarkCases": 200
+  },
+  "cefrDistribution": {
+    "vocabulary": {
+      "counts": {
+        "A1": 20,
+        "A2": 55,
+        "B1": 212,
+        "B2": 154,
+        "C1": 59
+      },
+      "percentages": {
+        "A1-A2": 15,
+        "B1": 42.4,
+        "B2": 30.8,
+        "C1": 11.8
+      }
+    },
+    "grammarLessons": {
+      "counts": {
+        "A1": 2,
+        "A2": 6,
+        "B1": 17,
+        "B2": 19,
+        "C1": 6
+      },
+      "percentages": {
+        "A1-A2": 16,
+        "B1": 34,
+        "B2": 38,
+        "C1": 12
+      }
+    },
+    "readingPassages": {
+      "counts": {
+        "A1": 0,
+        "A2": 7,
+        "B1": 21,
+        "B2": 17,
+        "C1": 5
+      },
+      "percentages": {
+        "A1-A2": 14,
+        "B1": 42,
+        "B2": 34,
+        "C1": 10
+      }
+    },
+    "listeningActivities": {
+      "counts": {
+        "A1": 0,
+        "A2": 8,
+        "B1": 20,
+        "B2": 17,
+        "C1": 5
+      },
+      "percentages": {
+        "A1-A2": 16,
+        "B1": 40,
+        "B2": 34,
+        "C1": 10
+      }
+    },
+    "scenarios": {
+      "counts": {
+        "A1": 0,
+        "A2": 3,
+        "B1": 13,
+        "B2": 10,
+        "C1": 4
+      },
+      "percentages": {
+        "A1-A2": 10,
+        "B1": 43.3,
+        "B2": 33.3,
+        "C1": 13.3
+      }
+    },
+    "diagnosticItems": {
+      "counts": {
+        "A1": 10,
+        "A2": 22,
+        "B1": 54,
+        "B2": 47,
+        "C1": 17
+      },
+      "percentages": {
+        "A1-A2": 21.3,
+        "B1": 36,
+        "B2": 31.3,
+        "C1": 11.3
+      }
+    },
+    "targetProfile": {
+      "A1-A2": 15,
+      "B1": 40,
+      "B2": 35,
+      "C1": 10
+    }
+  },
+  "topicCoverage": {
+    "vocabulary": {
+      "astronomy": 36,
+      "economics": 89,
+      "technology_ai": 47,
+      "business_strategy": 136,
+      "history_politics": 105,
+      "scifi_fantasy": 59,
+      "travel_daily": 164,
+      "urban_housing": 75,
+      "automobiles": 33,
+      "math_statistics": 40
+    },
+    "readingPassages": {
+      "astronomy": 7,
+      "economics": 8,
+      "technology_ai": 9,
+      "business_strategy": 9,
+      "history_politics": 13,
+      "scifi_fantasy": 5,
+      "travel_daily": 8,
+      "urban_housing": 8,
+      "automobiles": 6,
+      "math_statistics": 6
+    },
+    "listeningActivities": {
+      "astronomy": 4,
+      "economics": 10,
+      "technology_ai": 7,
+      "business_strategy": 10,
+      "history_politics": 5,
+      "scifi_fantasy": 4,
+      "travel_daily": 11,
+      "urban_housing": 11,
+      "automobiles": 6,
+      "math_statistics": 4
+    },
+    "scenarios": {
+      "astronomy": 4,
+      "economics": 5,
+      "technology_ai": 5,
+      "business_strategy": 5,
+      "history_politics": 5,
+      "scifi_fantasy": 5,
+      "travel_daily": 13,
+      "urban_housing": 6,
+      "automobiles": 5,
+      "math_statistics": 5
+    }
+  },
+  "grammarCategoriesCovered": [
+    "agreement",
+    "compound_tenses",
+    "conditional_sentences",
+    "idiomatic_constructions",
+    "indicative_subjunctive",
+    "object_pronouns",
+    "por_para",
+    "prepositions",
+    "preterite_imperfect",
+    "reflexive_constructions",
+    "relative_clauses",
+    "ser_estar",
+    "verb_conjugations"
+  ],
+  "qaChecks": {
+    "exactDuplicateSentences": 0,
+    "nearDuplicateSentencePairs": 0,
+    "diagnosticPracticeOverlaps": 0,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": []
+  },
+  "provenanceAndLicensing": {
+    "textContentProvenance": "curated_original (authored for Retoma; illustrative didactic material)",
+    "audioArchitecture": "Offline Web Speech API synthesis with LicensedAudioAsset schema ready for CC0-1.0 (Mozilla Common Voice) & CC-BY-SA-4.0 (Lingua Libre); see AUDIO_LICENSING.md"
+  }
+}

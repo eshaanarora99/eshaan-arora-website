@@ -1,45 +1,52 @@
 {
-  "version": "1.0.0",
-  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
   "counts": {
-    "vocabulary": 40,
-    "grammarConcepts": 13,
-    "grammarExercises": 18,
-    "passages": 8,
-    "diagnosticItems": 23,
-    "scenarios": 8,
-    "benchmarkCases": 48
+    "vocabulary": 500,
+    "vocabularySentences": 1500,
+    "grammarConcepts": 50,
+    "grammarExercises": 300,
+    "passages": 50,
+    "listeningActivities": 50,
+    "diagnosticItems": 150,
+    "scenarios": 30,
+    "benchmarkCases": 200
   },
   "files": [
     {
       "filename": "vocabulary.json",
-      "bytes": 37151,
-      "sha256": "205cf5e7916a0fb0"
+      "bytes": 819869,
+      "sha256": "2547c33e3523aca7"
     },
     {
       "filename": "grammar.json",
-      "bytes": 36848,
-      "sha256": "a2949169a2c3ac9f"
+      "bytes": 402396,
+      "sha256": "336852a89dcda232"
     },
     {
       "filename": "passages.json",
-      "bytes": 29918,
-      "sha256": "02c129e4b57794b2"
+      "bytes": 274287,
+      "sha256": "ef622676e3c3faf8"
+    },
+    {
+      "filename": "listening.json",
+      "bytes": 145001,
+      "sha256": "9d1c6c3d160c3b7b"
     },
     {
       "filename": "diagnostic-items.json",
-      "bytes": 18927,
-      "sha256": "06c6a284fb7ee316"
+      "bytes": 132160,
+      "sha256": "1da26343d272a5f3"
     },
     {
       "filename": "conversation-scenarios.json",
-      "bytes": 17713,
-      "sha256": "79596fdfa1327a65"
+      "bytes": 102647,
+      "sha256": "9f02c331a96d0e1e"
     },
     {
       "filename": "benchmark-spanish.json",
-      "bytes": 21190,
-      "sha256": "43bb21542004bd99"
+      "bytes": 90315,
+      "sha256": "46f5a7d9448cea9b"
     }
   ]
 }

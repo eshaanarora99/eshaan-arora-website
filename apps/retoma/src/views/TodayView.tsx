@@ -124,42 +124,32 @@ export const TodayView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Editorial Header */}
-      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-[var(--border)]">
+      {/* Editorial Header — Clean, Mobile-First, Low Friction */}
+      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2 border-b border-[var(--border)]">
         <div>
           <p className="text-xs font-stat uppercase tracking-wider text-[var(--accent)] mb-1">
             Retoma · Local-First Spanish Workbench
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-semibold leading-tight">
             Pick up where your fluency left off.
           </h1>
-          <p className="text-sm sm:text-base text-[var(--ink-muted)] mt-1.5 max-w-2xl">
-            No streaks, no artificial hearts, no beginner reset. Flexible retrieval and
-            comprehension built for B1 → B2/C1 recovery.
-          </p>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="retoma-subtle px-3.5 py-2 text-right">
-            <div className="text-[11px] uppercase tracking-wide text-[var(--ink-muted)]">
-              Receptive / Productive
-            </div>
-            <div className="font-stat text-sm font-medium mt-0.5">
-              {recVsProd.receptiveN > 0 ? recVsProd.receptiveCefr : '—'}
-              <span className="text-[var(--ink-muted)] mx-1.5">/</span>
-              {recVsProd.productiveN > 0 ? recVsProd.productiveCefr : '—'}
-              <span className="text-xs text-[var(--ink-muted)] ml-2">
-                (n={recVsProd.receptiveN + recVsProd.productiveN})
-              </span>
-            </div>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={() => setActiveTab('progress')}
+          className="text-xs font-stat text-[var(--ink-muted)] hover:text-[var(--accent)] self-start sm:self-end cursor-pointer"
+        >
+          {recVsProd.receptiveN + recVsProd.productiveN > 0
+            ? `Detailed estimates (${recVsProd.receptiveCefr} / ${recVsProd.productiveCefr}) in Progress →`
+            : 'Detailed analytics in Progress →'}
+        </button>
       </section>
 
       {/* Rust Recovery Banner (shown automatically on inactivity >= threshold) */}
       {inactivityStatus.isRusty && (
         <section
           id="rust-recovery-banner"
-          className="retoma-card p-5 border-l-4 border-l-[var(--warn)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="retoma-card p-4 sm:p-5 border-l-4 border-l-[var(--warn)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-[var(--warn)] font-semibold text-sm">
@@ -182,62 +172,59 @@ export const TodayView: React.FC = () => {
         </section>
       )}
 
-      {/* Diagnostic Prompt Card */}
-      {(!hasCompletedDiagnostic || pausedDiagnostic) && (
-        <section
-          id="diagnostic-cta-card"
-          className="retoma-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-        >
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-stat uppercase tracking-wider text-[var(--accent)]">
-              <Compass className="w-4 h-4" />
-              <span>
-                {pausedDiagnostic
-                  ? `Paused Diagnostic (${pausedDiagnostic.responses.length} items answered)`
-                  : 'Initial Adaptive Diagnostic'}
-              </span>
-            </div>
-            <h2 className="text-xl font-semibold">
-              {pausedDiagnostic
-                ? 'Resume your B1–C1 skill baseline'
-                : 'Map your receptive vs. productive baseline'}
-            </h2>
-            <p className="text-sm text-[var(--ink-muted)] max-w-2xl">
-              Starts around B1 and adapts across reading, listening, vocabulary recognition,
-              unaided recall, grammar, writing, and optional speech. You can pause and resume at any time.
-            </p>
-          </div>
-          <button
-            id="start-diagnostic-btn"
-            type="button"
-            onClick={launchDiagnostic}
-            className="retoma-btn-primary px-5 py-2.5 text-sm shrink-0 inline-flex items-center justify-center gap-2"
-          >
-            <span>{pausedDiagnostic ? 'Resume Diagnostic' : 'Run Diagnostic'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </section>
-      )}
-
-      {/* Adaptive Daily Session Composer */}
-      <section className="retoma-card p-5 sm:p-6 space-y-5">
+      {/* Adaptive Daily Session Composer — Above-the-Fold 1–2 Interaction Start */}
+      <section className="retoma-card p-4 sm:p-6 space-y-4 sm:space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-semibold">Today’s Adaptive Session</h2>
-            <p className="text-sm text-[var(--ink-muted)] mt-0.5">
-              Choose how much time and cognitive bandwidth you have right now.
+            <h2 className="text-xl sm:text-2xl font-semibold">Today’s Adaptive Session</h2>
+            <p className="text-xs sm:text-sm text-[var(--ink-muted)] mt-0.5">
+              Start immediately with your saved rhythm, or adjust time &amp; energy in one tap.
             </p>
           </div>
           <button
             id="start-daily-session-btn"
             type="button"
             onClick={launchDailySession}
-            className="retoma-btn-primary px-5 py-2.5 text-sm inline-flex items-center justify-center gap-2"
+            className="retoma-btn-primary px-5 py-3 text-sm inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto"
           >
             <Play className="w-4 h-4" />
             <span>
               Begin Session (~{Math.max(1, Math.round(sessionPlan.totalEstimatedMinutes))} min)
             </span>
+          </button>
+        </div>
+
+        {/* One-Tap Quick Modes for Returning Learners */}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('practice');
+              setPracticeSubmode('vocab_review');
+            }}
+            className="retoma-btn-secondary px-3 py-1.5 text-xs min-h-[38px]"
+          >
+            Vocab SRS ({sessionPlan.totalDueVocab} due)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('practice');
+              setPracticeSubmode('listening_studio');
+            }}
+            className="retoma-btn-secondary px-3 py-1.5 text-xs min-h-[38px]"
+          >
+            Listening &amp; Dictation
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('practice');
+              setPracticeSubmode('fluency_studio');
+            }}
+            className="retoma-btn-secondary px-3 py-1.5 text-xs min-h-[38px]"
+          >
+            Timed Speaking &amp; Fluency
           </button>
         </div>
 
@@ -365,6 +352,43 @@ export const TodayView: React.FC = () => {
           </ul>
         </div>
       </section>
+
+      {/* Diagnostic Prompt Card (below primary session CTA so returning learners start in 1–2 taps) */}
+      {(!hasCompletedDiagnostic || pausedDiagnostic) && (
+        <section
+          id="diagnostic-cta-card"
+          className="retoma-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-stat uppercase tracking-wider text-[var(--accent)]">
+              <Compass className="w-4 h-4" />
+              <span>
+                {pausedDiagnostic
+                  ? `Paused Diagnostic (${pausedDiagnostic.responses.length} items answered)`
+                  : 'Optional Adaptive Diagnostic'}
+              </span>
+            </div>
+            <h2 className="text-lg font-semibold">
+              {pausedDiagnostic
+                ? 'Resume your B1–C1 skill baseline'
+                : 'Map your receptive vs. productive baseline'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--ink-muted)] max-w-2xl">
+              Adapts from B1 across reading, listening, vocabulary, grammar, writing, and optional
+              speech. Pause and resume anytime.
+            </p>
+          </div>
+          <button
+            id="start-diagnostic-btn"
+            type="button"
+            onClick={launchDiagnostic}
+            className="retoma-btn-secondary px-4 py-2.5 text-sm shrink-0 inline-flex items-center justify-center gap-2"
+          >
+            <span>{pausedDiagnostic ? 'Resume Diagnostic' : 'Run Diagnostic'}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </section>
+      )}
 
       {/* Honest Methodology Footer Note */}
       <section className="flex items-start gap-2.5 text-xs text-[var(--ink-muted)] px-1">

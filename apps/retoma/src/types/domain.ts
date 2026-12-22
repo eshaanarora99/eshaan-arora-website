@@ -139,6 +139,7 @@ export interface Lexeme {
   inflectedForms: string[];
   exampleEs: string;
   exampleEn: string;
+  examples?: Array<{ es: string; en: string }>; // 3 contextual example sentences per lemma (1,500 total)
   clozePromptEs: string;
   clozeAnswer: string;
   acceptedAnswers: string[];
@@ -146,6 +147,47 @@ export interface Lexeme {
   register: 'neutral' | 'formal' | 'colloquial' | 'technical';
   regionalNotes?: string;
   source?: 'curriculum' | 'reading' | 'conversation' | 'user_import';
+}
+
+export interface LicensedAudioAsset {
+  url: string;
+  codec: 'audio/ogg; codecs=opus' | 'audio/mpeg';
+  durationSeconds: number;
+  speakerRegion: DialectPreference;
+  sourceName: 'Mozilla Common Voice' | 'Lingua Libre' | 'LibriVox';
+  license: 'CC0-1.0' | 'CC-BY-SA-4.0' | 'Public-Domain-US';
+  attribution: string;
+  sourceUrl: string;
+}
+
+export interface ListeningActivity {
+  id: string;
+  title: string;
+  format:
+    | 'announcement'
+    | 'voicemail'
+    | 'dialogue'
+    | 'podcast_brief'
+    | 'lecture_excerpt'
+    | 'news_summary'
+    | 'interview'
+    | 'monologue';
+  cefr: CefrLevel;
+  dialect: DialectPreference;
+  topics: TopicDomain[];
+  provenance: ContentProvenance;
+  provenanceNote: string;
+  audioAsset?: LicensedAudioAsset;
+  scriptEs: string;
+  translationEn: string;
+  shadowingSegmentsEs: string[];
+  dictationTargetEs: string;
+  comprehensionQuestionEs: string;
+  optionsEs: string[];
+  expectedAnswerEs: string;
+  explanationEn: string;
+  oralSummaryPromptEs: string;
+  oralSummaryPromptEn: string;
 }
 
 export interface GrammarExercise {
@@ -296,6 +338,7 @@ export interface CurriculumBundle {
   vocabulary: Lexeme[];
   grammar: GrammarConcept[];
   passages: ReadingPassage[];
+  listeningActivities: ListeningActivity[];
   diagnosticItems: DiagnosticItem[];
   scenarios: ConversationScenario[];
   benchmark: BenchmarkCase[];
@@ -425,15 +468,23 @@ export interface DiagnosticResponseRecord {
 export interface SkillEstimate {
   skill: SkillDomain;
   receptiveOrProductive: 'receptive' | 'productive';
-  theta: number; // Bayesian Rasch EAP posterior mean
-  cefrBand: CefrLevel;
-  scorePct: number; // 0..100 mapped from posterior mean
-  sampleSize: number;
+  modelVersion: string;
+  theta: number; // Current accessible Bayesian Rasch EAP posterior mean (accounts for recency/inactivity)
+  cefrBand: CefrLevel; // Provisional current accessible CEFR band
+  historicalTheta: number; // All-time demonstrated Rasch EAP (storage baseline without inactivity decay)
+  historicalCefrBand: CefrLevel;
+  scorePct: number; // 0..100 mapped from current posterior mean
+  sampleSize: number; // Contributing verified/self-rated observations
+  uniqueItemCount: number; // Distinct items observed (anti-repetition transparency)
   verifiedSampleSize: number;
   limitedSampleSize: number;
-  standardError: number; // Posterior SD (reflects Fisher information + prior)
-  ciLow: number; // 95% credible interval lower bound (logits)
-  ciHigh: number; // 95% credible interval upper bound (logits)
+  selfRatedCount: number;
+  standardError: number; // Current posterior SD (widens after prolonged inactivity)
+  historicalStandardError: number;
+  ciLow: number; // Current 95% credible interval lower bound (logits)
+  ciHigh: number; // Current 95% credible interval upper bound (logits)
+  daysSinceLastVerified: number | null;
+  inactivityDecayApplied: boolean;
   confidence: 'insufficient' | 'low' | 'moderate' | 'high';
   evidenceSummary: string;
 }

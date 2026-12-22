@@ -1,39 +1,36 @@
 # ROADMAP.md — Project Retoma Implementation Roadmap
 
-## Phase 1 — Local-First Vertical Slice (Current Scope)
+## Phase 1 & Phase 1.5 — Local-First Foundation & Review Remediation (Completed)
 - [x] Research primary SLA & memory literature and document in `PEDAGOGY.md`
 - [x] Author `PRD.md`, `ARCHITECTURE.md`, `DATABASE.md`, `VALIDATION.md`, `AGENTS.md`, `README.md`, `.env.example`
-- [ ] Subdirectory-safe Vite + React + TypeScript + Tailwind PWA targeting `/lab/retoma/`
-- [ ] Static Spanish curriculum generation & integrity pipeline (`vocabulary.json`, `grammar.json`, `passages.json`, `diagnostic-items.json`, `conversation-scenarios.json`, `benchmark-spanish.json`)
-- [ ] IndexedDB persistence via Dexie.js with `ownerId` row-level guards, immutable `LearningEvent` log, recomputation engine, and full JSON export/import/migration/deletion
-- [ ] Adaptive B1-centered diagnostic assessment (receptive vs. productive, confidence bands, pause/resume, disjoint item bank)
-- [ ] `ts-fsrs` vocabulary scheduler tracking 4 distinct knowledge states (`recognition`, `recall`, `production`, `listening`) with deduplication and overdue backlog triage
-- [ ] Adaptive daily session planner supporting flexible durations (3–30 min + unrestricted), energy modes (`Low`, `Normal`, `Intensive`), and transparent per-item selection rationales
-- [ ] Structured A1–C1 Spanish grammar laboratory across all 13 core domains (explanations, examples, counterexamples, transformations, free responses)
-- [ ] Reading & Listening studio with Web Speech TTS narration, speed controls, clickable vocabulary extraction, sentence translations, comprehension checks, and written/spoken summaries
-- [ ] Conversation tutor (8 scenarios, 3 correction modes, 8-category error classification) with full deterministic offline engine and modular optional AI gateway (`Disabled`, `Ollama`, `OpenAI`, `Gemini`, `Custom` + budget guardrails + strict response validator)
-- [ ] Rust Recovery mode (inactivity detection, recalibration probe, temporary reactivation plan without curriculum reset)
-- [ ] Real-data Recharts analytics dashboard with uncertainty/sample-size reporting and error history
-- [ ] Offline PWA service worker (`sw.js`) + manifest scoped to `/lab/retoma/`
-- [ ] Automated Vitest unit/integration suite, Spanish response evaluation benchmark suite, and Playwright desktop/mobile E2E verification
+- [x] Subdirectory-safe Vite + React + TypeScript + Tailwind PWA targeting `/lab/retoma/` with locally bundled `@fontsource/*` fonts
+- [x] IndexedDB persistence via Dexie.js with `ownerId` row-level guards, immutable `LearningEvent` log, recomputation engine, and full JSON export/import/migration/deletion
+- [x] Exercise-specific deterministic grading strategies preserving `ñ` + rule-based Spanish error analyzer with explicit abstention
+- [x] Bayesian 1PL Rasch posterior estimation with Fisher-information uncertainty and strict learning-event integrity
+- [x] `ts-fsrs` vocabulary scheduler tracking 4 distinct knowledge states with 4 distinct facet UIs, deduplication, and overdue backlog triage
+- [x] Build-time Service Worker precache manifest injection verified for offline reload, cold restart, cache upgrades, and data persistence
 
 ---
 
-## Phase 2 — Deeper Linguistic Coverage & Audio Quality
-- Expand static curriculum bank to 1,500+ high-frequency B1–C2 lemmas and 60+ domain passages across regional varieties (Mexican, Rioplatense, Colombian, Peninsular).
-- Add pre-recorded Creative Commons / Wikimedia native regional audio clips alongside Web Speech API fallback for authentic connected-speech listening comprehension.
-- Implement personal FSRS weight optimization (browser Web Worker / WASM) once a learner accumulates >= 500 review logs.
-- Add Anki `.apkg` / CSV bidirectional import with automated lemma normalization and Spanish verb-form lemmatization.
+## Phase 2 — Curriculum Expansion, Reliability & Productive Fluency (Completed)
+- [x] Event+`estar` positive physical-venue matching & capture-group recast fix (`La fiesta está en casa.` → `La fiesta es en casa.`) with abstention on non-venue idioms
+- [x] `rasch-1pl-v2.0`: strictly dichotomous verified outcomes (eliminating fractional partial-credit monotonicity violation), repeated-item & cluster dampening, historical vs. current inactivity decay, and zero Rasch weight on unverified offline open responses / FSRS self-ratings
+- [x] Substantial static curriculum expansion: 500 distinct lemmas, 1,500 contextual example sentences, 50 grammar lessons, 300 grammar/production exercises, 50 reading passages, 50 listening activities, 30 multi-turn scenarios, 150 disjoint diagnostic items, and 200 linguistic benchmark cases
+- [x] Reproducible 9-check curriculum QA validator (`scripts/validate-curriculum.mjs`) + `CURRICULUM_INVENTORY.md` with honest human-review disclosure
+- [x] Listening & Dictation Lab (audio-first comprehension, `ñ`-preserving dictation, cadence shadowing, no-STT oral summaries) and Productive Fluency Studio (guided monologues, timed lexical recall sprints, constrained sentence production)
+- [x] Legally reusable native Spanish audio licensing analysis & `LicensedAudioAsset` schema (`AUDIO_LICENSING.md`)
+- [x] Streamlined 1–2 interaction Mobile Safari start on `Today` with advanced analytics cleanly placed in `Progress`
 
 ---
 
-## Phase 3 — Optional Zero-Trust Sync & Edge AI Proxy
-- Optional end-to-end encrypted cloud sync adapter (e.g., Supabase Postgres with native RLS policies matching `ownerId` contracts in `DATABASE.md` or user-owned WebDAV/GitHub Gist sync).
-- Reference Cloudflare Worker / Vercel Edge Function proxy template so users who choose to connect OpenAI or Gemini keep provider API keys strictly server-side with per-session rate and spend limits.
-- Cross-device conflict resolution using append-only `LearningEvent` CRDT-style union merge and deterministic state replay.
+## Phase 3 — Native Audio Pack, Personal FSRS Optimization & Optional Sync
+- Curate and verify a compact, optional CC0-1.0 (Mozilla Common Voice) / CC-BY-SA-4.0 (Lingua Libre) regional Spanish audio pack cached progressively on demand.
+- Conduct independent native-speaker linguistic editorial review of the 500-lemma curriculum and 200-case benchmark, updating `humanLinguisticReviewStatus` once completed.
+- Implement browser-local personal FSRS parameter optimization once a learner accrues ≥ 500 review logs.
+- Optional end-to-end encrypted cloud sync adapter (Supabase Postgres RLS matching `ownerId` contracts in `DATABASE.md` or user-owned WebDAV/GitHub Gist) and optional user-controlled edge proxy for AI providers.
 
 ---
 
 ## Phase 4 — Psychometric Calibration & Longitudinal Validation
-- Collect anonymized/self-logged longitudinal alignment checks against official DELE B2 / C1 practice exams to calibrate Retoma's heuristic CEFR thresholds.
-- Expand the Spanish evaluation benchmark to 300+ annotated learner utterances including regional idioms, code-switching, and subtle subjunctive/pragmatic edge cases.
+- Anchor provisional Rasch item difficulties ($b_i$) and CEFR logit cutoffs against empirical learner calibration data and DELE/SIELE reference benchmarks.
+- Explore polytomous Graded Response / Partial Credit IRT models over stored raw `LearningEvent` logs once sufficient item calibration data exists.
